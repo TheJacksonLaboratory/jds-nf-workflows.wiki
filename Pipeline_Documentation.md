@@ -36,26 +36,25 @@ Additional information for each pipeline is contained on individual pages:
 
 [RNA sequencing](RNA_sequencing_Documentation)
 
-[Whole Exome Sequencing ]()
+[Whole Exome Sequencing ](Whole_Exome_Sequencing_Documentation)
 
-[Whole Genome Sequencing]()
+[Whole Genome Sequencing](Whole_Genome_Sequencing_Documentation)
 
-NOTE: For Jax users, you will need access to the Repo as well as access to the singularity cache.
+NOTE: For JAX users, you will need access to the Repo as well as access to the singularity cache.
 
 ### Global Pipeline Configs (`nextflow.config`)
 
 These parameters are utilized by all pipelines
 
 
-Parameter  | Default | Description
-------------- 	| -----		 		| -----
-`--workflow`		| `toy_example` 		| This is the main parameter that will set the pipeline in motion. Options: `toy_example`, `wgs`, `wes`, `rnaseq`
-`--gen_org`		| `mouse`				| This specifies either `mouse` or `human` pipeline version be run. See individual pipeline documentation for more information on species level differences in analysis pipelines. 
-`--pubdir`  		| `/<PATH>` 			| The directory that the saved outputs will be stored.
-`--organize_by`	| `sample` 			| How to organize the output folder structure. Options: `sample` or `analysis`
-`cacheDir`  		| `/projects/omics_share/meta/containers` | This is directory that contains cached Singularity containers. JAX users should not change this parameter. 
-`-w`				| `/<PATH>` 			| The directory that all intermediary files and nextflow processes utilize. This directory can become quite large. This should be a location on `fastscratch` or other directory with ample storage.
-
+| Parameter       | Default                                 | Description                                                                                                                                                                                        |
+| --------------- | --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--workflow`    | `toy_example`                           | This is the main parameter that will set the pipeline in motion. Options: `toy_example`, `wgs`, `wes`, `rnaseq`                                                                                    |
+| `--gen_org`     | `mouse`                                 | This specifies either `mouse` or `human` pipeline version be run. See individual pipeline documentation for more information on species level differences in analysis pipelines.                   |
+| `--pubdir`      | `/<PATH>`                               | The directory that the saved outputs will be stored.                                                                                                                                               |
+| `--organize_by` | `sample`                                | How to organize the output folder structure. Options: `sample` or `analysis`                                                                                                                       |
+| `cacheDir`      | `/projects/omics_share/meta/containers` | This is directory that contains cached Singularity containers. JAX users should not change this parameter.                                                                                         |
+| `-w`            | `/<PATH>`                               | The directory that all intermediary files and nextflow processes utilize. This directory can become quite large. This should be a location on `fastscratch` or other directory with ample storage. |
 	
 
 

@@ -7,7 +7,7 @@
 •	Step 4a: Picard Alignment Metrics  
 •	Step 5: Summary Stats
 
-If Human:
+If Human:  
 •	Step 6: GATK Coverage Stats of CTP gene regions
 
 ## Parameters for RNA-seq Pipeline

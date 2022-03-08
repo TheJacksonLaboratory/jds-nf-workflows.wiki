@@ -18,9 +18,9 @@ Part D: Download Nextflow Using Curl
 Part E: Test nextflow installation
 `$  ~/nextflow run hello`
 
-Output:
-Ciao world!
-Bonjour world!
-Hello world!
-Hola world!
+> Output:
+> Ciao world!
+> Bonjour world!
+> Hello world!
+> Hola world!
 
