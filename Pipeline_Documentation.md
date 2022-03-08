@@ -1,8 +1,9 @@
 # Pipeline Documentation: 
 
+Each pipeline functions based on a standardized framework, which was inspired by [NF-core, an open-source group developing Nextflow (NF) pipelines](https://nf-co.re/). The framework we have established allows a user to call any pipeline from this repository from a single script using with a restricted vocabulary of parameters.   
 
+## Quick Start
 
-# Quick Start
 1)	Secure shell login to Sumner: 
 `ssh login.sumner.jax.org`
 
@@ -23,35 +24,41 @@ Where `run.sh` contains:
 
 By default this script runs an example workflow. To run a different pipeline, change the `--workflow` parameter to the desired pipeline. Currently supported options are `wgs`, `wes`, and `rnaseq`. The inputs and parameters for these pipelines are outlined below. For production level analyses, we recommend that you do not run pipelines from within the `ngs-ops-nf-pipelines` directory. Place the run script in an appropriate working directory, and modify the Nextflow command to contain the ocmplete path of `main.nf` (i.e., `~/nextflow /fastscratch/gs-ops-nf-pipelines/main.nf <... Additional Options ...>`)
 
-5)	Move on to More Complex Tasks!  
+5)	Try running a full pipeline!  
 
-Now that you understand how to use the toy example you can move on to more complex tasks. 
+Now that you understand how to use the toy example you can move on to running a full pipeline 
 
 
-# Pipeline Information 
+
+# Pipeline Level Documentation
 
 Additional information for each pipeline is contained on individual pages: 
 
-[RNA sequencing]()
+[RNA sequencing](RNA_sequencing_Documentation)
 
 [Whole Exome Sequencing ]()
 
-[Whole Genome Sequencing 
-]()
+[Whole Genome Sequencing]()
 
 NOTE: For Jax users, you will need access to the Repo as well as access to the singularity cache.
 
+### Global Pipeline Configs (`nextflow.config`)
 
-# Nextflow Framework
+These parameters are utilized by all pipelines
 
-## General User Information
-Each pipeline functions based on a “framework”. In large this framework is inspired by nfcore, an open-source group developing Nextflow (NF) pipelines. This allows us to call any of our pipelines from a single script with a semi-restricted vocabulary.   
 
-For the average user you will only be concerned with the “run_scripts” folder and altering a few parameters in the script that has been prepared for you. Please see Pipeline Level Documentation for your desired pipeline more information.  
+Parameter  | Default | Description
+------------- 	| -----		 		| -----
+`--workflow`		| `toy_example` 		| This is the main parameter that will set the pipeline in motion. Options: `toy_example`, `wgs`, `wes`, `rnaseq`
+`--gen_org`		| `mouse`				| This specifies either `mouse` or `human` pipeline version be run. See individual pipeline documentation for more information on species level differences in analysis pipelines. 
+`--pubdir`  		| `/<PATH>` 			| The directory that the saved outputs will be stored.
+`--organize_by`	| `sample` 			| How to organize the output folder structure. Options: `sample` or `analysis`
+`cacheDir`  		| `/projects/omics_share/meta/containers` | This is directory that contains cached Singularity containers. JAX users should not change this parameter. 
+`-w`				| `/<PATH>` 			| The directory that all intermediary files and nextflow processes utilize. This directory can become quite large. This should be a location on `fastscratch` or other directory with ample storage.
 
-For more advanced users, if you change the `--workflow toyexample` parameter in the run.sh script from `--workflow toyexample` to `--workflow rnaseq` the RNASeq pipeline will run using all its defaults which are specified in the config/rnaseq.config file. Once this line is added to the file you can run the script using “sbatch run.sh” This will run the script via Slurm. See our list of pipelines and their parameter names.   
+	
 
-As easy as it was to switch to a new pipeline by changing this one parameter you can specify the path to the sequences of interest by simply adding  “--folder_path /path/to/fastq” where /path/to/fastq is the path that the paired end reads or their symbolic links reside. By default, the pipelines are set to paired end “--read_type PE” this can easily be changed to single end by adding “--read_type SE” to the run.sh file. Also, the default for this pipeline is “--gen_org mouse” this can easily be changed to human using “--gen_org human”
-For more defaults and pattern matching for paired end sequences see the pipeline level documentation for your desired pipeline. Alternatively, all the information for defaults is stored in the config file for said pipeline. For example, rnaseq defaults and names are found in the “config/rnaseq.config” file.
+
+
 
 
