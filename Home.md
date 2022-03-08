@@ -8,10 +8,10 @@ JAX users are required to have access to the Sumner cluster, and to have Nextflo
 
 Nextflow is a scalable and reproducible scripting language that is used for the development and maintenance of scientific workflows using software containers. Nextflow allows you to write a computational pipeline drawn from a series of intermediate computational steps. The language supports Docker and Singularity containers technology, which allows for self-contained immutable and easily shareable workflows.
 
-This, documentation is divided into two main sections. 
+## Documentation 
 
-1. [Pipeline documentation]()
-2. [Pipeline development and release documentation. ]()
+1. [Pipeline run documentation](Pipeline_Documentation)
+2. [Pipeline development and release documentation. ](Developer_Documentation)
 
 
 
