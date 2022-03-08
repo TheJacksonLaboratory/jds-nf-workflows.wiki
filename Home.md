@@ -1,41 +1,17 @@
-# Welcome
+# JAX NGS Operations Nextflow Pipeline Documentation
 
-Welcome to your wiki! This is the default page we've installed for your convenience. Go ahead and edit it.
+## Objective
 
-## Wiki features
+The JAX NGS operations Nextflow pipeline repository is a bitbucket repository, which contains multiple analysis pipelines, tools, and scripts that can be easily pulled and utilized by an end user.
 
-This wiki uses the [Markdown](http://daringfireball.net/projects/markdown/) syntax. The [MarkDownDemo tutorial](https://bitbucket.org/tutorials/markdowndemo) shows how various elements are rendered. The [Bitbucket documentation](https://confluence.atlassian.com/x/FA4zDQ) has more information about using a wiki.
+JAX users are required to have access to the Sumner cluster, and to have Nextflow installed in their home directory. The setup for external collaborators will require additional support, and those wishing to share these workflows with such collaborators are encouraged to contact the maintainers of this repository. 
 
-The wiki itself is actually a git repository, which means you can clone it, edit it locally/offline, add images or any other file type, and push it back to us. It will be live immediately.
+Nextflow is a scalable and reproducible scripting language that is used for the development and maintenance of scientific workflows using software containers. Nextflow allows you to write a computational pipeline drawn from a series of intermediate computational steps. The language supports Docker and Singularity containers technology, which allows for self-contained immutable and easily shareable workflows.
 
-Go ahead and try:
+This, documentation is divided into two main sections. 
 
-```
-$ git clone https://bitbucket.org/jacksonlaboratory/ngs-ops-nf-pipelines.git/wiki
-```
-
-Wiki pages are normal files, with the .md extension. You can edit them locally, as well as creating new ones.
-
-## Syntax highlighting
+1. [Pipeline documentation]()
+2. [Pipeline development and release documentation. ]()
 
 
-You can also highlight snippets of text (we use the excellent [Pygments][] library).
 
-[Pygments]: http://pygments.org/
-
-
-Here's an example of some Python code:
-
-```python
-
-def wiki_rocks(text):
-    formatter = lambda t: "funky"+t
-    return formatter(text)
-```
-
-
-You can check out the source of this page to see how that's done, and make sure to bookmark [the vast library of Pygment lexers][lexers], we accept the 'short name' or the 'mimetype' of anything in there.
-[lexers]: http://pygments.org/docs/lexers/
-
-
-Have fun!
