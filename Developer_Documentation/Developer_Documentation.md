@@ -3,25 +3,26 @@ The rest of this section is dedicated to the developer. If you look at the root 
  
 ## Brief Description of Folders:
 
-![Dev Folder Arrangement](dev_folders.png)
+![Dev Folder Arrangement](images/dev_folders.png)
 
-`bin`: this folder holds scripts that are shared among pipelines or specific to pipelins. These scripts are typically python, pearl, or other languages that will be accessed by various containers.  
+`bin`: This folder holds scripts that are shared among pipelines or specific to pipelines. These scripts are typically python, pearl, or other languages that will be accessed by various containers.  
 
-`config`: this folder holds all pipeline configuration (config) files. These config files hold the default values for the pipeline and are a good place to see what parameter values are named or set to. 
+`config`: This folder holds all pipeline configuration (config) files. These config files hold the default values for the pipeline and are a good place to see what parameter values are named or set to. 
 
-`modules`: this folder holds the module.nf files. These files are such as gatk.nf where processes with their specified containers and publish directories reside.  
+`modules`: This folder holds the module.nf files. These files are such as `gatk.nf` where processes with their specified containers and publish directories reside.  
 
-… to be continued …
+`main.nf`: This file contains the logic block related to starting individual pipelines. 
+
+![main nf](images/main_nf.png)
 
 `nextflow.config`: The global configuration file used by all workflows. This file is reserved for configurations related to things such as HPC, and singularity execution. 
 
-`main.nf`: 
-
+![nextflow config](images/nextflow_config.png)
 
 
 ## Example Module Process ([`modules/quality_stats.nf`](modules/quality_stats.nf))
 
-![module file](module_file.png)
+![module file](images/module_file.png)
 
 Line 1: Names the process `QUALITY_STATISTICS`. By convention the process is in _all capital letters_. 
 
@@ -93,8 +94,8 @@ The above text outlines the Module Processes best practice convention. There are
 
 ## Example Pipeline Workflow ([`workflows/rnaseq.nf`](workflows/rnaseq.nf))
 
-![Workflow 1](workflow_1.png)
-![Workflow 2](workflow_2.png)
+![Workflow 1](images/workflow_1.png)
+![Workflow 2](images/workflow_2.png)
 
 The above is the `rnaseq.nf` workflow file. A workflow is the combination of Nextflow modules and processes into a logical flow of analytical steps. Note that the terms workflow and pipeline are interchangeable. 
 
@@ -165,7 +166,7 @@ Line 74: is a logic block that preforms different processes if a pipeline is run
 4. Add new `*.config` file in `config/`, where `*` is the name of pipeline.
 5. Add new `bin/*` directory, where `*` is the name of pipeline.
 6. Add new `help/*.nf`, where `*` is the name of pipeline.
-7. Add new pipeline to `main.nf`
+7. Add new pipeline logic to `main.nf`
 7. Develop new modules and module processes as required. 
     Modules should:   
     1. Be Universal (not pipeline specific, unless absolutely no other choice).  
