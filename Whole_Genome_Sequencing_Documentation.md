@@ -99,10 +99,10 @@ There are additional parameters that point to required scripts for processing da
 
 These output will only be saved when `--keep_intermediate true` is specified. 
 
-| Naming Convention           | Description (`--keep_intermediate true`)            |
-| --------------------------- | --------------------------------------------------- |
-| `*/*_read_group.txt         | Read groups for fastq files from READ\_GROUPS       |
-| `*/*.sam                    | Sam alignment file from BWA\_MEM                    |
-| `*/*.aligner.intervals      | Aligner intervals from GATK\_REALIGNERTARGETCREATOR |
-| `*/bam/*_sortsam.bam        | Sorted bam from PICARD\_SORTSAM                     |
-| `*/bam/*_realigned_BQSR.bam | (human only) output from GATK\_APPLYBQSR            |
+| Naming Convention            | Description (`--keep_intermediate true`)            |
+| ---------------------------- | --------------------------------------------------- |
+| `*/*_read_group.txt`         | Read groups for fastq files from READ\_GROUPS       |
+| `*/*.sam `                   | Sam alignment file from BWA\_MEM                    |
+| `*/*.aligner.intervals`      | Aligner intervals from GATK\_REALIGNERTARGETCREATOR |
+| `*/bam/*_sortsam.bam`        | Sorted bam from PICARD\_SORTSAM                     |
+| `*/bam/*_realigned_BQSR.bam` | (human only) output from GATK\_APPLYBQSR            |
