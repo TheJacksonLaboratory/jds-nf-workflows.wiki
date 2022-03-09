@@ -15,3 +15,4 @@ Nextflow is a scalable and reproducible scripting language that is used for the 
 
 
 
+1. [Pipeline run documentation](test/test)
