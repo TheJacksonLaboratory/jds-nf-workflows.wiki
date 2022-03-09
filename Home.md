@@ -10,9 +10,5 @@ Nextflow is a scalable and reproducible scripting language that is used for the 
 
 ## Documentation 
 
-1. [Pipeline run documentation](Pipeline_Documentation)
-2. [Pipeline development and release documentation. ](Developer_Documentation)
-
-
-
-1. [Pipeline run documentation](test/test)
+1. [Pipeline run documentation](Pipeline_Documentation/Pipeline_Documentation)
+2. [Pipeline development and release documentation. ](Developer_Documentation/Developer_Documentation)

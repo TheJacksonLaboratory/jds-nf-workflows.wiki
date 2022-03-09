@@ -34,11 +34,11 @@ Now that you understand how to use the toy example you can move on to running a 
 
 Additional information for each pipeline is contained on individual pages: 
 
-[RNA sequencing](RNA_sequencing_Documentation)
+[RNA sequencing](Pipeline_ReadMe/RNA_sequencing_Documentation)
 
-[Whole Exome Sequencing ](Whole_Exome_Sequencing_Documentation)
+[Whole Exome Sequencing ](Pipeline_ReadMe/Whole_Exome_Sequencing_Documentation)
 
-[Whole Genome Sequencing](Whole_Genome_Sequencing_Documentation)
+[Whole Genome Sequencing](Pipeline_ReadMe/Whole_Genome_Sequencing_Documentation)
 
 NOTE: For JAX users, you will need access to the Repo as well as access to the singularity cache.
 
