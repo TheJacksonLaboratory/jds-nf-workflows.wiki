@@ -38,11 +38,11 @@ There are three additional parameters that are human specific. They are:
 
     
 There are additional parameters that point to required scripts for processing data and computing metrics, which should not be changed.
-`--filter_trim` = `"${projectDir}/bin/shared/filter_trim.py"` \\
-`--summary_mets_PE` = `"${projectDir}/bin/rnaseq/summary_QC_metrics_without_xenome.pl"` \\
-`--summary_mets_SE` = `"${projectDir}/bin/rnaseq/summary_QC_metrics_without_xenome_SE.pl"` \\
-`--params.gatk_form` = `"${projectDir}/bin/rnaseq/gatk_formatter.sh"` \\
-`--params.cov_calc` = `"${projectDir}/bin/rnaseq/coveragecalculator.py"` \\
+`--filter_trim` = `"${projectDir}/bin/shared/filter_trim.py"`   
+`--summary_mets_PE` = `"${projectDir}/bin/rnaseq/summary_QC_metrics_without_xenome.pl"`   
+`--summary_mets_SE` = `"${projectDir}/bin/rnaseq/summary_QC_metrics_without_xenome_SE.pl"`   
+`--params.gatk_form` = `"${projectDir}/bin/rnaseq/gatk_formatter.sh"`   
+`--params.cov_calc` = `"${projectDir}/bin/rnaseq/coveragecalculator.py"`   
 
 
 
