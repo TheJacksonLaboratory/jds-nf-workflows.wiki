@@ -4,7 +4,7 @@
 •	Step 1: Quality Statistics  
 •	Step 2: RSEM  
 •	Step 3: Get Read Group Information  
-•	Step 4a: Picard Alignment Metrics  
+•	Step 4: Picard Alignment Metrics  
 •	Step 5: Summary Stats
 
 If Human:  
@@ -20,7 +20,6 @@ If Human:
 | `--read_type`       | `PE`                                                                                                                                         | Options: `PE` and `SE`. Default: `PE`. Type of reads: paired end (PE) or single end (SE).                                                                              |
 | `--gen_org`         | `mouse`                                                                                                                                      | Options: `mouse` and `human`.                                                                                                                                          |
 | `--read_prep`       | `'stranded'`                                                                                                                                 | Options: 'stranded' or 'non_stranded'. This determines how RNA quantification is done, and statistics are calculated.                                                  |
-| `--ref_fa`          | `'/projects/omics_share/human/GRCh38/genome/sequence/ensembl/v104/Homo_sapiens.GRCh38.dna.toplevel.fa'`                                      | The reference fasta to be used throughout the process for alignment as well as any downstream analysis. JAX users should not change this parameter.                    |
 | `--rsem_ref_files`  | `/projects/omics_share/mouse/GRCm38/transcriptome/indices/bowtie2`                                                                           | Pre-compiled index files. JAX users should not change this, unless using `STAR` indices.                                                                               |
 | `--rsem_ref_prefix` | `'Mus_musculus.GRCm38.dna.toplevel'`                                                                                                         | Prefix for index files. JAX users should not change this, unless using `STAR` indices.                                                                                 |
 | `--seed_length`     | `25`                                                                                                                                         | "Seed length used by the read aligner. Providing the correct value is important for RSEM. If RSEM runs Bowtie, it uses this value for Bowtie's seed length parameter." |
@@ -29,12 +28,13 @@ If Human:
 | `--ref_flat`        | `'/projects/omics_share/mouse/GRCm38/transcriptome/annotation/ensembl/v102/Mus_musculus.GRCm38.102.chr_patch_hapl_scaff.refFlat.txt'`        | The coverage metric calculation step requires this file. JAX users should not change this parameter.                                                                   |
 | `--ribo_intervals`  | `'/projects/omics_share/mouse/GRCm38/transcriptome/annotation/ensembl/v102/Mus_musculus.GRCm38.102.chr_patch_hapl_scaff.rRNA.interval_list'` | The coverage metric calculation step requires this file. JAX users should not change this parameter.                                                                   |
 
-There are four additional parameters that are human specific. They are: 
+There are three additional parameters that are human specific. They are: 
 
-| Parameter     | Default                                                                                                      | Description                                                                                          |
-| ------------- | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
-| `--probes`    | `'/projects/omics_share/human/GRCh38/supporting_files/hg38_agilent_SureSelect_V4_pChrM_probes_genename.bed'` | The coverage metric calculation step requires this file. JAX users should not change this parameter. |
-| `--ctp_genes` | `'/projects/omics_share/human/GRCh38/supporting_files/359genes_b38_noheader_withNames.bed'`                  | The coverage metric calculation step requires this file. JAX users should not change this parameter. |
+| Parameter     | Default                                                                                                      | Description                                                                                                                                                      |
+| ------------- | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--ref_fa`    | `'/projects/omics_share/human/GRCh38/genome/sequence/ensembl/v104/Homo_sapiens.GRCh38.dna.toplevel.fa'`      | Reference fasta to be used in alignment calculation as well as any downstream analysis. JAX users should not change this parameter. |
+| `--probes`    | `'/projects/omics_share/human/GRCh38/supporting_files/hg38_agilent_SureSelect_V4_pChrM_probes_genename.bed'` | The coverage metric calculation step requires this file. JAX users should not change this parameter.                                                             |
+| `--ctp_genes` | `'/projects/omics_share/human/GRCh38/supporting_files/359genes_b38_noheader_withNames.bed'`                  | The coverage metric calculation step requires this file. JAX users should not change this parameter.                                                             |
 
     
 There are additional parameters that point to required scripts for processing data and computing metrics, which should not be changed.
@@ -69,7 +69,7 @@ There are additional parameters that point to required scripts for processing da
 
 These output will only be saved when `--keep_intermediate true` is specified. 
 
-| Naming Convention                                      | Description)                                  |
+| Naming Convention                                      | Description (`--keep_intermediate true`)      |
 | ------------------------------------------------------ | --------------------------------------------- |
 | `*/*_read_group.txt`                                   | Read groups for fastq files from READ\_GROUPS |
 | `*/bam/*_genome_bam_with_read_group_reorder.bam`       | From PICARD\_REORDERSAM                       |

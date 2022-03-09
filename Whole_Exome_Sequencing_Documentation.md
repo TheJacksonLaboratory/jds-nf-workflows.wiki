@@ -11,20 +11,19 @@ If Mouse:
 •	Step 6: Variant Calling (GATK Haplotype Caller)  
 •	Step 7: Variant Filtration (GATK)  
 •	Step 9: Post Variant Calling Processing (spnEff, GATK Variantannotator, snpSift Extract Fields)  
-•	Step 10: Aggregate Stats  
 
 If Human:  
 •	Step 5: Variant Pre-Processing – Part 2 (GATK Base Recalibrator Apply BQSR)  
-•	Step 6: Variant Pre-Processing - Part 3 (Picard Collect HS Metrics)  
-•	Step 7: Variant Calling (GATK Haplotype Caller)  
-•	Step 8: Variant Filtration (GATK Select Variants and Variant Filtration)  SNP and Indel  
-•	Step 9: Post Variant Calling Processing - Part 1 (Cosmic, SnpEff, SnpSift) SNP and Indel  
-•	Step 10: Post Variant Calling Processing - Part 2 (GATK Merge VCF)  
-•	Step 11: Aggregate Stats  
+•	Step 6: Variant Calling (GATK Haplotype Caller)  
+•	Step 7: Variant Filtration (GATK Select Variants and Variant Filtration)  SNP and Indel  
+•	Step 8: Post Variant Calling Processing - Part 1 (Cosmic, SnpEff, SnpSift) SNP and Indel  
+•	Step 9: Post Variant Calling Processing - Part 2 (GATK Merge VCF)  
 
-PARAMETERS FOR WHOLE EXOME SEQUENCING PIPELINE
+Both Mouse and Human:  
+•	Step 11: Picard Collect HS Metrics  
+•	Step 12: Aggregate Stats  
 
-## Parameters for Whole Exome Sequencing Pipelines
+## Parameters for WES Pipelines
 | Parameter            | Default                                                                                                                       | Description                                                                                                                                                                                                           |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `--sample_folder`    | `/<PATH>`                                                                                                                     | The path to the folder that contains all the samples to be run by the pipeline. The files in this path can also be symbolic links.                                                                                    |
@@ -41,7 +40,7 @@ PARAMETERS FOR WHOLE EXOME SEQUENCING PIPELINE
 | `--mismatch_penalty` | `-B 8`                                                                                                                        | The BWA penalty for a mismatch.                                                                                                                                                                                       |
 | `--call_val`         | `50`                                                                                                                          | The minimum phred-scaled confidence threshold at which variants should be called.                                                                                                                                     |
 | `--ploidy_val`       | `"-ploidy 2"`                                                                                                                 | Sample ploidy                                                                                                                                                                                                         |
-| `--dbSNP`            | `'/projects/compsci/refdata/Mouse/mm10/Annotation_Files/dbSNP/dbSNP.mm10.vcf.gz'`                                             | The dbSNP database contains known single nucleotide polymorphisms, and is used in the annotation of known variants.                                                                                                   |
+| `--dbSNP`            | `'/projects/omics_share/mouse/GRCm38/genome/annotation/snps_indels/GCA_000001635.6_current_ids.vcf.gz'`                                             | The dbSNP database contains known single nucleotide polymorphisms, and is used in the annotation of known variants.                                                                                                   |
 | `--gen_ver`          | `"GRCm38.99"`                                                                                                                 | snpEff genome version. Sets to 'hg38' when `--gen_org human`                                                                                                                                                          |
 | `--snpEff_config`    | `"/projects/omics_share/mouse/GRCm38/genome/indices/snpEff_5_1/snpEff.config"`                                                | The configuration file used while running snpEff, points to human snpEff file when `--gen_org human`. JAX users should not change this parameter.                                                                     |
 | `--gold_std_indels`  | `'/projects/omics_share/human/GRCh38/genome/annotation/snps_indels/Mills_and_1000G_gold_standard.indels.hg38.vcf.gz’`         | Human Only - Used in GATK BaseRecalibrator. JAX users should not change this parameter.                                                                                                                               |
@@ -91,9 +90,9 @@ There are additional parameters that point to required scripts for processing da
 
 These output will only be saved when `--keep_intermediate true` is specified. 
 
-| Naming Convention            | Description (--keep_intermediate true)       |
-| ---------------------------- | -------------------------------------------- |
-| `*/*_read_group.txt`         | Read groups for fastq files from READ_GROUPS |
-| `*/*.sam`                    | Sam alignment file from BWA_MEM              |
-| `*/bam/*_sortsam.bam`        | Sorted bam from PICARD_SORTSAM               |
-| `*/bam/*_realigned_BQSR.bam` | (human only) output from GATK_APPLYBQSR      |
+| Naming Convention            | Description (`--keep_intermediate true`)      |
+| ---------------------------- | --------------------------------------------- |
+| `*/*_read_group.txt`         | Read groups for fastq files from READ\_GROUPS |
+| `*/*.sam`                    | Sam alignment file from BWA\_MEM              |
+| `*/bam/*_sortsam.bam`        | Sorted bam from PICARD\_SORTSAM               |
+| `*/bam/*_realigned_BQSR.bam` | (human only) output from GATK\_APPLYBQSR      |
