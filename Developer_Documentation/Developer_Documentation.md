@@ -5,7 +5,7 @@ The rest of this section is dedicated to the developer. If you look at the root 
 
 ![Dev Folder Arrangement](images/dev_folders.png)
 
-`bin`: This folder holds scripts that are shared among pipelines or specific to pipelines. These scripts are typically python, pearl, or other languages that will be accessed by various containers.  
+`bin`: This folder holds scripts that are shared among pipelines or specific to pipelines. These scripts are typically Python, Perl, or other languages that will be accessed by various containers.  
 
 `config`: This folder holds all pipeline configuration (config) files. These config files hold the default values for the pipeline and are a good place to see what parameter values are named or set to. 
 
@@ -15,7 +15,7 @@ The rest of this section is dedicated to the developer. If you look at the root 
 
 ![main nf](images/main_nf.png)
 
-`nextflow.config`: The global configuration file used by all workflows. This file is reserved for configurations related to things such as HPC, and singularity execution. 
+`nextflow.config`: The global configuration file used by all workflows. This file is reserved for configurations related to things such as HPC batch job submission, and Singularity execution. 
 
 ![nextflow config](images/nextflow_config.png)
 
@@ -24,29 +24,31 @@ The rest of this section is dedicated to the developer. If you look at the root 
 
 ![module file](images/module_file.png)
 
-Line 1: Names the process `QUALITY_STATISTICS`. By convention the process is in _all capital letters_. 
+**Line 1**: Names the process `QUALITY_STATISTICS`. By convention the process is in _all capital letters_. 
 
-Line 2: sets the tag for this process to `sampleID`. A tag is required. By convention it is set to `sampleID`. 
+**Line 3**: sets the tag for this process to `sampleID`. A tag is required. By convention it is set to `sampleID`. 
 
-`sampleID` is defined by each workflow for each FASTQ file (or pair of files) being processed. It is usually set as input files are first parsed (see workflow example below). The tag directive allows for association of each process with a custom label, so that it will be easier to identify them in the log file or in the trace execution report. 
+`sampleID` is defined by each workflow for each FASTQ file (or pair of files) being processed. It is usually set by Nextflow as input files are first parsed (see workflow example below). The tag directive allows for association of each process with a custom label, so that it will be easier to identify them in the log file or in the trace execution report. 
 
-Lines 3-6: defines the compute parameters (i.e., cpus, memory [RAM], wallclock) to be used by the process, and any additional cluster options (e.g., `-q batch`). This information is required for each process, and should be a logical (i.e., set parameters to expeceted run times and memory usage. If you don't know how long a process will take, assess that in process testing. **DO NOT** set max time and ram as it will impact the number of concurant jobs a user can run).
+**Lines 5-8**: defines the compute parameters (i.e., cpus, memory [RAM], wallclock) to be used by the process, and any additional cluster options (e.g., `-q batch`). This information is required for each process, and should be reasonable relative to the expected requirements of the process. It's important to profile processes to set these compute parameters to reasonable values, because setting these to arbitrary large values will greatly constrain how jobs are issued and queued.
 
-Line 10: defines the container to be used by the process. In this case we are using a local container, which for **MUST** exist the in the specified `singularity_cache` directory. Using local containers is **NOT** the best or preferred practice. It is shown here as an example. For development level pipelines, image must come from `docker hub` or `quay.io`. If a tool or R package combination is not publicly available on `bioconda`, `docker hub` or `quay.io`, the developer must make a container and deposit it in one of the publicly accessible repositories. [Notes on container development are available for reference](Container_Development). When a pipeline is run, if a container does not already exist in the “singularity cache” directory then the container will be pulled and stored there. If the container already exists in the cache directory, that container will be used for execution. The cache location is defined for JAX users in the global nextflow.config file as `“/projects/omics_share/meta/containers”`.  
+**Line 10**: defines the container to be used by the process. In this case the container `python_2.7.sif` is defined locally, and it must exist the in the specified `singularity_cache` directory. Using local containers is **NOT** the best or preferred practice. It better to refer to containers as links to repositories such as [Docker Hub](https://hub.docker.com) or [Quay](https://quay.io). In a majority of cases, a container likely already exists that has the software necessary for a Nextflow process ([Biocontainers](https://biocontainers.pro) is a helpful resource for finding publicly available containers). <!--In cases where a container does not already exist, we provide some [guidelines for container development are available for reference](Container_Development).-->
 
-Line 12: the `publishDir` is defined. This utilizes two options in the global nextflow.config: `params.pubdir` and `params.organize_by`. The former (`params.pubdir`) is the location that the pipeline output files will be copied to. This parameter is set by the user at runtime, there is no default. This parameter will make a directory where specified. We highly suggest using output directories with ample space to collect final files.  
+When a pipeline is run, if a container does not already exist in the “singularity cache” directory then the container will be pulled and stored there. If the container already exists in the cache directory, that container will be used for execution. The cache location is defined for JAX users in the global nextflow.config file as `“/projects/omics_share/meta/containers”`.  
+
+**Line 12**: the `publishDir` is defined. This links two options in the global nextflow.config: `params.pubdir` and `params.organize_by`. The former (`params.pubdir`) is the location that the pipeline output files will be copied to. This parameter is set by the user at runtime, there is no default. This parameter will make a directory where specified. We highly suggest using output directories with ample space to collect final files.  
 
 The second option `organize_by` is default set to `“sample”` so that each output folder is organized as the `sampleID` and all subsequent analysis outputs for said sample are stored in the folder. The alternative option is to set this to `“analysis”` where each analysis will have a folder and each samples output for said analysis will be put in that folder. For example, after trimming the sequences you may want a single folder with all of the trimmed sequences rather than a sample specific folders that you need to traverse to find all trimmed sequences.  
 
 Notes on output: 
 1. Copy **NOT** move is the preferred method to publish outputs.  
-    > e.g., `publishDir "${params.pubdir}/${ params.organize_by=='sample' ? sampleID : 'rsem' }", pattern: "*stats", mode:'copy'` where `mode:'copy'` species to copy the output to the output directory. 
+   - e.g., `publishDir "${params.pubdir}/${ params.organize_by=='sample' ? sampleID : 'rsem' }", pattern: "*stats", mode:'copy'` where `mode:'copy'` species to copy the output to the output directory. 
     
 2. Outputs can be organized into sub-directories. 
-    > e.g., `publishDir "${params.pubdir}/${ params.organize_by=='sample' ? sampleID+'/stats' : 'quality_stats' }", pattern: "*fastq.gz_stat", mode:'copy'`. where `sampleID+'/stats'` specifies that the output be placed in a `stats` subdirectory when output is organized by `sample`. 
+    - e.g., `publishDir "${params.pubdir}/${ params.organize_by=='sample' ? sampleID+'/stats' : 'quality_stats' }", pattern: "*fastq.gz_stat", mode:'copy'`. where `sampleID+'/stats'` specifies that the output be placed in a `stats` subdirectory when output is organized by `sample`. 
 
 3. Certain outputs can be defined as 'intermediate' and will only be saved when requested by the user.    
-    > e.g., `publishDir "${params.pubdir}/${ params.organize_by=='sample' ? sampleID : 'bwa_mem' }", pattern: "*.sam", mode:'copy', enabled: params.keep_intermediate`. where `enabled: params.keep_intermediate` specifies that the output should only be saved when `keep_intermediate` is `true`. 
+    - e.g., `publishDir "${params.pubdir}/${ params.organize_by=='sample' ? sampleID : 'bwa_mem' }", pattern: "*.sam", mode:'copy', enabled: params.keep_intermediate`. where `enabled: params.keep_intermediate` specifies that the output should only be saved when `keep_intermediate` is `true`. 
 
 4. Not all outputs in the output stream from a tool or module need be published.   
 
