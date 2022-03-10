@@ -97,13 +97,14 @@ The module script is bracketed on top and bottom by three sets of double quotes 
 ![Workflow 1](images/workflow_1.png)
 ![Workflow 2](images/workflow_2.png)
 
-The above is the `rnaseq.nf` workflow file. A workflow is the combination of Nextflow modules and processes into a logical flow of analytical steps. Note that the terms workflow and pipeline are interchangeable. 
+The above is the `rnaseq.nf` workflow file. A workflow calls modules to perform a series of desired tasks.   
 
-Line 1: is the shebang that specifies that this is a Nextflow script. 
+**Line 1**: defines a default location for Nextflow in cases where the script is directly executed rather than submitted to an HPC system.
 
-Line 2: establishes that Nextflow DSL2 (domain specific language 2) is used. DSL2 is an expanded version of Nextflow, which allows for the use of modules in the workflow code. This is a required Statement. 
+**Line 2:** establishes that Nextflow DSL2 (domain specific language 2) is used. DSL2 is an expanded version of Nextflow, which allows for the use of modules in the workflow code. This is a required statement to use DSL2 features. 
 
-Lines 5-21: import the modules for the workflow. The import syntax relies on the verb `include`, which is followed by curly brackets and the name of a process, and the location of the module file in which the process resides. It is best practice to import all required processes from a module file in one statement, e.g.,   
+**Lines 5-21:** import the modules for the workflow. The import syntax relies on the verb `include`, which is followed by curly brackets and the name of a process, and the location of the module file in which the process resides. e.g.:  
+
 ```
 include {PICARD_ADDORREPLACEREADGROUPS;  
          PICARD_REORDERSAM;  
@@ -111,22 +112,23 @@ include {PICARD_ADDORREPLACEREADGROUPS;
          PICARD_SORTSAM} from '../modules/picard'  
 ``` 
 
-Where a semicolon “;” separates process names, and the `from` verb outside the closing bracket specifies the relative path to the module `.nf` file contains the process. Notice that Nextflow will resolve the extension for the module, and you do not need to specify `.nf`.  
+where a semicolon “;” separates process names, and the `from` verb outside the closing bracket specifies the relative path to the module `.nf` file contains the process. Notice that Nextflow will resolve the extension for the module, and you do not need to specify `.nf`.  
 
-NOTE: Nextflow can run a named process only once, and if require the use of a process multiple times, you must alias the name of that process.  For example: 
+**IMPORTANT NOTE**: Nextflow can run a named process only once, and if require the use of a process multiple times, you must alias the name of that process.  For example: 
+
 ```
 include {PROCESS; 
         PROCESS as ANOTHER_PROCESS; 
         PROCESS as YET_ANOTHER_PROCESS} from ‘../modules/my_module”
 ```
 
-The above syntax will allow you to use said `PROCESS` three times, once for each name or aliased name. That is `PROCESS` can be used once, `ANOTHER_PROCESS` can be used once, and `YET_ANOTHER_PROCESS` can be used once.  
+The above syntax will allow you to use said `PROCESS` three times, once for each name or aliased name. That is `PROCESS` can be used once, `ANOTHER_PROCESS` can be used once, and `YET_ANOTHER_PROCESS` can be used once. This constraint also applies to input/output channels that processes use (discussed below).
 
-Lines 24-27: provide the syntax for outputting the help documentation, when `help` is specificed in the `nextflow run` statement. This is a required code block. 
+**Lines 24-27**: provide the syntax for outputting the help documentation, when `help` is invoked in the `nextflow run` statement.
 
-Line 30: emits a log for the run. This is a required statement.  
+**Line 30**: emits a log for the run.
 
-Lines 33-38 contain a logic block for dealing with SE vs PE inputs. If data are paired, 2 files are expected to match a sampleID string, if data are single end, only 1 file is expected. 
+**Lines 33-38** contain a logic block for dealing with SE vs PE inputs. If data are paired, 2 files are expected to match a sampleID string, if data are single end, only 1 file is expected. 
 
 This line: 
 `read_ch = Channel.fromFilePairs("${params.sample_folder}/*${params.extension}",checkExists:true, size:1 )` 
@@ -136,72 +138,67 @@ This line:
 `read_ch = Channel.fromFilePairs("${params.sample_folder}/${params.pattern}${params.extension}",checkExists:true )` 
 sets the variable `read_ch` to a tuple that contains the [`sampleID`, `Read 1 file path`, `Read 2 file path`].  
 
-This is the expected way to import sequence data to a workflow. 
+**Lines 41**: checks if `read_ch` has files. If the user specified an empty directory, or a directory without fastq files, or did not set the proper matching string or file ending, this line gracefully exits the pipeline with an error message.
 
-Lines 41: checks if `read_ch` has files. If the user specified an empty directory, or a directory without fastq files, or did not set the proper matching string or file ending, this line gracefully exits the pipeline with an error message. This is a required line. 
+**Line 44**: sets a reference data parameter.
 
-Line 44: deals with setting a reference data parameter. 
-
-Line 47-87: is the main workflow. 
+**Line 47-93**: is the main workflow. 
 
 The workflow consists of linking process calls: 
 
-For example: `QUALITY_STATISTICS(read_ch)` calls the process outlined in the section above. The output from this chanel is specified by the `emit` statement(s) within the process: `QUALITY_STATISTICS.out.trimmed_fastq`. That output is used as the input for the next process: `RSEM_ALIGNMENT_EXPRESSION(QUALITY_STATISTICS.out.trimmed_fastq, rsem_ref_files)`. The linking of process, output to input to output to input etc. is continued until all required computational steps are included in the workflow. 
+For example: `QUALITY_STATISTICS(read_ch)` calls the process outlined in the section above. The output from this chanel is specified by the `emit` statement(s) within the process: `QUALITY_STATISTICS.out.trimmed_fastq`. That output is used as the input for the next process: `RSEM_ALIGNMENT_EXPRESSION(QUALITY_STATISTICS.out.trimmed_fastq, rsem_ref_files)`. The linking of process, output to input to output to input etc. is continued until all required steps are completed in the workflow.
+
+**IMPORTANT NOTE**: As with process names, input/output channels must be unique, so if the output from one process needs to be read as input into multiple processes, it must be copied into multiple unique output channel names.
 
 A few additional notes on this workflow, and workflow standards in general: 
 
-Line 56:  `READ_GROUPS(QUALITY_STATISTICS.out.trimmed_fastq, "picard")`
+**Line 56**:  `READ_GROUPS(QUALITY_STATISTICS.out.trimmed_fastq, "picard")`
 This passed the `trimmed_fastq` from `QUALITY_STATISTICS` to `READ_GROUPS`, but also passed the string `"picard"` as an input. This type of string addition allows for flexible logic and commands in the `READ_GROUPS` (and other) processes. See additional notes in the module section above on using strings are variables within the process itself. 
 
-Line 74: is a logic block that preforms different processes if a pipeline is run with `"${params.gen_org}" == 'human'`. The use of logic blocks of this nature provides flexibility to the workflow when multiple differing sets of related analyses are required based on species, strain or other analysis factors. 
-
-
-
+**Line 74**: is a logic block that performs different processes if a pipeline is run with `"${params.gen_org}" == 'human'`. The use of logic blocks of this nature provides flexibility to the workflow when multiple differing sets of related analyses are required based on species, strain or other analysis factors. 
 
 ## How to develop and add a new pipeline to this repository. 
 
-1. Create a new branch with the pipeline name as the branch name.
-2. Checkout branch. 
-3. Add new `*.nf` file in `workflows/`, where `*` is the name of pipeline. 
-4. Add new `*.config` file in `config/`, where `*` is the name of pipeline.
-5. Add new `bin/*` directory, where `*` is the name of pipeline.
-6. Add new `help/*.nf`, where `*` is the name of pipeline.
-7. Add new pipeline logic to `main.nf`
-7. Develop new modules and module processes as required. 
+#. Create a new branch with the pipeline name as the branch name.
+#. Checkout branch. 
+#. Add new `*.nf` file in `workflows/`, where `*` is the name of pipeline. 
+#. Add new `*.config` file in `config/`, where `*` is the name of pipeline.
+#. Add new `bin/*` directory, where `*` is the name of pipeline.
+#. Add new `help/*.nf`, where `*` is the name of pipeline.
+#. Add new pipeline logic to `main.nf`
+#. Develop new modules and module processes as required. 
     Modules should:   
-    1. Be Universal (not pipeline specific, unless absolutely no other choice).  
-    2. Be Linked to a public container.  
-    3. Contain all options and tool flags, or a method for adding command options should a user require them. 
-    4. Follow the style and coding conventions outlined above in the module example.
-    5. Be tested with example data. 
+    - Be universal (not pipeline specific, unless absolutely no other choice).  
+    - Be linked to a publicly accessible container.  
+    - Contain all options and tool flags, or a method for adding command options should a user require them. 
+    - Follow the style and coding conventions outlined above in the module example.
+    - Be tested with example data. 
 
-   **NOTE!** Existing module processes _should not be changed **WITHOUT GOOD CAUSE**_. The module process are linked to pipelines and should be regarded as immutable, unless a valid reason is given. The reason for changing a module process **MUST** be provided in the final PR and release notes, or the PR will be rejected. 
-
-8. Develop pipeline.
-    Pipeline should:
-    1. Be flexible with respect to species as needed (i.e., a single pipeline for mouse and human, unless absolutely required for method).
-    2. Have all parameters within the `config/*.config` file, where `*` is the name of the pipeline.
-        1. Parameters should have intuitive names, and ideally comments should be used to indicate where parameters are used. 
-    3. Pipeline specific scripts should be stored in `bin/*`, where `*` is the name of the pipeline. New universal scripts are stored in `bin/shared`
-    4. Follow the style and coding conventions outlined above in the pipeline example.
-    5. Be fully tested.  
-9. Ensure all reference files are deposited in `/projects/omics_share` in the appropriate way. 
-9. Pipeline should be benchmarked with synthetic or real data. 
+   **NOTE!** Existing modules are intended to be immutable, barring bug-fixes. A justification for changing a module process must be provided in the final PR and release notes, or the PR will be rejected. 
+#. Develop pipeline, which should:
+    - Be flexible with respect to species as needed (i.e., a single pipeline for mouse and human, unless absolutely required for method).
+    - Have all parameters within the `config/*.config` file, where `*` is the name of the pipeline.
+        - Parameters should have intuitive names, and ideally comments should be used to indicate where parameters are used. 
+    - Pipeline specific scripts should be stored in `bin/*`, where `*` is the name of the pipeline. New universal scripts are stored in `bin/shared`
+    - Follow the style and coding conventions outlined above in the pipeline example.
+    - Be fully tested.  
+#. Ensure all reference files are deposited in `/projects/omics_share` in the appropriate way. 
+#.  Pipeline should be benchmarked with synthetic or real data. 
     1. Data, and notes on how it was generated to be provided and stored in `/projects/omics_share` 
-10. Fully document the pipeline
-    1. Pipeline steps. 
-    2. All workflow input parameters.
-    3. Any special considerations for running the pipeline. 
-    4. Expected output
-    5. Optional output
-    6. Expected run time (if available)
-    7. Follow the style and documentation conventions in use in this repo. 
-11. Provide help documentation in the `help/*.nf` file, where `*` is the name of the pipeline. 
-    1. Help text for all configuration parameters must be present. 
-12. Update release notes
-    1. New modules
-    2. Existing module changes (e.g., tool additions)
-    3. New pipelines. 
-    4. Pipeline changes. 
-13. Initial a pull request, and specify reviewers for final code review before merge. 
-14. Pipeline is merged into main, and is released! 
+#.  Fully document the pipeline
+    - Pipeline steps. 
+    - All workflow input parameters.
+    - Any special considerations for running the pipeline. 
+    - Expected output
+    - Optional output
+    - Expected run time (if available)
+    - Follow the style and documentation conventions in use in this repo. 
+#.  Provide help documentation in the `help/*.nf` file, where `*` is the name of the pipeline. 
+    - Help text for all configuration parameters must be present. 
+#.  Update release notes
+    - New modules
+    - Existing module changes (e.g., tool additions)
+    - New pipelines. 
+    - Pipeline changes. 
+#.  Initial a pull request, and specify reviewers for final code review before merge. 
+#.  Pipeline is merged into main, and is released! 
