@@ -79,21 +79,21 @@ There are additional parameters that point to required scripts for processing da
 | `*/*_GATKcombined_raw.vcf`                 | (mouse only optional for human) from GATK_MERGEVCF_LIST                                                                                               |
 | `*/*_selectedvariants_INDEL.vcf`           | Selected INDEL variants from GATK_SELECTVARIANTS                                                                                                      |
 | `*/*_selectedvariants_SNP.vcf`             | Selected SNP variants from GATK_SELECTVARIANTS                                                                                                        |
-| `*/*_snpeff.html`                          | From SNPEFF                                                                                                                                           |
-| `*/*_snpeff.vcf`                           | From SNPEFF                                                                                                                                           |
-| `*/*_snpsift.txt`                          | Extracted fields from SNPSIFT_EXTRACTFIELDS                                                                                                           |
+| `*/*_snpeff_dbNSFPanno.vcf`                | From SNPEFF. The filtered VCF with dbNSFP annotations.                                                                                                |
 | `*/*_variantfiltration_INDEL_filtered.vcf` | Filtered INDEL from GATK_VARIANTFILTRATION                                                                                                            |
 | `*/*_variantfiltration_SNP_filtered.vcf`   | Filtered SNP from GATK_VARIANTFILTRATION                                                                                                              |
 | `*/stats/*_AlignmentMetrics.txt`           | Alignment metrics from PICARD_COLLECTALIGNMENTSUMARYMETRICS                                                                                           |
 | `*/stats/*_dup_metrics.txt`                | Duplicate metrics from PICARD_MARKDUPLICATES                                                                                                          |
 | `*/stats/*.fastq.gz_stat`                  | Statistics output from quality trimming using QUALITY_STATS process                                                                                   |
 | `*/stats/*_summary_stats.txt`              | Concatenated summary stats from AGGREGATE_STATS. Includes stats from: QUALITY_STATISTICS, PICARD_MARKDUPLICATES, PICARD_COLLECTALIGNMENTSUMARYMETRICS |
-| `*/*_GATKcombined.vcf`                     | (human only) INDEL and SNP merged vcf from GATK_MERGEVCF                                                                                              |
-| `*/*_INDEL.vcf`                            | (human only)                                                                                                                                          |
-| `*/*_SNP.vcf`                              | (human only)                                                                                                                                          |
+| `*/*_INDEL.vcf`                            | (human only) Raw INDEL calls                                                                                                                          |
+| `*/*_SNP.vcf`                              | (human only) Raw SNP calls                                                                                                                            |
 | `*/*_snpeff_INDEL.vcf`                     | (human only) from SNPEFF_HUMAN                                                                                                                        |
 | `*/*_snpeff_SNP.vcf`                       | (human only) from SNPEFF_HUMAN                                                                                                                        |
 | `*/stats/*_recal_data.table`               | (human only) (human only) recalibrated table for BQSR from GATK_BASERECALIBRATOR                                                                      |
+| `*/*_GATKcombined.vcf`                     | Final VCF file, with filtered annotated INDEL and SNP calls                                                                                           |
+| `*/*_snpsift_finalTable.txt`               | Extracted fields from final VCF, in tabular format. From SNPSIFT_EXTRACTFIELDS                                                                        |
+
 
 # Pipeline Options Outputs
 
