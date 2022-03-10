@@ -41,7 +41,7 @@ When a pipeline is run, if a container does not already exist in the “singular
 The second option `organize_by` is default set to `“sample”` so that each output folder is organized as the `sampleID` and all subsequent analysis outputs for said sample are stored in the folder. The alternative option is to set this to `“analysis”` where each analysis will have a folder and each samples output for said analysis will be put in that folder. For example, after trimming the sequences you may want a single folder with all of the trimmed sequences rather than a sample specific folders that you need to traverse to find all trimmed sequences.  
 
 Notes on output:   
-1. Copy **NOT** move is the preferred method to publish output.    
+1. Copy **NOT** move is the preferred method to publish output. 
     - e.g., `publishDir "${params.pubdir}/${ params.organize_by=='sample' ? sampleID : 'rsem' }", pattern: "*stats", mode:'copy'` where `mode:'copy'` species to copy the output to the output directory. 
     
 2. Outputs can be organized into sub-directories. 
