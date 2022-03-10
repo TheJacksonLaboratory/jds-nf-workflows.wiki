@@ -175,6 +175,7 @@ This passed the `trimmed_fastq` from `QUALITY_STATISTICS` to `READ_GROUPS`, but 
     - Be tested with example data. 
 
    **NOTE!** Existing modules are intended to be immutable, barring bug-fixes. A justification for changing a module process must be provided in the final PR and release notes, or the PR will be rejected. 
+
 9. Develop pipeline, which should:
     - Be flexible with respect to species as needed (i.e., a single pipeline for mouse and human, unless absolutely required for method).
     - Have all parameters within the `config/*.config` file, where `*` is the name of the pipeline.
