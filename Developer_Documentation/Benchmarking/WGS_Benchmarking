@@ -1,3 +1,5 @@
+
+
 # WGS Benchmarking Data
 
 The run scripts for WGS were moved from the root WGS directory to inside `Mouse` and `Human` respectfully. The path structure was changed in the NEAT call to reflect this. 
@@ -63,6 +65,8 @@ singularity run ../neat-genreads_latest.sif python /app/genReads.py \
         --gz
 ```
 
+
+
 ### Post File Build
 
 ```
@@ -89,7 +93,6 @@ bgzip Mus_musculus.GRCm38_simVar_5x_ALLchr_golden_sorted.vcf
 tabix -f -p vcf Mus_musculus.GRCm38_simVar_5x_ALLchr_golden_sorted.vcf.gz
 
 ```
-
 
 
 ## Human

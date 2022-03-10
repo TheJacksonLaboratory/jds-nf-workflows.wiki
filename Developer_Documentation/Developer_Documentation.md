@@ -209,8 +209,8 @@ A clean copy of the benchmarking run scripts and directory structure is located 
 
 To run all jobs, copy this folder to `/fastscratch/` and run the script `start_all_runs.sh` 
 
-Notes on the generation of individual datasets: 
+## Notes on the generation of individual datasets: 
 
-[WES](Benchmarking/WES_Benchmarking)
-[WGS](Benchmarking/WGS_Benchmarking)
-[RNA](Benchmarking/RNA_Benchmarking)
+### [WES](Benchmarking/WES_Benchmarking)  
+### [WGS](Benchmarking/WGS_Benchmarking)  
+### [RNA](Benchmarking/RNA_Benchmarking)  
