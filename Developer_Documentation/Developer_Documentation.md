@@ -42,7 +42,7 @@ The second option `organize_by` is default set to `“sample”` so that each ou
 
 Notes on output: 
 1. Copy **NOT** move is the preferred method to publish outputs.  
-   - e.g., `publishDir "${params.pubdir}/${ params.organize_by=='sample' ? sampleID : 'rsem' }", pattern: "*stats", mode:'copy'` where `mode:'copy'` species to copy the output to the output directory. 
+    - e.g., `publishDir "${params.pubdir}/${ params.organize_by=='sample' ? sampleID : 'rsem' }", pattern: "*stats", mode:'copy'` where `mode:'copy'` species to copy the output to the output directory. 
     
 2. Outputs can be organized into sub-directories. 
     - e.g., `publishDir "${params.pubdir}/${ params.organize_by=='sample' ? sampleID+'/stats' : 'quality_stats' }", pattern: "*fastq.gz_stat", mode:'copy'`. where `sampleID+'/stats'` specifies that the output be placed in a `stats` subdirectory when output is organized by `sample`. 
@@ -52,17 +52,17 @@ Notes on output:
 
 4. Not all outputs in the output stream from a tool or module need be published.   
 
-Line 14: captures inputs. The majority of inputs are typically passed to the module as tuples with a `sampleID` which is a value, followed by the file(s) of interest. In general, one file per input is preferred so that parsing/decision making stays transparent. However, in this case we have a reads channel that may contain paired end or single end reads. The module is coded to allow for either PE or SE data, and contains a logic statement in the script section to process the data based on type (see line 24-31). The use of logic and parameter passing is discussed more decision later.  
+**Lines 14-15**: capture inputs. The majority of inputs are typically passed to the module as tuples with a `sampleID` which is a value, followed by the file(s) of interest. In general, one file per input is preferred so that parsing/decision making stays transparent. However, in this case we have a reads channel that may contain paired end or single end reads. The module is coded to allow for either PE or SE data, and contains a logic statement in the script section to process the data based on type (see line 24-31). The use of logic and parameter passing is discussed further below.  
 
-Lines 17-18: describes the outputs. Again, output are preferred to be a tuple with `sampleID` and a single file of interest where possible. However, this may not always be the case. Using the `emit` argument at the end of the output allows us to utilize a simple syntax in the `workflow` so that information is transparently passed from one process to another. This will be shown and discussed further in the example workflow below, but briefly, outputs that have passed out with `emit` are accessible to downstream processes with the following syntax: `PROCESS_NAME.out.emit_name` where `PROCESS_NAME` is the name of the process, followed by `“out”`, and then `emit`name” which is what you named the output. In this case to get the trimmed fastq files we would say `QUALITY_STATISTICS.out.trimmed_fastq`, where `trimmed_fastq` was set by `emit: trimmed_fastq`.
+**Lines 17-19**: describes the outputs. Again, output are preferred to be a tuple with `sampleID` and a single file of interest where possible. However, this may not always be the case. Using the `emit` argument at the end of the output allows the use of simple syntax in the workflow so that information is transparently passed from one process to another. This will be shown and discussed further in the example workflow below, but briefly, outputs that are passed with `emit` are accessible to downstream processes with the following syntax: `PROCESS_NAME.out.emit_name` where `PROCESS_NAME` is the name of the process. In this case, to get the trimmed fastq files we would say `QUALITY_STATISTICS.out.trimmed_fastq`, where `trimmed_fastq` was set by `emit: trimmed_fastq`.
 
-Lines 21-36: is the `script` section. This section is where the tool or code will be called, and final logic statements will be executed. The command call is fully dependent on the container that is to used in the process. To guide the required command, command path, and command options, it is recommended to test the container and commands to be used prior to coding the `script` step. In this example, python and with all dependencies already present in the container path. 
+**Lines 21-36**: is the `script` section. This section is where the tool or code will be called, and final logic statements will be executed. The command call is fully dependent on the container that is to used in the process. To guide the required command, command path, and command options, it is recommended to test the container and commands to be used prior to coding the `script` step. In this example, python and with all dependencies already present in the container path. 
 
-Line 22 calls the `“log.info”` statement, which adds that information to the “.nextflow.log” as well as the “slurm-*jobid*.out” files. This is a required command. 
+**Line 22** calls the `log.info` statement, which adds that information to the `.nextflow.log` as well as the `slurm-\*jobid\*.out` files. This is a required command. 
 
-Lines 24-31: is a logic block that references a global parameter: `params.read_type`. This logic sets a parameter used in the command that follows. The use of logic blocks and passed parameters is the preferred way to manage pipeline specific, or optional tool/command parameters. Parameters for individual tools should be passed either as global parameters, or as inputs from the workflow (which are discussed below). 
+**Lines 24-31**: is a logic block that references a global parameter: `params.read_type`. This logic sets a parameter used in the command that follows.   
 
-In this case it is expected that the global parameter `read_type` will be set by a configuration file (see for example `“config/rnaseq.config”`), or as a flag at run time by the user. This logic block sets the variable `inputfq`, which is a list of reads and will have 1 or 2 read files based on if `fq_reads` has 1 or 2 files. A second variable is also set in this logic block `mode_HQ`, which takes a slightly different command structure for SE or PE data. The use of such logic blocks, passed parameters, and variables gives flexibility to the module process. It allows for one process to function in this case for either paired end or single end data inputs. 
+In this case it is expected that the global parameter `read_type` will be set by a configuration file (see for example `config/rnaseq.config`), or as a flag at run time by the user. This logic block sets the variable `inputfq`, which is a list of reads and will have 1 or 2 read files based on if `fq_reads` has 1 or 2 files. A second variable is also set in this logic block `mode_HQ`, which takes a slightly different command structure for SE or PE data. The use of such logic blocks, passed parameters, and variables gives flexibility to the module process. It allows for one process to function in this case for either paired end or single end data inputs. 
 
 > Note: You can pass strings to the process from the workflow, which provides another way to modify commands within a process. An empty variable can be used as a place holder in a process for any additional optional parameters not captured in the command block.  
 >
@@ -83,15 +83,12 @@ In this case it is expected that the global parameter `read_type` will be set by
   }
   ```
 > When this process is called from a workflow:   
-> `EXAMPLE_PROCESS(input_channel, '-a addional_command_flags -b options -c')`  
-> the string `'-a addional_command_flags -b options -c'` will be set to the variable `command_options` in `EXAMPLE_PROCESS`. 
+> `EXAMPLE_PROCESS(input_channel, '-a additional_command_flags -b options -c')`  
+> the string `'-a additional_command_flags -b options -c'` will be set to the variable `command_options` in `EXAMPLE_PROCESS`. 
 
-Lines 33-35: contains the code that executes the tool. In this case, a python script set by another global parameter `${params.filter_trim}`.
+**Lines 33-36**: contains the code that executes the tool. In this case, a Python script set by another global parameter `${params.filter_trim}`.
 
-The tool script is bracketed on top and bottom by three sets of double quotes (“””). These quotes instruct Nextflow that this is the script section, and allows for the use of Nextflow variables in this block. Nextflow does allow for shell scripting to be used at run time rather than the standard Nextflow process syntax when [three single quotes](https://www.nextflow.io/docs/latest/process.html#shell) (''') are used. However, this is a rare use case and not discussed here. Nextflow variables in a script should be written with a dollar sign and closed in brackets. E.g., `${params.variable}` or `${variable}`. You can call any global, local, or [introspective](https://www.nextflow.io/docs/latest/metadata.html?highlight=introspective) variable here. 
-
-The above text outlines the Module Processes best practice convention. There are always exceptions; however, such exceptions will be rare and should be resorted to only when absolutely needed.
-
+The module script is bracketed on top and bottom by three sets of double quotes (“””). These quotes instruct Nextflow that this is the script section, and allows for the use of Nextflow variables in this block. Nextflow does allow for shell scripting to be used at run time rather than the standard Nextflow process syntax when [three single quotes](https://www.nextflow.io/docs/latest/process.html#shell) (''') are used. However, it is preferable to have scripts in the `bin/` folder and call them from modules, rather than embedding scripts in the modules themselves. Nextflow variables in a script should be written with a dollar sign and closed in brackets. E.g., `${params.variable}` or `${variable}`. You can call any global, local, or [introspective](https://www.nextflow.io/docs/latest/metadata.html?highlight=introspective) variable here. 
 
 
 ## Example Pipeline Workflow ([`workflows/rnaseq.nf`](workflows/rnaseq.nf))
