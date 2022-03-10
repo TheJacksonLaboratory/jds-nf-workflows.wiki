@@ -174,7 +174,7 @@ This passed the `trimmed_fastq` from `QUALITY_STATISTICS` to `READ_GROUPS`, but 
     - Follow the style and coding conventions outlined above in the module example.
     - Be tested with example data. 
 
-   **NOTE!** Existing modules are intended to be immutable, barring bug-fixes. A justification for changing a module process must be provided in the final PR and release notes, or the PR will be rejected. 
+   **NOTE!** Existing modules are intended to be immutable, barring bug-fixes. A justification for changing a module must be provided in the final PR and release notes, or the PR will be rejected. 
 
 9. Develop pipeline, which should:
     - Be flexible with respect to species as needed (i.e., a single pipeline for mouse and human, unless absolutely required for method).
@@ -184,16 +184,15 @@ This passed the `trimmed_fastq` from `QUALITY_STATISTICS` to `READ_GROUPS`, but 
     - Follow the style and coding conventions outlined above in the pipeline example.
     - Be fully tested.  
 10. Ensure all reference files are deposited in `/projects/omics_share` in the appropriate way. 
-11.  Pipeline should be benchmarked with synthetic or real data. 
-    - Data, and notes on how it was generated to be provided and stored in `/projects/omics_share` 
-12.  Fully document the pipeline
-    - Pipeline steps. 
-    - All workflow input parameters.
-    - Any special considerations for running the pipeline. 
-    - Expected output
-    - Optional output
-    - Expected run time (if available)
-    - Follow the style and documentation conventions in use in this repo. 
+11. Pipeline should be benchmarked with synthetic or real data. 
+    - Test data, and notes on how it was generated to be provided and stored in `/projects/omics_share` 
+12.  Fully document the pipeline, specifying:
+    - pipeline steps. 
+    - all workflow input parameters.
+    - any special considerations for running the pipeline.
+    - expected output.
+    - optional output.
+    - expected run time (if available).
 13.  Provide help documentation in the `help/*.nf` file, where `*` is the name of the pipeline. 
     - Help text for all configuration parameters must be present. 
 14.  Update release notes
