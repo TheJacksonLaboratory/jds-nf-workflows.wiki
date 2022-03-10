@@ -202,3 +202,15 @@ This passed the `trimmed_fastq` from `QUALITY_STATISTICS` to `READ_GROUPS`, but 
     - Pipeline changes. 
 15.  Initial a pull request, and specify reviewers for final code review before merge. 
 16.  Pipeline is merged into main, and is released! 
+
+# Benchmarking Documentation 
+
+A clean copy of the benchmarking run scripts and directory structure is located here: `/projects/omics_share/meta/scripts/benchmarking/CLEAN_BENCHMARK_FOLDERS` 
+
+To run all jobs, copy this folder to `/fastscratch/` and run the script `start_all_runs.sh` 
+
+Notes on the generation of individual datasets: 
+
+[WES](Benchmarking/WES_Benchmarking)
+[WGS](Benchmarking/WGS_Benchmarking)
+[RNA](Benchmarking/RNA_Benchmarking)
