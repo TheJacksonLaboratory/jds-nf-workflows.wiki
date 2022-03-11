@@ -1,3 +1,9 @@
+# RNA Benchmarking Documentation
+
+What follows is text from an `R` based Jupyter notebook that generate simulated RNA data. The output from the pipeline is then compared against truth. 
+
+The Jupyter notebook is found here: `/projects/omics_share/meta/scripts/benchmarking`
+
 # Library Load
 
 
