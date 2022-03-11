@@ -202,4 +202,3 @@ This passed the `trimmed_fastq` from `QUALITY_STATISTICS` to `READ_GROUPS`, but 
     - Pipeline changes. 
 15.  Initial a pull request, and specify reviewers for final code review before merge. 
 16.  Pipeline is merged into main, and is released! 
-
