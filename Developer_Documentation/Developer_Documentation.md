@@ -213,4 +213,4 @@ To run all jobs, copy this folder to `/fastscratch/` and run the script `start_a
 
 ### [WES](Benchmarking/WES_Benchmarking)  
 ### [WGS](Benchmarking/WGS_Benchmarking)  
-### [RNA](Benchmarking/RNA_Benchmarking)  
+### [RNA](Benchmarking/RNA_Benchmarking/GenerateRNA.md)  
