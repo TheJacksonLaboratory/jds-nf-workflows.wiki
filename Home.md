@@ -1,5 +1,7 @@
 # JAX NGS Operations Nextflow Pipeline Documentation
 
+<<toc>> 
+
 ## Objective
 
 This JAX NGS operations Nextflow pipeline repository contains multiple analysis pipelines, tools, and scripts that can be easily pulled and utilized by an end user.
