@@ -18,7 +18,7 @@ Steps:
 
 # Validation Results
 
-[Validation results are available here](WES_Benchmark_Validation)
+[Validation results are available here](WES-Benchmark-Validation)
 
 # Generation of Data
 

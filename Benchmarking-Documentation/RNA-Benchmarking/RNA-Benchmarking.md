@@ -499,7 +499,7 @@ plot(mouse_1m_joined_data$NReads, mouse_1m_joined_data$expected_count, xlab = 'T
 
 
     
-[[images/output_30_0.png]]
+[[output_30_0.png]]
     
 
 
@@ -510,7 +510,7 @@ plot(mouse_30m_joined_data$NReads, mouse_30m_joined_data$expected_count, xlab = 
 
 
     
-[[images/output_31_0.png]]
+[[output_31_0.png]]
     
 
 
@@ -726,7 +726,7 @@ plot(human_1m_joined_data$NReads, human_1m_joined_data$expected_count, xlab = 'T
 
 
     
-[[images/output_43_0.png]]
+[[output_43_0.png]]
     
 
 
@@ -737,7 +737,7 @@ plot(human_30m_joined_data$NReads, human_30m_joined_data$expected_count, xlab = 
 
 
     
-[[images/output_44_0.png]]
+[[output_44_0.png]]
     
 
 

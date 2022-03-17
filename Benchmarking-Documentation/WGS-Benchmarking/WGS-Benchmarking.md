@@ -18,7 +18,7 @@ Steps:
 
 # Validation Results
 
-[Validation results are available here](WGS_Benchmark_Validation)
+[Validation results are available here](WGS-Benchmark-Validation)
 
 # Generation of Data
 
