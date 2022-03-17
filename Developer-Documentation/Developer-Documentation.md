@@ -3,7 +3,7 @@ The rest of this section is dedicated to the developer. If you look at the root 
  
 ## Brief Description of Folders:
 
-![Dev Folder Arrangement](images/dev_folders.png)
+[[images/dev_folders.png]]
 
 `bin`: This folder holds scripts that are shared among pipelines or specific to pipelines. These scripts are typically Python, Perl, or other languages that will be accessed by various containers.  
 
@@ -13,16 +13,16 @@ The rest of this section is dedicated to the developer. If you look at the root 
 
 `main.nf`: This file contains the logic block related to starting individual pipelines. 
 
-![main nf](images/main_nf.png)
+[[images/main_nf.png]]
 
 `nextflow.config`: The global configuration file used by all workflows. This file is reserved for configurations related to things such as HPC batch job submission, and Singularity execution. 
 
-![nextflow config](images/nextflow_config.png)
+[[images/nextflow_config.png]]
 
 
 ## Example Module Process ([`modules/quality_stats.nf`](modules/quality_stats.nf))
 
-![module file](images/module_file.png)
+[[images/module_file.png]]
 
 **Line 1**: Names the process `QUALITY_STATISTICS`. By convention the process is in _all capital letters_. 
 
@@ -94,8 +94,8 @@ The module script is bracketed on top and bottom by three sets of double quotes 
 
 ## Example Pipeline Workflow ([`workflows/rnaseq.nf`](workflows/rnaseq.nf))
 
-![Workflow 1](images/workflow_1.png)
-![Workflow 2](images/workflow_2.png)
+[[images/workflow_1.png]]
+[[images/workflow_2.png]]
 
 The above is the `rnaseq.nf` workflow file. A workflow calls modules to perform a series of desired tasks.   
 

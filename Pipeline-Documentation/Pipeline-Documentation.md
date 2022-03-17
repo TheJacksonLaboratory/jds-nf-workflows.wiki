@@ -8,7 +8,7 @@ Each pipeline functions based on a standardized framework, which was inspired by
 `ssh login.sumner.jax.org`
 
 2)	Install `Nextflow` in Home Directory:
-See [Nextflow Installation](Nextflow_Installation)
+See [Nextflow Installation](Nextflow-Installation/Nextflow-Installation)
 - Note: Nextflow can be installed anywhere, but for the purposes of the documentation it is assumed to be located in the home directory (e.g. `~/nextflow`)
 
 3)	Clone Repo (or Pull Updated Repo):  
@@ -35,11 +35,11 @@ Now that you understand how to use the toy example you can move on to running a 
 
 Additional information for each pipeline is contained on individual pages: 
 
-[RNA sequencing](Pipeline_ReadMe/RNA_sequencing_Documentation)
+[RNA sequencing](RNA-Pipeline-ReadMe/RNA-Pipeline-ReadMe)
 
-[Whole Exome Sequencing ](Pipeline_ReadMe/Whole_Exome_Sequencing_Documentation)
+[Whole Exome Sequencing ](WES-Pipeline-ReadMe/WES-Pipeline-ReadMe)
 
-[Whole Genome Sequencing](Pipeline_ReadMe/Whole_Genome_Sequencing_Documentation)
+[Whole Genome Sequencing](WGS-ReadMe/WGS-ReadMe)
 
 ### Global Pipeline Configs (`nextflow.config`)
 
