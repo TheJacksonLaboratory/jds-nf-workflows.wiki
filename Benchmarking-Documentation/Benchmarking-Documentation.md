@@ -6,9 +6,9 @@ To run all jobs, copy this folder to `/fastscratch/` and run the script `start_a
 
 ## Notes on the generation of individual datasets: 
 
-### [WES](WES_Benchmarking/WES_Benchmarking)  
-### [WGS](WGS_Benchmarking/WGS_Benchmarking)  
-### [RNA](RNA_Benchmarking/GenerateRNA)  
+### [WES](WES-Benchmarking/WES-Benchmarking)  
+### [WGS](WGS-Benchmarking/WGS-Benchmarking)  
+### [RNA](RNA-Benchmarking/RNA-Benchmarking)  
 
 ## Run time summaries for benchmark data: 
 
