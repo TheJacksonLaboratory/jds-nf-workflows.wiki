@@ -6,6 +6,29 @@ To run all jobs, copy this folder to `/fastscratch/` and run the script `start_a
 
 ## Notes on the generation of individual datasets: 
 
-### [WES](WES_Benchmarking)  
-### [WGS](WGS_Benchmarking)  
-### [RNA](RNA_Benchmarking/GenerateRNA.md)  
+### [WES](WES_Benchmarking/WES_Benchmarking)  
+### [WGS](WGS_Benchmarking/WGS_Benchmarking)  
+### [RNA](RNA_Benchmarking/GenerateRNA)  
+
+## Run time summaries for benchmark data: 
+
+### WES
+
+WES is simulated at ~60X coverage for each WES array. The following are Nextflow run reports from the WGS pipeline.
+
+#### [WES - Mouse](RunTimes/mouse_wes_report.html)   
+#### [WES - Human](RunTimes/human_wes_report.html)   
+
+### WGS
+
+WGS is simulated at ~10X coverage for each species. The following are Nextflow run reports from the WES pipeline.
+
+#### [WGS - Mouse](RunTimes/mouse_wgs_report.html)  
+#### [WGS - Human](RunTimes/human_wgs_report.html)  
+
+### RNA
+
+There are two RNA samples run concurrently during benchmarking: 1million reads, and 30millions reads. The following are Nextflow run reports from the RNAseq pipeline.
+
+#### [RNA - Mouse](RunTimes/mouse_rnaseq_report.html)  
+#### [RNA - Human](RunTimes/human_rnaseq_report.html)   
