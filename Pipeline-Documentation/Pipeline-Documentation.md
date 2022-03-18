@@ -2,7 +2,7 @@
 
 Each pipeline functions based on a standardized framework, which was inspired by [NF-core, an open-source group developing Nextflow (NF) pipelines](https://nf-co.re/). The framework we have established allows a user to call any pipeline from this repository from a single script using with a restricted vocabulary of parameters.   
 
-## Quick Start for JAX Users
+# Quick Start for JAX Users
 
 1)	Secure shell login to Sumner: 
 `ssh login.sumner.jax.org`
@@ -29,19 +29,7 @@ By default this script runs an example workflow. To run a different pipeline, ch
 
 Now that you understand how to use the toy example you can move on to running a full pipeline 
 
-
-
-# Pipeline Level Documentation
-
-Additional information for each pipeline is contained on individual pages: 
-
-[RNA sequencing](RNA-Pipeline-ReadMe/RNA-Pipeline-ReadMe)
-
-[Whole Exome Sequencing ](WES-Pipeline-ReadMe/WES-Pipeline-ReadMe)
-
-[Whole Genome Sequencing](WGS-ReadMe/WGS-ReadMe)
-
-### Global Pipeline Configs (`nextflow.config`)
+# Global Pipeline Configs (`nextflow.config`)
 
 These parameters are utilized by all pipelines
 
@@ -57,6 +45,15 @@ These parameters are utilized by all pipelines
 | `-w`            | `/<PATH>`                               | The directory that all intermediary files and nextflow processes utilize. This directory can become quite large. This should be a location on `/fastscratch` or other directory with ample storage.|
 	
 
+# Pipeline Level Documentation
+
+Additional information for each pipeline is contained on individual pages: 
+
+[RNA sequencing](RNA-Pipeline-ReadMe/RNA-Pipeline-ReadMe)
+
+[Whole Exome Sequencing ](WES-Pipeline-ReadMe/WES-Pipeline-ReadMe)
+
+[Whole Genome Sequencing](WGS-Pipeline-ReadMe/WGS-Pipeline-ReadMe)
 
 
 

@@ -107,6 +107,8 @@ python /projects/omics_share/mouse/GRCm38/supporting_files/benchmarking_data/NEA
 ### Post First Run Build
 
 ```
+conda activate cleanenv
+
 gunzip *golden*
 ls *.vcf | xargs -n1 bgzip
 
@@ -123,7 +125,8 @@ vcf-sort Mus_musculus.GRCm38_simVar_60x_ALLchr_golden.vcf.gz > Mus_musculus.GRCm
 
 vcftools --vcf Mus_musculus.GRCm38_simVar_60x_ALLchr_golden_sorted.vcf --out Mus_musculus.GRCm38_simVar_60x_ALLchr_golden_WES_intersect --bed target_beds/mm10Exome_v4_12-19.1.mm10.baits_merged.bed --recode --recode-INFO-all
 
-rm Mus_musculus.GRCm38_simVar_60x_ALLchr_golden_WES_intersect.log Mus_musculus.GRCm38_simVar_60x_ALLchr_golden_sorted.vcf Mus_musculus.GRCm38_simVar_60x_ALLchr_golden.vcf.gz 
+mv *_golden* gold_truth_vcf/
+mv mouse* stout
 ```
 
 
@@ -132,7 +135,7 @@ rm Mus_musculus.GRCm38_simVar_60x_ALLchr_golden_WES_intersect.log Mus_musculus.G
 ```
 #!/bin/bash
 
-for i in `ls reference_input/chr*.fa`
+for i in `ls reference_input/*.fa`
 do
 	chrname=`basename ${i%.fa}`
 	sbatch --job-name mouse_$chrname --output mouse_$chrname-%j sim_reads_mouse_secondPass.sh $i 
@@ -169,6 +172,7 @@ python /projects/omics_share/mouse/GRCm38/supporting_files/benchmarking_data/NEA
 		-c 120 \
 		-M 0 \
 		-to 0.02 \
+		--vcf \
 		-E 0.001 \
 		-v gold_truth_vcf/Mus_musculus.GRCm38_simVar_60x_ALLchr_golden_WES_intersect.recode.vcf \
 		--pe 350 30 \
@@ -285,6 +289,8 @@ python /projects/omics_share/human/GRCh38/supporting_files/benchmarking_data/NEA
 ### Post First Run Build
 
 ```
+conda activate cleanenv 
+
 gunzip *golden*
 ls *.vcf | xargs -n1 bgzip
 
@@ -305,6 +311,7 @@ vcftools --vcf Homo_sapiens.GRCh38_simVar_60x_ALLchr_golden_sorted.vcf --out Hom
 
 mv *_golden* gold_truth_vcf/
 
+mv human_chr* stout/
 ```
 
 
@@ -350,6 +357,7 @@ python /projects/omics_share/human/GRCh38/supporting_files/benchmarking_data/NEA
 		-to 0.02 \
 		-E 0.001 \
 		-M 0 \
+		--vcf \
 		-v gold_truth_vcf/Homo_sapiens.GRCh38_simVar_60x_ALLchr_golden_WES_intersect.recode.vcf \
 		--pe 350 30 \
 		-tr target_beds/hg38_liftover_agilent_SureSelect_V4_pChrM_PrimaryOnly_probes_sorted.bed
@@ -361,6 +369,8 @@ python /projects/omics_share/human/GRCh38/supporting_files/benchmarking_data/NEA
 
 ```
 
+conda activate cleanenv
+
 cat *read1.fq.gz >  Homo_sapiens.GRCh38_simVar_60x_allChr_R1_001.fastq.gz
 
 cat *read2.fq.gz >  Homo_sapiens.GRCh38_simVar_60x_allChr_R2_001.fastq.gz
@@ -368,6 +378,26 @@ cat *read2.fq.gz >  Homo_sapiens.GRCh38_simVar_60x_allChr_R2_001.fastq.gz
 mv *allChr_R* simulated_60x_AllChr
 
 mv *_chr*_r* simulated_60x_individual_chr
+
+
+
+gunzip *golden*
+ls *.vcf | xargs -n1 bgzip
+
+for i in `ls *vcf.gz`
+do
+tabix -f -p vcf $i
+done
+
+ls *.vcf.gz > vcfout.list
+
+bcftools merge -m none --file-list vcfout.list -Oz -o Mus_musculus.GRCm38_simVar_60x_FINAL_ALLchr_golden.vcf.gz
+
+gunzip Mus_musculus.GRCm38_simVar_60x_FINAL_ALLchr_golden.vcf.gz
+
+mv *golden* gold_truth_vcf
+mv human* stout 
+
 
 ```
 

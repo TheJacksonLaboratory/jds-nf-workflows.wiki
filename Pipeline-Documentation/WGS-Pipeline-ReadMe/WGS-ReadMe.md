@@ -1,6 +1,6 @@
 # Whole Genome Sequencing (WGS) Documentation
 
-Whole Genome Sequencing Pipeline (`--workflow wgs`)  
+## Whole Genome Sequencing Pipeline (`--workflow wgs`)  
 •	Step 1: Quality Statistics  
 •	Step 2: Get Read Group Information  
 •	Step 3: BWA-MEM Alignment  

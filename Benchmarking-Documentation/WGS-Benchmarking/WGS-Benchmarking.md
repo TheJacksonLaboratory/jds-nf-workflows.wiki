@@ -119,11 +119,18 @@ vcf-sort Mus_musculus.GRCm38_simVar_10x_ALLchr_golden.vcf.gz > Mus_musculus.GRCm
 
 cat *read1.fq.gz >  Mus_musculus.GRCm38_simVar_10x_allChr_R1_001.fastq.gz
 
-cat *read2.fq.gz >  Mus_musculus.GRCm38_simVar_19x_allChr_R2_001.fastq.gz
+cat *read2.fq.gz >  Mus_musculus.GRCm38_simVar_10x_allChr_R2_001.fastq.gz
 
 bgzip Mus_musculus.GRCm38_simVar_10x_ALLchr_golden_sorted.vcf
 
 tabix -f -p vcf Mus_musculus.GRCm38_simVar_10x_ALLchr_golden_sorted.vcf.gz
+
+mv *golden* gold_truth_vcf
+mv mouse* stdout 
+
+mv *allChr*fastq.gz simulated_10x_AllChr
+mv *.fq.gz simulated_10x_individual_chr
+
 
 ```
 
@@ -206,8 +213,11 @@ tabix -f -p vcf Homo_sapiens.GRCh38_simVar_10x_ALLchr_golden_sorted.vcf.gz
 
 mv *_golden* gold_truth_vcf/
 
-mv *allChr_R* simulated_5x_AllChr
+mv human* stout
 
-mv *_chr*_r* simulated_5x_individual_chr
+mv *allChr* simulated_10x_AllChr
+
+mv *.fq.gz simulated_10x_individual_chr
+
 
 ```
