@@ -12,7 +12,7 @@ See [Nextflow Installation](Nextflow-Installation/Nextflow-Installation)
 - Note: Nextflow can be installed anywhere, but for the purposes of the documentation it is assumed to be located in the home directory (e.g. `~/nextflow`)
 
 3)	Clone Repo (or Pull Updated Repo):  
-`git clone https://bitbucket.org/jacksonlaboratory/ngs-ops-nf-pipelines.git`  
+`git clone https://github.com/TheJacksonLaboratory/cs-nf-pipelines.git`  
 
 4)	Start the pipeline: 
 An example run script is provided in this repo:   

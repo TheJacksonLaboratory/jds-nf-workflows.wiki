@@ -3,7 +3,7 @@ The rest of this section is dedicated to the developer. If you look at the root 
  
 ## Repository Structure:
 
-[[images/dev_folders.png]]
+[[images/dev_folders.jpg]]
 
 `bin`: This folder holds scripts that are shared among pipelines or specific to pipelines. These scripts are typically Python, Perl, or other languages that will be accessed by various containers.  
 
@@ -32,7 +32,7 @@ The rest of this section is dedicated to the developer. If you look at the root 
 
 **Lines 5-8**: defines the compute parameters (i.e., cpus, memory [RAM], wallclock) to be used by the process, and any additional cluster options (e.g., `-q batch`). This information is required for each process, and should be reasonable relative to the expected requirements of the process. It's important to profile processes to set these compute parameters to reasonable values, because setting these to arbitrary large values will greatly constrain how jobs are issued and queued.
 
-**Line 10**: defines the container to be used by the process. In this case the container `python_2.7.sif` is defined locally, and it must exist the in the specified `singularity_cache` directory. Using local containers is **NOT** the best or preferred practice. It better to refer to containers as links to repositories such as [Docker Hub](https://hub.docker.com) or [Quay](https://quay.io). In a majority of cases, a container likely already exists that has the software necessary for a Nextflow process ([Biocontainers](https://biocontainers.pro) is a helpful resource for finding publicly available containers). <!--In cases where a container does not already exist, we provide some [guidelines for container development are available for reference](Container_Development).-->
+**Line 10**: defines the container to be used by the process. In this case the container `quay.io/jaxcompsci/python-bz2file:2.7.18` is defined as an external quay.io container. It best practice to refer to containers as links to repositories such as [Docker Hub](https://hub.docker.com) or [Quay](https://quay.io). Using local containers is **NOT** acceptable.  In a majority of cases, a container likely already exists that has the software necessary for a Nextflow process. [Biocontainers](https://biocontainers.pro) is a helpful resource for finding publicly available containers. <!--In cases where a container does not already exist, we provide some [guidelines for container development are available for reference](Container_Development).-->
 
 When a pipeline is run, if a container does not already exist in the “singularity cache” directory then the container will be pulled and stored there. If the container already exists in the cache directory, that container will be used for execution. The cache location is defined for JAX users in the global nextflow.config file as `“/projects/omics_share/meta/containers”`.  
 
