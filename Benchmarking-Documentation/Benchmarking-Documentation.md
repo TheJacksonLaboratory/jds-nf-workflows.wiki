@@ -10,6 +10,10 @@ To run all jobs, copy this folder to `/fastscratch/` and run the script `start_a
 ### [WGS](WGS-Benchmarking/WGS-Benchmarking)  
 ### [RNA](RNA-Benchmarking/RNA-Benchmarking)  
 
+
+
+<!---
+MWL NOTE: Turned off until HTML support can be worked out. 
 ## Run time summaries for benchmark data: 
 
 ### WES
