@@ -37,7 +37,7 @@
 ## [Benchmarking Documentation](Benchmarking-Documentation)
 
 * [RNA](RNA-Benchmarking)  
-    * [RNA Validation](RNA-Benchmark-Validation)
+    * [RNA Validation](RNA-Benchmark)
 * [WES](WES-Benchmarking)  
     * [WES Validation](WES-Benchmark-Validation)
 * [WGS](WGS-Benchmarking)  
