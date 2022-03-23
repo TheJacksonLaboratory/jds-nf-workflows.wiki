@@ -4,26 +4,50 @@ Each pipeline functions based on a standardized framework, which was inspired by
 
 # Quick Start for JAX Users
 
-1)	Secure shell login to Sumner: 
+1)	Secure shell login to Sumner:   
 `ssh login.sumner.jax.org`
 
 2)	Install `Nextflow` in Home Directory:
-See [Nextflow Installation](Nextflow-Installation/Nextflow-Installation)
+See [Nextflow Installation](Nextflow-Installation/Nextflow-Installation)  
 - Note: Nextflow can be installed anywhere, but for the purposes of the documentation it is assumed to be located in the home directory (e.g. `~/nextflow`)
 
-3)	Clone Repo (or Pull Updated Repo):  
+3)	Clone Repo (or Pull Updated Repo):   
 `git clone https://github.com/TheJacksonLaboratory/cs-nf-pipelines.git`  
 
 4)	Start the pipeline: 
 An example run script is provided in this repo:   
 `sbatch run.sh` 
 
-Where `run.sh` contains: 
-`~/nextflow main.nf --workflow toy_example --pubdir '/fastscratch/outputDir' -w '/fastscratch/outputDir/work'`
+Where `run.sh` contains:   
 
-**Note:** 
+```
+#!/bin/bash
 
-By default this script runs an example workflow. To run a different pipeline, change the `--workflow` parameter to the desired pipeline. Currently supported options are `wgs`, `wes`, and `rnaseq`. The inputs and parameters for these pipelines are outlined below. For analyses with real data, we recommend that you do not run pipelines from within the `ngs-ops-nf-pipelines` directory. Place the run script in an appropriate working directory, and modify the Nextflow command to contain the complete path of `main.nf` (i.e., `~/nextflow /fastscratch/gs-ops-nf-pipelines/main.nf <... Additional Options ...>`)
+#SBATCH --job-name=CS_nextflow_example
+#SBATCH -p compute
+#SBATCH -q batch
+#SBATCH -t 20:00:00
+#SBATCH --mem=16G
+#SBATCH --ntasks=1
+
+cd $SLURM_SUBMIT_DIR
+
+# LOAD SINGULARITY
+module load singularity
+
+# RUN TEST PIPELINE
+~/nextflow main.nf --workflow rna --sample_folder 'test/rna' --pubdir '/fastscratch/outputDir' -w '/fastscratch/outputDir/work'
+```
+
+
+**Notes:** 
+
+By default the example `run.sh` script runs the rna workflow, using a provided set of 10,000 simulated paired end mouse RNA reads. To run a different pipeline, change the `--workflow` parameter to the desired pipeline.  
+
+Currently supported options are `wgs`, `wes`, and `rnaseq`. The inputs and parameters for these pipelines are outlined below. For analyses with real data, we recommend that you do not run pipelines from within the cloned git directory. Place the run script in an appropriate working directory, and modify the Nextflow command to contain the complete path of `main.nf` (i.e., `~/nextflow /home/USERNAME/main.nf <... Additional Options ...>`)
+
+For all pipelines, running the flag `--help` (e.g, `~/nextflow <PATH>/<TO>/main.nf --workflow rna --help`) will print help documentation for that pipeline and quit. 
+
 
 5)	Try running a full pipeline!  
 
@@ -36,7 +60,7 @@ These parameters are utilized by all pipelines
 
 | Parameter       | Default                                 | Description                                                                                                                                                                                        |
 | --------------- | --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--workflow`    | `toy_example`                           | This is the main parameter that will set the pipeline in motion. Options: `toy_example`, `wgs`, `wes`, `rnaseq`                                                                                    |
+| `--workflow`    | `rnaseq`                                | This is the main parameter that will set the pipeline in motion. Options: `wgs`, `wes`, `rnaseq`                                                                                                   |
 | `--help`        | NA                                      | When this flag is used, pipeline will print help information and quit.                                                                                                                             |
 | `--gen_org`     | `mouse`                                 | This specifies either `mouse` or `human` pipeline version be run. See individual pipeline documentation for more information on species-level differences in analysis pipelines.                   |
 | `--pubdir`      | `/<PATH>`                               | The directory that the saved outputs will be stored.                                                                                                                                               |
