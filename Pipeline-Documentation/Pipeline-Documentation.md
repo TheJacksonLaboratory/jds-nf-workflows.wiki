@@ -14,7 +14,8 @@ See [Nextflow Installation](Nextflow-Installation/Nextflow-Installation)
 3)	Clone Repo (or Pull Updated Repo):   
 `git clone https://github.com/TheJacksonLaboratory/cs-nf-pipelines.git`  
 
-4)	Start the pipeline: 
+4)	Start test data in rna pipeline:  
+
 An example run script is provided in this repo:   
 `sbatch run.sh` 
 
@@ -42,16 +43,14 @@ module load singularity
 
 **Notes:** 
 
-By default the example `run.sh` script runs the rna workflow, using a provided set of 10,000 simulated paired end mouse RNA reads. To run a different pipeline, change the `--workflow` parameter to the desired pipeline.  
+1. By default the example `run.sh` script runs the rna workflow, using a provided set of 10,000 simulated paired end mouse RNA reads. To run a different pipeline, change the `--workflow` parameter to the desired pipeline.  
 
-Currently supported options are `wgs`, `wes`, and `rnaseq`. The inputs and parameters for these pipelines are outlined below. For analyses with real data, we recommend that you do not run pipelines from within the cloned git directory. Place the run script in an appropriate working directory, and modify the Nextflow command to contain the complete path of `main.nf` (i.e., `~/nextflow /home/USERNAME/main.nf <... Additional Options ...>`)
+   Currently supported options are `wgs`, `wes`, and `rnaseq`. The inputs and parameters for these pipelines are outlined below. For analyses with real data, we recommend that you do not run pipelines from within the cloned git directory. Place the run script in an appropriate working directory, and modify the Nextflow command to contain the complete path of `main.nf` (i.e., `~/nextflow /home/USERNAME/main.nf <... Additional Options ...>`)
 
-For all pipelines, running the flag `--help` (e.g, `~/nextflow <PATH>/<TO>/main.nf --workflow rna --help`) will print help documentation for that pipeline and quit. 
+2. For all pipelines, running the flag `--help` (e.g, `~/nextflow <PATH>/<TO>/main.nf --workflow rna --help`) will print help documentation for that pipeline and quit. 
 
+3. Example run scripts for each pipeline are provided in the [`run_scripts`](https://github.com/TheJacksonLaboratory/cs-nf-pipelines/tree/main/run_scripts) directory within the main repository. 
 
-5)	Try running a full pipeline!  
-
-Now that you understand how to use the toy example you can move on to running a full pipeline 
 
 # Global Pipeline Configs (`nextflow.config`)
 
