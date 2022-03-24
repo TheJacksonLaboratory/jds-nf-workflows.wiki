@@ -37,7 +37,7 @@ cd $SLURM_SUBMIT_DIR
 module load singularity
 
 # RUN TEST PIPELINE
-~/nextflow main.nf --workflow rna --sample_folder 'test/rna' --pubdir '/fastscratch/outputDir' -w '/fastscratch/outputDir/work'
+~/nextflow main.nf --workflow rna --gen_org mouse --sample_folder 'test/rna/mouse' --pubdir '/fastscratch/outputDir' -w '/fastscratch/outputDir/work'
 ```
 
 
@@ -51,6 +51,7 @@ module load singularity
 
 3. Example run scripts for each pipeline are provided in the [`run_scripts`](https://github.com/TheJacksonLaboratory/cs-nf-pipelines/tree/main/run_scripts) directory within the main repository. 
 
+4. Example 10,000 paired end reads for mouse and human for all data types (i.e., RNA, WES, WGS) are provided in [`test`](https://github.com/TheJacksonLaboratory/cs-nf-pipelines/tree/main/test) directory within the main repository. These small datasets can be used to validate that the pipelines are functional. 
 
 # Global Pipeline Configs (`nextflow.config`)
 
