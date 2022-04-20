@@ -37,16 +37,6 @@ There are three additional parameters that are human specific. They are:
 | `--probes`    | `'/projects/omics_share/human/GRCh38/supporting_files/capture_kit_files/agilent/v4/hg38_agilent_SureSelect_V4_pChrM_probes_genename.bed'` | The coverage metric calculation step requires this file. JAX users should not change this parameter.                                                             |
 | `--ctp_genes` | `'/projects/omics_share/human/GRCh38/supporting_files/capture_kit_files/359genes_b38_noheader_withNames.bed'`                             | The coverage metric calculation step requires this file. JAX users should not change this parameter.                                                             |
 
-    
-There are additional parameters that point to required scripts for processing data and computing metrics, which should not be changed.
-`--filter_trim` = `"${projectDir}/bin/shared/filter_trim.py"`   
-`--summary_mets_PE` = `"${projectDir}/bin/rnaseq/summary_QC_metrics_without_xenome.pl"`   
-`--summary_mets_SE` = `"${projectDir}/bin/rnaseq/summary_QC_metrics_without_xenome_SE.pl"`   
-`--params.gatk_form` = `"${projectDir}/bin/rnaseq/gatk_formatter.sh"`   
-`--params.cov_calc` = `"${projectDir}/bin/rnaseq/coveragecalculator.py"`   
-
-
-
 # Pipeline Default Outputs 
 
 **NOTE:** `*` Represents a wild card that is a placeholder for values that will be filled by input file names and/or parameters when the pipeline is run. 

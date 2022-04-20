@@ -61,12 +61,6 @@ Both Mouse and Human:
 | `--dbNSFP`           | `'/projects/omics_share/human/GRCh38/genome/annotation/function/dbNSFP4.2a.gatk_formatted.txt.gz'`                            | Human Only - Used in variant annotation.                                                                                                                                                                    |
 | `--cosmic`           | `'/projects/omics_share/human/GRCh38/genome/annotation/function/COSMICv95_Coding_Noncoding.gatk_formatted.vcf'`               | Human Only - Used in variant annotation.                                                                                                                                                                    |
 
-There are additional parameters that point to required scripts for processing data and computing metrics, which should not be changed.  
-`--filter_trim` = `"${projectDir}/bin/shared/filter_trim.py"`  
-`--read_group_pyfile` = `"${projectDir}/bin/shared/read_group_from_fastq.py"`  
-`--stats_agg` = `"${projectDir}/bin/wes/aggregate_stats_wes.py"`  
-`--cosmic_annot` = `"${projectDir}/bin/shared/Cosmic_Annotation_hg38.pl"`  
-
 # Pipeline Default Outputs 
 
 **NOTE:** `*` Represents a wild card that is a placeholder for values that will be filled by input file names and/or parameters when the pipeline is run. 
