@@ -37,7 +37,7 @@ cd $SLURM_SUBMIT_DIR
 module load singularity
 
 # RUN TEST PIPELINE
-~/nextflow main.nf --workflow rnaseq --gen_org mouse --sample_folder 'test/rna/mouse' --pubdir '/fastscratch/outputDir' -w '/fastscratch/outputDir/work'
+~/nextflow main.nf -profile sumner --workflow rnaseq --gen_org mouse --sample_folder 'test/rna/mouse' --pubdir '/fastscratch/outputDir' -w '/fastscratch/outputDir/work'
 ```
 
 **Notes:** 
@@ -48,26 +48,51 @@ module load singularity
 
    The inputs and parameters for these pipelines are outlined below. For analyses with real data, we recommend that you do not run pipelines from within the cloned git directory. Place the run script in an appropriate working directory, and modify the Nextflow command to contain the complete path of `main.nf` (i.e., `~/nextflow /home/USERNAME/main.nf <... Additional Options ...>`)
 
-2. Example run scripts with information on how to quickly start each pipeline and data type are provided in the [`run_scripts`](https://github.com/TheJacksonLaboratory/cs-nf-pipelines/tree/main/run_scripts) directory within the main repository. 
+2. By default the example `run.sh` script uses `-profile sumner` this sets the pipeline to use HPC options related to `sumner`. If using `elion` specify `-profile elion`. 
 
-3. Example 10,000 paired end reads for mouse and human for all data types (i.e., RNA, WES, WGS) are provided in [`test`](https://github.com/TheJacksonLaboratory/cs-nf-pipelines/tree/main/test) directory within the main repository. These small datasets can be used to validate that the pipelines are functional. 
+3. Example run scripts with information on how to quickly start each pipeline and data type are provided in the [`run_scripts`](https://github.com/TheJacksonLaboratory/cs-nf-pipelines/tree/main/run_scripts) directory within the main repository. 
 
-4. For all pipelines, running the flag `--help` (e.g, `~/nextflow <PATH>/<TO>/main.nf --workflow rna --help`) will print help documentation for that pipeline and quit. 
+4. Example 10,000 paired end reads for mouse and human for all data types (i.e., RNA, WES, WGS) are provided in [`test`](https://github.com/TheJacksonLaboratory/cs-nf-pipelines/tree/main/test) directory within the main repository. These small datasets can be used to validate that the pipelines are functional. 
 
+5. For all pipelines, running the flag `--help` (e.g, `~/nextflow <PATH>/<TO>/main.nf --workflow rna --help`) will print help documentation for that pipeline and quit. 
+
+
+# Quick Start for JAX Users - Alternate Method
+
+The pipelines can also be accessed using the `nextflow pull` command. 
+
+1)	Secure shell login to Sumner:   
+`ssh login.sumner.jax.org`
+
+2)	Install `Nextflow` in Home Directory:
+See [Nextflow Installation](Nextflow-Installation/Nextflow-Installation)  
+- Note: Nextflow can be installed anywhere, but for the purposes of the documentation it is assumed to be located in the home directory (e.g. `~/nextflow`)
+
+3) The pipeline can be run ass follows: 
+
+```
+nextflow run TheJacksonLaboratory/cs-nf-pipelines -r v0.1.0 --workflow rnaseq --gen_org mouse --sample_folder '/home/<USERNAME>/.nextflow/assets/TheJacksonLaboratory/cs-nf-pipelines/test/rna/mouse' --pubdir '/fastscratch/outputDir' -w '/fastscratch/outputDir/work'
+```
+
+4) Pipelines are by default pulled to: `/home/<USERNAME>/.nextflow/assets/TheJacksonLaboratory/cs-nf-pipelines` and to run the test data, you must add your user change this to reflect your user name. 
+
+5) The above command will run release `v0.1.0` for any other release, change this tag to the release number. [Project release numbers are found on GitHub](https://github.com/TheJacksonLaboratory/cs-nf-pipelines/releases) 
+
+6) Additional information on using nextflow run with remote repositories is provided by the [Nextflow documentation](https://www.nextflow.io/docs/latest/sharing.html). 
 
 # Global Pipeline Configs (`nextflow.config`)
 
 These parameters are utilized by all pipelines
 
-
 | Parameter       | Default                                 | Description                                                                                                                                                                                        |
 | --------------- | --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--profile`     | `sumner`                                | This is the main parameter that will set runtime options relating to the HPC enrvironment being used. Currently supported options are `sumner` and `elion`                                         |
 | `--workflow`    | `rnaseq`                                | This is the main parameter that will set the pipeline in motion. Options: `wgs`, `wes`, `rnaseq`                                                                                                   |
 | `--help`        | NA                                      | When this flag is used, pipeline will print help information and quit.                                                                                                                             |
 | `--gen_org`     | `mouse`                                 | This specifies either `mouse` or `human` pipeline version be run. See individual pipeline documentation for more information on species-level differences in analysis pipelines.                   |
 | `--pubdir`      | `/<PATH>`                               | The directory that the saved outputs will be stored.                                                                                                                                               |
 | `--organize_by` | `sample`                                | How to organize the output folder structure. Options: `sample` or `analysis`                                                                                                                       |
-| `cacheDir`      | `/projects/omics_share/meta/containers` | This is directory that contains cached Singularity containers. JAX users should not change this parameter.                                                                                         |
+| `-cacheDir`     | `/projects/omics_share/meta/containers` | This is directory that contains cached Singularity containers. JAX users should not change this parameter.                                                                                         |
 | `-w`            | `/<PATH>`                               | The directory that all intermediary files and nextflow processes utilize. This directory can become quite large. This should be a location on `/fastscratch` or other directory with ample storage.|
 	
 
