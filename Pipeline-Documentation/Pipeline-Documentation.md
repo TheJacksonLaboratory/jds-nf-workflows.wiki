@@ -4,17 +4,17 @@ Each pipeline functions based on a standardized framework, which was inspired by
 
 # Quick Start for JAX Users
 
-1)	Secure shell login to Sumner:   
+1)	Secure shell login to Sumner:    
 `ssh login.sumner.jax.org`
 
-2)	Install `Nextflow` in Home Directory:
-See [Nextflow Installation](Nextflow-Installation/Nextflow-Installation)  
-- Note: Nextflow can be installed anywhere, but for the purposes of the documentation it is assumed to be located in the home directory (e.g. `~/nextflow`)
+2) Connect to a compute node:  
+`srun -p compute -q batch -N 1 -n 1 --mem 2G -t 00:01:00 --pty bash` 
+Note: This instance is only to obtain the pipelines and launch Slurm pipeline jobs. It is not for running pipelines, therefore the request time reservation is only 1 hour.
 
-3)	Clone Repo (or Pull Updated Repo):   
+2)	Clone Repo (or Pull Updated Repo):   
 `git clone https://github.com/TheJacksonLaboratory/cs-nf-pipelines.git`  
 
-4)	Start test data in rna pipeline:  
+3)	Start test data in rna pipeline:  
 
 An example run script is provided in this repo:   
 `sbatch run.sh` 
@@ -27,17 +27,24 @@ Where `run.sh` contains:
 #SBATCH --job-name=CS_nextflow_example
 #SBATCH -p compute
 #SBATCH -q batch
-#SBATCH -t 20:00:00
-#SBATCH --mem=16G
+#SBATCH -t 00:01:00
+#SBATCH --mem=2G
 #SBATCH --ntasks=1
 
 cd $SLURM_SUBMIT_DIR
 
-# LOAD SINGULARITY
-module load singularity
+# LOAD NEXTFLOW
+module use --append /projects/omics_share/meta/modules
+module load nextflow
 
 # RUN TEST PIPELINE
-~/nextflow main.nf -profile sumner --workflow rnaseq --gen_org mouse --sample_folder 'test/rna/mouse' --pubdir '/fastscratch/outputDir' -w '/fastscratch/outputDir/work'
+nextflow main.nf \
+-profile sumner \
+--workflow rnaseq \
+--gen_org mouse \
+--sample_folder 'test/rna/mouse' \
+--pubdir '/fastscratch/outputDir' \
+-w '/fastscratch/outputDir/work'
 ```
 
 **Notes:** 
@@ -64,11 +71,17 @@ The pipelines can also be accessed using the `nextflow pull` command.
 1)	Secure shell login to Sumner:   
 `ssh login.sumner.jax.org`
 
-2)	Install `Nextflow` in Home Directory:
-See [Nextflow Installation](Nextflow-Installation/Nextflow-Installation)  
-- Note: Nextflow can be installed anywhere, but for the purposes of the documentation it is assumed to be located in the home directory (e.g. `~/nextflow`)
+2) Connect to a compute node:  
+`srun -p compute -q batch -N 1 -n 1 --mem 2G -t 00:01:00 --pty bash` 
+Note: This instance is only to obtain the pipelines and launch Slurm pipeline jobs. It is not for running pipelines, therefore the request time reservation is only 1 hour.
 
-3) The pipeline can be run ass follows: 
+3) Load Nextflow module  
+`module use --append /projects/omics_share/meta/modules`
+`module load nextflow`
+
+Alternative method for local Nextflow install: See [Nextflow Installation](Nextflow-Installation/Nextflow-Installation)  
+
+3) The pipeline can be run as follows: 
 
 ```
 nextflow run TheJacksonLaboratory/cs-nf-pipelines -r v0.1.0 --workflow rnaseq --gen_org mouse --sample_folder '/home/<USERNAME>/.nextflow/assets/TheJacksonLaboratory/cs-nf-pipelines/test/rna/mouse' --pubdir '/fastscratch/outputDir' -w '/fastscratch/outputDir/work'

@@ -16,13 +16,13 @@
 
 * [Whole Exome Sequencing ](WES-Pipeline-ReadMe)  
     * [Overview](WES-Pipeline-ReadMe#whole-exome-sequencing-pipeline---workflow-wes) 
-    * [Parameters](WES-Pipeline-ReadMe#parameters-for-wes-seq-pipeline) 
+    * [Parameters](WES-Pipeline-ReadMe#parameters-for-wes-pipeline) 
     * [Default Outputs](WES-Pipeline-ReadMe#pipeline-default-outputs) 
     * [Optional Outputs](WES-Pipeline-ReadMe#pipeline-options-outputs) 
 
 * [Whole Genome Sequencing](WGS-Pipeline-ReadMe)  
     * [Overview](WGS-Pipeline-ReadMe#whole-exome-sequencing-pipeline---workflow-wgs) 
-    * [Parameters](WGS-Pipeline-ReadMe#parameters-for-wgs-seq-pipeline) 
+    * [Parameters](WGS-Pipeline-ReadMe#parameters-for-wgs-pipeline) 
     * [Default Outputs](WGS-Pipeline-ReadMe#pipeline-default-outputs) 
     * [Optional Outputs](WGS-Pipeline-ReadMe#pipeline-options-outputs) 
 
