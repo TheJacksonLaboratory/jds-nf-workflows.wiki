@@ -1,6 +1,6 @@
 # Reduced-Representation Bisulfite Sequencing (RRBS) Documentation
 
-## Reduced-Representation Bisulfite Sequencing Pipeline (--workflow rrbs)
+## Reduced Representation Bisulfite Sequencing Pipeline (--workflow rrbs)
 
 •	Step 1: FASTQC quality statistics 
 •	Step 2: Read trimming with `Trim-galore` and trimmed read FASTQC quality statistics
@@ -10,7 +10,8 @@
 •	Step 6: Bismark methylation extraction 
 •	Step 7: MultiQC report generation 
 
-## Parameters for WES Pipelines
+## Parameters for RRBS Pipeline  
+
 | Parameter              | Default                                                                            | Description                                                                                                                                                                                                           |
 | ---------------------  | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `--sample_folder`      | `/<PATH>`                                                                          | The path to the folder that contains all the samples to be run by the pipeline. The files in this path can also be symbolic links.

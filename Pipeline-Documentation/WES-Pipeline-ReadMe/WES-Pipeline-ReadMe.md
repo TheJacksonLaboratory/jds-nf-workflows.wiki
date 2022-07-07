@@ -23,7 +23,8 @@ Both Mouse and Human:
 •	Step 10: Picard Collect HS Metrics  
 •	Step 11: Aggregate Stats  
 
-## Parameters for WES Pipelines
+## Parameters for WES Pipeline  
+
 | Parameter            | Default                                                                                                                       | Description                                                                                                                                                                                                           |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `--sample_folder`    | `/<PATH>`                                                                                                                     | The path to the folder that contains all the samples to be run by the pipeline. The files in this path can also be symbolic links.                                                                                    |
@@ -50,7 +51,7 @@ Both Mouse and Human:
 | `--cosmic`           | `'/projects/omics_share/human/GRCh38/genome/annotation/function/COSMICv95_Coding_Noncoding.gatk_formatted.vcf'`               | Human Only - Used in variant annotation.                                                                                                                                                                              |
 
 
-# Pipeline Default Outputs 
+# Pipeline Default Outputs  
 
 **NOTE:** `*` Represents a wild card that is a placeholder for values that will be filled by input file names and/or parameters when the pipeline is run. 
 

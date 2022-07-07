@@ -26,6 +26,12 @@
     * [Default Outputs](WGS-Pipeline-ReadMe#pipeline-default-outputs) 
     * [Optional Outputs](WGS-Pipeline-ReadMe#pipeline-options-outputs) 
 
+* [RRBS](RRBS-Pipeline-ReadMe)  
+    * [Overview](RRBS-Pipeline-ReadMe#Reduced-Representation-Bisulfite-Sequencing-Pipeline---workflow-rrbs) 
+    * [Parameters](RRBS-Pipeline-ReadMe#parameters-for-RRBS-pipeline) 
+    * [Default Outputs](RRBS-Pipeline-ReadMe#pipeline-default-outputs) 
+    * [Optional Outputs](RRBS-Pipeline-ReadMe#pipeline-options-outputs) 
+
 * [Global Pipeline Configurations](Pipeline-Documentation#global-pipeline-configs-nextflowconfig)
 
 ## [Pipeline development and Release Documentation](Developer-Documentation)
