@@ -48,4 +48,6 @@
     * [WES Validation](WES-Benchmark-Validation)
 * [WGS](WGS-Benchmarking)  
     * [WGS Validation](WGS-Benchmark-Validation)
+* [RRBS](RRBS-Benchmarking)  
+    * [RRBS Validation](RRBS-Benchmark-Validation)
 
