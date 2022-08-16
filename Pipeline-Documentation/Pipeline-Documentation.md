@@ -12,7 +12,7 @@ Each pipeline functions based on a standardized framework, which was inspired by
 Note: This instance is only to obtain the pipelines and launch Slurm pipeline jobs. It is not for running pipelines, therefore the request time reservation is only 1 hour.
 
 2)	Clone Repo (or Pull Updated Repo):   
-`git clone https://github.com/TheJacksonLaboratory/cs-nf-pipelines.git`  
+`git clone https://github.com/TheJacksonLaboratory/cs-nf-pipelines.git && cd cs-nf-pipelines`  
 
 3)	Start test data in rna pipeline:  
 

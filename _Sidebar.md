@@ -32,6 +32,13 @@
     * [Default Outputs](RRBS-Pipeline-ReadMe#pipeline-default-outputs) 
     * [Optional Outputs](RRBS-Pipeline-ReadMe#pipeline-options-outputs) 
 
+* [ATAC Sequencing](ATAC-Pipeline-ReadMe)  
+    * [Overview](ATAC-Pipeline-ReadMe#ATAC-Sequencing-Pipeline---workflow-atac) 
+    * [Parameters](ATAC-Pipeline-ReadMe#parameters-for-ATAC-pipeline) 
+    * [Default Outputs](ATAC-Pipeline-ReadMe#pipeline-default-outputs) 
+    * [Optional Outputs](ATAC-Pipeline-ReadMe#pipeline-options-outputs) 
+
+
 * [Global Pipeline Configurations](Pipeline-Documentation#global-pipeline-configs-nextflowconfig)
 
 ## [Pipeline development and Release Documentation](Developer-Documentation)
@@ -50,4 +57,5 @@
     * [WGS Validation](WGS-Benchmark-Validation)
 * [RRBS](RRBS-Benchmarking)  
     * [RRBS Validation](RRBS-Benchmark-Validation)
-
+* [ATAC](ATAC-Benchmarking)  
+    * [ATAC Validation](ATAC-Benchmark-Validation)
