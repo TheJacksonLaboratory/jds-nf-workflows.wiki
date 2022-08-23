@@ -119,6 +119,8 @@ Additional information for each pipeline is contained on individual pages:
 
 [Whole Genome Sequencing](WGS-Pipeline-ReadMe/WGS-Pipeline-ReadMe)
 
+[Reduced Representation Bisulfite Sequencing](RRBS-Pipeline-ReadMe/RRBS-Pipeline-ReadMe)
 
+[ATAC Sequencing](ATAC-Pipeline-ReadMe/ATAC-Pipeline-ReadMe)
 
 
