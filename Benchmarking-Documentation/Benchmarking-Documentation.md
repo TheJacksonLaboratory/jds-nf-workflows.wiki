@@ -9,6 +9,8 @@ To run all jobs, copy this folder to `./RUNTIME_FOLDERS` and run the script `sta
 ### [WES](WES-Benchmarking/WES-Benchmarking)  
 ### [WGS](WGS-Benchmarking/WGS-Benchmarking)  
 ### [RNA](RNA-Benchmarking/RNA-Benchmarking)  
+### [RRBS](RRBS-Benchmarking/RRBS-Benchmarking)  
+### [ATAC](ATAC-Benchmarking/ATAC-Benchmarking)  
 
 
 
