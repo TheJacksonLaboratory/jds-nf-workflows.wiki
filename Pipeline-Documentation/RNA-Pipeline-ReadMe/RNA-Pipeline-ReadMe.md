@@ -36,8 +36,6 @@ There are three additional parameters that are human specific. They are:
 | Parameter     | Default                                                                                                                                   | Description                                                                                                                                                      |
 | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `--ref_fa`    | `'/projects/omics_share/human/GRCh38/genome/sequence/ensembl/v104/Homo_sapiens.GRCh38.dna.toplevel.fa'`                                   | Reference fasta to be used in alignment calculation as well as any downstream analysis. JAX users should not change this parameter. |
-| `--probes`    | `'/projects/omics_share/human/GRCh38/supporting_files/capture_kit_files/agilent/v4/hg38_agilent_SureSelect_V4_pChrM_probes_genename.bed'` | The coverage metric calculation step requires this file. JAX users should not change this parameter.                                                             |
-| `--ctp_genes` | `'/projects/omics_share/human/GRCh38/supporting_files/capture_kit_files/359genes_b38_noheader_withNames.bed'`                             | The coverage metric calculation step requires this file. JAX users should not change this parameter.                                                             |
 
 # Pipeline Default Outputs 
 
@@ -54,9 +52,6 @@ There are three additional parameters that are human specific. They are:
 | `*/stats/*.fastq.gz_stat`                  | Statistics output from quality trimming using QUALITY\_STATS process                                                                               |
 | `*/stats/*_summary_stats.txt`              | Concatenated stats. Output of SUMMARY\_STATS. Includes stats from: RSEM\_ALIGNMENT\_EXPRESSION, QUALITY\_STATISTICS, PICARD\_COLLECTRNASEQMETRICS  |
 | `*/stats/rsem_aln_*.stats`                 | Statistics output from RSEM\_ALIGNMENT\_EXPRESSION                                                                                                 |
-| `*/*_CTP_avg_median_coverage.bed`          | (human only) from FORMAT\_GATK                                                                                                                     |
-| `*/*_PROBES_avg_median_coverage.bed`       | (human only) from FORMAT\_GATK                                                                                                                     |
-
 
 # Pipeline Options Outputs
 
