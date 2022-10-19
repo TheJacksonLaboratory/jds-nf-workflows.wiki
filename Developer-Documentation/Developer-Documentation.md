@@ -128,7 +128,10 @@ The above syntax will allow you to use said `PROCESS` three times, once for each
 
 **Line 30**: emits a log for the run.
 
-**Lines 33-38** contain a logic block for dealing with SE vs PE inputs. If data are paired, 2 files are expected to match a sampleID string, if data are single end, only 1 file is expected. 
+**Line 36-48**: contains a logic block with parsing samples that are split across lanes. If data are paired, 2 files are expected to match a sampleID string. SampleID string is determined by a simple '_' split and capture. 
+
+
+**Lines 50-56** contain a logic block for dealing with SE vs PE inputs. If data are paired, 2 files are expected to match a sampleID string, if data are single end, only 1 file is expected. 
 
 This line: 
 `read_ch = Channel.fromFilePairs("${params.sample_folder}/*${params.extension}",checkExists:true, size:1 )` 
@@ -138,21 +141,21 @@ This line:
 `read_ch = Channel.fromFilePairs("${params.sample_folder}/${params.pattern}${params.extension}",checkExists:true )` 
 sets the variable `read_ch` to a tuple that contains the [`sampleID`, `Read 1 file path`, `Read 2 file path`].  
 
-**Lines 41**: checks if `read_ch` has files. If the user specified an empty directory, or a directory without fastq files, or did not set the proper matching string or file ending, this line gracefully exits the pipeline with an error message.
+**Lines 59**: checks if `read_ch` has files. If the user specified an empty directory, or a directory without fastq files, or did not set the proper matching string or file ending, this line gracefully exits the pipeline with an error message.
 
-**Line 44**: sets a reference data parameter.
+**Line 62**: sets a reference data parameter.
 
-**Line 47-93**: is the main workflow. 
+**Line 65-124**: is the main workflow. 
 
 The workflow consists of linking process calls: 
 
 For example: `QUALITY_STATISTICS(read_ch)` calls the process outlined in the section above. The output from this chanel is specified by the `emit` statement(s) within the process: `QUALITY_STATISTICS.out.trimmed_fastq`. That output is used as the input for the next process: `RSEM_ALIGNMENT_EXPRESSION(QUALITY_STATISTICS.out.trimmed_fastq, rsem_ref_files)`. The linking of process, output to input to output to input etc. is continued until all required steps are completed in the workflow.
 
-**IMPORTANT NOTE**: As with process names, input/output channels must be unique, so if the output from one process needs to be read as input into multiple processes, it must be copied into multiple unique output channel names.
-
 A few additional notes on this workflow, and workflow standards in general: 
 
-**Line 56**:  `READ_GROUPS(QUALITY_STATISTICS.out.trimmed_fastq, "picard")`
+**Line 88**: Contains a `join` statement between the output from `READ_GROUPS` and `RSEM_ALIGNMENT_EXPRESSION`. The join is required to re-pair the outpus from each step by SampleID. `join` will connect tuples (output streams) by default by the `0` index. In all cases for the NGS pipelines index `0` is `sampleID`. **IMPORTANT NOTE** if you fail to `join` output streams in this way, sample swaps can occur. 
+
+**Line 85**:  `READ_GROUPS(QUALITY_STATISTICS.out.trimmed_fastq, "picard")`
 This passed the `trimmed_fastq` from `QUALITY_STATISTICS` to `READ_GROUPS`, but also passed the string `"picard"` as an input. This type of string addition allows for flexible logic and commands in the `READ_GROUPS` (and other) processes. See additional notes in the module section above on using strings are variables within the process itself. 
 
 **Line 74**: is a logic block that performs different processes if a pipeline is run with `"${params.gen_org}" == 'human'`. The use of logic blocks of this nature provides flexibility to the workflow when multiple differing sets of related analyses are required based on species, strain or other analysis factors. 
