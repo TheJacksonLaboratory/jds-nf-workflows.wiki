@@ -2,28 +2,28 @@
 
 ## Reduced Representation Bisulfite Sequencing Pipeline (--workflow atac)
 
-•	Step 1: Trim FASTQ reads 
-•	Step 2: FASTQC quality statistics 
-•	Step 3: Align to reference 
-•	Step 4: Sort alignments
-•	Step 5: Filter duplicate reads from alignments
-•	Step 6: Calculate mitochondrial percentage and remove MT reads. 
-•	Step 7: Filter non-unique and include only 'properly mapped reads' alignments
-•	Step 8: Run deeptools alignmentSieve to offset reads by +4 bp on + strand, and −5 bp on the – strand. Tn5 transposase has been shown to bind as a dimer and insert two adaptors separated by 9 bp.
-•	Step 9: Re-sort shifted bam
+•	Step 1: Trim FASTQ reads  
+•	Step 2: FASTQC quality statistics  
+•	Step 3: Align to reference  
+•	Step 4: Sort alignments  
+•	Step 5: Filter duplicate reads from alignments  
+•	Step 6: Calculate mitochondrial percentage and remove MT reads.  
+•	Step 7: Filter non-unique and include only 'properly mapped reads' alignments  
+•	Step 8: Run deeptools alignmentSieve to offset reads by +4 bp on + strand, and −5 bp on the – strand. Tn5 transposase has been shown to bind as a dimer and insert two adaptors separated by 9 bp.  
+•	Step 9: Re-sort shifted bam  
 
 Mouse - NON-B6 Strains: 
-•	Step 10: Liftover mapped read coordinates using chain file. Sort bam by coordinates, and remove reads that failed to liftover. Sort and Re-index lifted BAM. 
+•	Step 10: Liftover mapped read coordinates using chain file. Sort bam by coordinates, and remove reads that failed to liftover. Sort and Re-index lifted BAM.   
 
-Mouse - B6 Strains: 
+Mouse - B6 Strains:   
 
-•	Step 10: Index BAM file
+•	Step 10: Index BAM file  
 
-Human:
-•	Step 10: Index BAM file
+Human:  
+•	Step 10: Index BAM file  
 
-•	Step 11: Peak calling with MACS2 
-•	Step 12: Calculate fraction of reads in peak, peak depths, and final QC metrics. 
+•	Step 11: Peak calling with MACS2   
+•	Step 12: Calculate fraction of reads in peak, peak depths, and final QC metrics.   
 
 ## Parameters for RRBS Pipeline  
 
