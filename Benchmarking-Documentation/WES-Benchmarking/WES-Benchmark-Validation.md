@@ -9,6 +9,31 @@ library(stringr)
 library(data.table)
 ```
 
+    
+    Attaching package: ‘dplyr’
+    
+    
+    The following objects are masked from ‘package:stats’:
+    
+        filter, lag
+    
+    
+    The following objects are masked from ‘package:base’:
+    
+        intersect, setdiff, setequal, union
+    
+    
+    
+    Attaching package: ‘data.table’
+    
+    
+    The following objects are masked from ‘package:dplyr’:
+    
+        between, first, last
+    
+    
+
+
 # Mouse WES Comparison
 
 ## Import Data
@@ -96,7 +121,7 @@ table(ind)
 
 
 ```R
-Hs_WES_truth[ind,]
+Mm_WES_truth[ind,]
 ```
 
 
@@ -116,7 +141,7 @@ Hs_WES_truth[ind,]
 
 
 ```R
-Mm_WES_test <- read.delim('/projects/omics_share/mouse/GRCm38/supporting_files/benchmarking_data/RESULTS/WES_mouse_nxf_bench/Mus_musculus.GRCm38_simVar_60x_allChr/Mus_musculus.GRCm38_simVar_60x_allChr_snpsift_finalTable.txt', stringsAsFactors = F)
+Mm_WES_test <- read.delim('/projects/omics_share/meta/benchmarking/WES_mouse_nxf_bench/Mus_musculus.GRCm38_simVar_60x_allChr/Mus_musculus.GRCm38_simVar_60x_allChr_snpsift_finalTable.txt', stringsAsFactors = F)
 
 ```
 
@@ -245,7 +270,7 @@ round(recall, digits = 4)
 
 
 ```R
-Hs_WES_truth <- as.data.frame(fread('/projects/omics_share/human/GRCh38/supporting_files/benchmarking_data/WES/gold_truth_vcf/Mus_musculus.GRCm38_simVar_60x_FINAL_ALLchr_golden.vcf'))
+Hs_WES_truth <- as.data.frame(fread('/projects/omics_share/human/GRCh38/supporting_files/benchmarking_data/WES/gold_truth_vcf/Homo_sapiens.GRCh38_simVar_60x_ALLchr_golden_sorted.vcf'))
 colnames(Hs_WES_truth)[1] <- 'CHROM'
 ```
 
@@ -320,7 +345,7 @@ Hs_WES_truth[ind,]
 
 
 ```R
-Hs_WES_test <- read.delim('/projects/omics_share/human/GRCh38/supporting_files/benchmarking_data/RESULTS/WES_human_nxf_bench/Homo_sapiens.GRCh38_simVar_60x_allChr/Homo_sapiens.GRCh38_simVar_60x_allChr_snpsift_finalTable.txt', stringsAsFactors = F)
+Hs_WES_test <- read.delim('/projects/omics_share/meta/benchmarking/WES_human_nxf_bench/Homo_sapiens.GRCh38_simVar_60x_allChr/Homo_sapiens.GRCh38_simVar_60x_allChr_snpsift_finalTable.txt', stringsAsFactors = F)
 
 ```
 
@@ -337,12 +362,12 @@ head(Hs_WES_test)
 	<tr><th></th><th scope=col>&lt;chr&gt;</th><th scope=col>&lt;int&gt;</th><th scope=col>&lt;chr&gt;</th><th scope=col>&lt;chr&gt;</th><th scope=col>&lt;chr&gt;</th><th scope=col>&lt;dbl&gt;</th><th scope=col>&lt;chr&gt;</th><th scope=col>&lt;chr&gt;</th><th scope=col>&lt;chr&gt;</th><th scope=col>&lt;chr&gt;</th><th scope=col>⋯</th><th scope=col>&lt;dbl&gt;</th><th scope=col>&lt;dbl&gt;</th><th scope=col>&lt;dbl&gt;</th><th scope=col>&lt;dbl&gt;</th><th scope=col>&lt;dbl&gt;</th><th scope=col>&lt;dbl&gt;</th><th scope=col>&lt;dbl&gt;</th><th scope=col>&lt;dbl&gt;</th><th scope=col>&lt;dbl&gt;</th><th scope=col>&lt;dbl&gt;</th></tr>
 </thead>
 <tbody>
-	<tr><th scope=row>1</th><td>chr1</td><td>942193</td><td>            </td><td>G</td><td>A</td><td> 998.64</td><td>PASS</td><td>A</td><td>synonymous_variant     </td><td>LOW     </td><td>⋯</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td></tr>
-	<tr><th scope=row>2</th><td>chr1</td><td>942193</td><td>            </td><td>G</td><td>A</td><td> 998.64</td><td>PASS</td><td>A</td><td>downstream_gene_variant</td><td>MODIFIER</td><td>⋯</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td></tr>
-	<tr><th scope=row>3</th><td>chr1</td><td>943029</td><td>rs181205550 </td><td>C</td><td>T</td><td>1205.64</td><td>PASS</td><td>T</td><td>missense_variant       </td><td>MODERATE</td><td>⋯</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td></tr>
-	<tr><th scope=row>4</th><td>chr1</td><td>943029</td><td>rs181205550 </td><td>C</td><td>T</td><td>1205.64</td><td>PASS</td><td>T</td><td>downstream_gene_variant</td><td>MODIFIER</td><td>⋯</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td></tr>
-	<tr><th scope=row>5</th><td>chr1</td><td>943344</td><td>rs1198509075</td><td>G</td><td>A</td><td> 632.64</td><td>PASS</td><td>A</td><td>synonymous_variant     </td><td>LOW     </td><td>⋯</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td></tr>
-	<tr><th scope=row>6</th><td>chr1</td><td>943344</td><td>rs1198509075</td><td>G</td><td>A</td><td> 632.64</td><td>PASS</td><td>A</td><td>downstream_gene_variant</td><td>MODIFIER</td><td>⋯</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td></tr>
+	<tr><th scope=row>1</th><td>chr1</td><td>942193</td><td>                        </td><td>G</td><td>A</td><td> 998.64</td><td>PASS</td><td>A</td><td>synonymous_variant     </td><td>LOW     </td><td>⋯</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td></tr>
+	<tr><th scope=row>2</th><td>chr1</td><td>942193</td><td>                        </td><td>G</td><td>A</td><td> 998.64</td><td>PASS</td><td>A</td><td>downstream_gene_variant</td><td>MODIFIER</td><td>⋯</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td></tr>
+	<tr><th scope=row>3</th><td>chr1</td><td>943029</td><td>rs181205550;COSV58985687</td><td>C</td><td>T</td><td>1205.64</td><td>PASS</td><td>T</td><td>missense_variant       </td><td>MODERATE</td><td>⋯</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td></tr>
+	<tr><th scope=row>4</th><td>chr1</td><td>943029</td><td>rs181205550;COSV58985687</td><td>C</td><td>T</td><td>1205.64</td><td>PASS</td><td>T</td><td>downstream_gene_variant</td><td>MODIFIER</td><td>⋯</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td></tr>
+	<tr><th scope=row>5</th><td>chr1</td><td>943344</td><td>rs1198509075            </td><td>G</td><td>A</td><td> 632.64</td><td>PASS</td><td>A</td><td>synonymous_variant     </td><td>LOW     </td><td>⋯</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td></tr>
+	<tr><th scope=row>6</th><td>chr1</td><td>943344</td><td>rs1198509075            </td><td>G</td><td>A</td><td> 632.64</td><td>PASS</td><td>A</td><td>downstream_gene_variant</td><td>MODIFIER</td><td>⋯</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td></tr>
 </tbody>
 </table>
 
@@ -366,12 +391,12 @@ head(Hs_WES_test_short)
 	<tr><th></th><th scope=col>&lt;chr&gt;</th><th scope=col>&lt;int&gt;</th><th scope=col>&lt;chr&gt;</th><th scope=col>&lt;chr&gt;</th><th scope=col>&lt;chr&gt;</th><th scope=col>&lt;dbl&gt;</th><th scope=col>&lt;chr&gt;</th></tr>
 </thead>
 <tbody>
-	<tr><th scope=row>1</th><td>chr1</td><td>942193</td><td>            </td><td>G</td><td>A</td><td> 998.64</td><td>PASS</td></tr>
-	<tr><th scope=row>2</th><td>chr1</td><td>943029</td><td>rs181205550 </td><td>C</td><td>T</td><td>1205.64</td><td>PASS</td></tr>
-	<tr><th scope=row>3</th><td>chr1</td><td>943344</td><td>rs1198509075</td><td>G</td><td>A</td><td> 632.64</td><td>PASS</td></tr>
-	<tr><th scope=row>4</th><td>chr1</td><td>943950</td><td>rs768785250 </td><td>C</td><td>G</td><td>1091.64</td><td>PASS</td></tr>
-	<tr><th scope=row>5</th><td>chr1</td><td>945215</td><td>            </td><td>G</td><td>T</td><td> 916.64</td><td>PASS</td></tr>
-	<tr><th scope=row>6</th><td>chr1</td><td>945255</td><td>            </td><td>G</td><td>A</td><td> 691.64</td><td>PASS</td></tr>
+	<tr><th scope=row>1</th><td>chr1</td><td>942193</td><td>                        </td><td>G</td><td>A</td><td> 998.64</td><td>PASS</td></tr>
+	<tr><th scope=row>2</th><td>chr1</td><td>943029</td><td>rs181205550;COSV58985687</td><td>C</td><td>T</td><td>1205.64</td><td>PASS</td></tr>
+	<tr><th scope=row>3</th><td>chr1</td><td>943344</td><td>rs1198509075            </td><td>G</td><td>A</td><td> 632.64</td><td>PASS</td></tr>
+	<tr><th scope=row>4</th><td>chr1</td><td>943950</td><td>rs768785250             </td><td>C</td><td>G</td><td>1091.64</td><td>PASS</td></tr>
+	<tr><th scope=row>5</th><td>chr1</td><td>945215</td><td>                        </td><td>G</td><td>T</td><td> 916.64</td><td>PASS</td></tr>
+	<tr><th scope=row>6</th><td>chr1</td><td>945255</td><td>                        </td><td>G</td><td>A</td><td> 691.64</td><td>PASS</td></tr>
 </tbody>
 </table>
 
