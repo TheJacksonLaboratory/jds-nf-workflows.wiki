@@ -89,6 +89,29 @@ Both Mouse and Human:
 | `*/*_GATKcombined.vcf`                     | Final VCF file, with filtered annotated INDEL and SNP calls                                                                                           |
 | `*/*_snpsift_finalTable.txt`               | Extracted fields from final VCF, in tabular format. From SNPSIFT_EXTRACTFIELDS                                                                        |
 
+**NOTE:** In the final VCF file `*/*_GATKcombined.vcf`, the number of variants, will not match un-annotated variant counts (e.g., `*/*_variants_raw.vcf`). This difference in variant count is a function of SNPeff annotation. 
+
+From the [SNPeff documentation](https://pcingola.github.io/SnpEff/se_faq/#number-of-variants-in-vcf-and-html-summary-do-not-match): 
+
+>   ## Counting variants / annotations
+>
+>   It is important to remember that the VCF format specification allows having multiple variants in a single line. Also, a single variant can have more than one annotation, due to:
+>
+>       * Multiple transcripts (isoforms) of a gene (e.g. the human genome has on average 8.8 transcripts per gene)
+>       * Multiple (overlapping) genes in the genomic location of the variant.
+>       * A variant spanning multiple genes (e.g. a translocation, large deletion, etc.)
+>
+>   When you count the number of variants, you must keep all these in mind to count them properly. Obviously, SnpEff does take all this into account when counting the variants for the summary HTML.
+
+>    ## Typical counting mistake
+>
+>    Many people who claim that there is a mismatch between the number of variants in the summary (HTML) file and the number of variants in the VCF file, are just making mistakes when counting the variants because they forget one or more of these previous items.
+>
+>    A typical scenario is, for example, that people are "counting missense variants" using something like this:
+>
+>    `grep missense file.vcf | wc -l`
+>
+>    This is counting "lines in a VCF file that have at least one missense variants", as opposed to counting "missense annotations" and, as mentioned previously, the number of lines in a VCF file is not the same as the number of annotations or the number of variants.
 
 # Pipeline Options Outputs
 
