@@ -46,7 +46,7 @@
 | `trace.txt`               | Nextflow trace of processes 
 | `multiqc_report.html`     | The MultiQC report showing all summary statistics found in the `MultiQC` directory
 | `trimmed_fastq`           | Directory containing trimmed FASTQ files. Output from Trim-Galore.
-| `alignment`               | Directory containing BAM alignment files. If `skip_deduplication = false` de-duplicated BAM file is also present.
+| `bam`                     | Directory containing BAM alignment files. If `skip_deduplication = false` de-duplicated BAM file is also present.
 | `stats`                   | Directory containing all summary statistic TXT and HTML files. These files are summarized in the `multiqc_report.html`.
 | `bismark_results`         | Directory containing results from Bismark. See the [Bismark Documentation](https://github.com/FelixKrueger/Bismark/tree/master/Docs#methylation-extractor-output) for additional information.
 

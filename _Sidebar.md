@@ -38,6 +38,17 @@
     * [Default Outputs](ATAC-Pipeline-ReadMe#pipeline-default-outputs) 
     * [Optional Outputs](ATAC-Pipeline-ReadMe#pipeline-options-outputs) 
 
+* [ChIP Sequencing](ChIP-Pipeline-ReadMe)  
+    * [Overview](ChIP-Pipeline-ReadMe#ChIP-Sequencing-Pipeline---workflow-chip) 
+    * [Parameters](ChIP-Pipeline-ReadMe#parameters-for-ChIP-pipeline) 
+    * [Default Outputs](ChIP-Pipeline-ReadMe#pipeline-default-outputs) 
+    * [Optional Outputs](ChIP-Pipeline-ReadMe#pipeline-options-outputs) 
+
+* [Paired Tumor Analysis](PTA-Pipeline-ReadMe)  
+    * [Overview](PTA-Pipeline-ReadMe#ChIP-Sequencing-Pipeline---workflow-pta) 
+    * [Parameters](PTA-Pipeline-ReadMe#parameters-for-PTA-pipeline) 
+    * [Default Outputs](PTA-Pipeline-ReadMe#pipeline-default-outputs) 
+    * [Optional Outputs](PTA-Pipeline-ReadMe#pipeline-options-outputs) 
 
 * [Global Pipeline Configurations](Pipeline-Documentation#global-pipeline-configs-nextflowconfig)
 
