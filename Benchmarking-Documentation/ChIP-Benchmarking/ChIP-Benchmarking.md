@@ -54,6 +54,8 @@ Aged mouse treated:
 
 # Human
 
+A human study was selected from [ENCODE](https://www.encodeproject.org/experiments/ENCSR698HPK/), which had several samples with a shared replicated input control. Data are paired end, and narrowPeak file were generated with FDR q=0.1. 
+
 Intersect 'Truth' against 'Test'
 
 
@@ -73,3 +75,10 @@ CHIP_human_nxf_bench/immuno_precip_samples/H3K4me1_T0_R2_vs_H3K4me1_INPUT_R1/mac
 -o human_replicate_2
 ```
 
+Replicate 2:  
+
+[[replicate_1.pdf]]
+
+Replicate 1:  
+
+[[replicate_2.pdf]]

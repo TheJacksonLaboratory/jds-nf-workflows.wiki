@@ -11,6 +11,7 @@ To run all jobs, copy this folder to `./RUNTIME_FOLDERS` and run the script `sta
 ### [RNA](RNA-Benchmarking/RNA-Benchmarking)  
 ### [RRBS](RRBS-Benchmarking/RRBS-Benchmarking)  
 ### [ATAC](ATAC-Benchmarking/ATAC-Benchmarking)  
+### [ChIP](ChIP-Benchmarking/ChIP-Benchmarking)   
 
 
 
