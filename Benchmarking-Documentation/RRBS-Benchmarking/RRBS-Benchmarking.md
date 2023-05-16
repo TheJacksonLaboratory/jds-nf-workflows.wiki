@@ -209,7 +209,7 @@ plot(random_10000$Meth_Perc.x, random_10000$Meth_Perc.y, xlab = 'GEO Dataset', y
 
 
     
-![png](output_18_0.png)
+[[output_18_0.png]]
     
 
 
@@ -282,13 +282,5 @@ random_10000 <- joined_Hs_calls[samp,]
 plot(random_10000$Meth_Perc.x, random_10000$Meth_Perc.y, xlab = 'GEO Dataset', ylab = 'NXF Pipeline', main = 'Human Test Data')
 ```
 
-
+[[output_29_0.png]]
     
-![png](output_29_0.png)
-    
-
-
-
-```R
-
-```

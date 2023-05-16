@@ -2,13 +2,13 @@
 
 ## ChIP-seq Pipeline (--workflow chip-seq)
 
-•	Step 1: TO BE ADDED. 
-•	Step 2: TO BE ADDED. 
-•	Step 3: TO BE ADDED.  
-•	Step 4: TO BE ADDED. 
-•	Step 5: TO BE ADDED. 
-•	Step 6: TO BE ADDED. 
-•	Step 7: TO BE ADDED.
+•	Step 1: TO BE ADDED.  
+•	Step 2: TO BE ADDED.  
+•	Step 3: TO BE ADDED.   
+•	Step 4: TO BE ADDED.  
+•	Step 5: TO BE ADDED.  
+•	Step 6: TO BE ADDED.  
+•	Step 7: TO BE ADDED.  
 
 ## Parameters for ChIP-seq Pipeline  
 

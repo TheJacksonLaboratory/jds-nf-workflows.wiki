@@ -1,6 +1,6 @@
 # ATAC Benchmark Testing
 
-The availablity of ATAC data simulators was lacking, and/or too challenging to quickly use. 
+The availability of ATAC data simulators was lacking, and/or too challenging to quickly use. 
 
 As a baseline benchmark, prior results were used to compare against. Some differences are expected due to version changes, but overall such changes should be minimal. 
 
@@ -97,7 +97,7 @@ plot(s129S1_data_results$Count_Truth, s129S1_data_results$Count_Test, xlab = 'Or
 
 
     
-![png](output_6_0.png)
+[[output_6_0.png]]
     
 
 
@@ -108,7 +108,7 @@ plot(AJ_data_results$Count_Truth, AJ_data_results$Count_Test, xlab = 'Original A
 
 
     
-![png](output_7_0.png)
+[[output_7_0.png]]
     
 
 
@@ -119,7 +119,7 @@ plot(B6_data_results$Count_Truth, B6_data_results$Count_Test, xlab = 'Original A
 
 
     
-![png](output_8_0.png)
+[[output_8_0.png]]
     
 
 
@@ -130,7 +130,7 @@ plot(CAST_data_results$Count_Truth, CAST_data_results$Count_Test, xlab = 'Origin
 
 
     
-![png](output_9_0.png)
+[[output_9_0.png]]
     
 
 
@@ -152,7 +152,7 @@ plot(NZO_data_results$Count_Truth, NZO_data_results$Count_Test, xlab = 'Original
 
 
     
-![png](output_11_0.png)
+[[output_11_0.png]]
     
 
 
@@ -163,7 +163,7 @@ plot(PWK_data_results$Count_Truth, PWK_data_results$Count_Test, xlab = 'Original
 
 
     
-![png](output_12_0.png)
+[[output_12_0.png]]
     
 
 
@@ -174,7 +174,7 @@ plot(WSB_data_results$Count_Truth, WSB_data_results$Count_Test, xlab = 'Original
 
 
     
-![png](output_13_0.png)
+[[output_13_0.png]]
     
 
 
@@ -217,5 +217,5 @@ plot(human_data_results$Count_Truth, human_data_results$Count_Test, xlab = 'Orig
 
 
     
-![png](output_17_0.png)
+[[output_17_0.png]]
     

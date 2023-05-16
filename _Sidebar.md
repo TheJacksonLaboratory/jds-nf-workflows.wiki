@@ -44,6 +44,18 @@
     * [Default Outputs](ChIP-Pipeline-ReadMe#pipeline-default-outputs) 
     * [Optional Outputs](ChIP-Pipeline-ReadMe#pipeline-options-outputs) 
 
+* [PDX Whole Exome Sequencing](PDX-WES_Pipeline-ReadMe)  
+    * [Overview](PDX-WES_Pipeline-ReadMe#PDX-WES-Sequencing-Pipeline---workflow-pdx-wes) 
+    * [Parameters](PDX-WES_Pipeline-ReadMe#parameters-for-PDX-WES-pipeline) 
+    * [Default Outputs](PDX-WES_Pipeline-ReadMe#pipeline-default-outputs) 
+    * [Optional Outputs](PDX-WES_Pipeline-ReadMe#pipeline-options-outputs) 
+
+* [RNA Fusion](RNA-Fusion_Pipeline-ReadMe)  
+    * [Overview](RNA-Fusion_Pipeline-ReadMe#RNA-Fusion-Sequencing-Pipeline---workflow-rna-fusion) 
+    * [Parameters](RNA-Fusion_Pipeline-ReadMe#parameters-for-RNA-Fusion-pipeline) 
+    * [Default Outputs](RNA-Fusion_Pipeline-ReadMe#pipeline-default-outputs) 
+    * [Optional Outputs](RNA-Fusion_Pipeline-ReadMe#pipeline-options-outputs) 
+
 * [Paired Tumor Analysis](PTA-Pipeline-ReadMe)  
     * [Overview](PTA-Pipeline-ReadMe#ChIP-Sequencing-Pipeline---workflow-pta) 
     * [Parameters](PTA-Pipeline-ReadMe#parameters-for-PTA-pipeline) 

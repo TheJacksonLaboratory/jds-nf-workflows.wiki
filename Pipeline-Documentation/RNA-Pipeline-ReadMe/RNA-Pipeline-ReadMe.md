@@ -1,7 +1,7 @@
 # RNA sequencing Documentation 
 
 ## RNA-Sequencing Pipeline (`--workflow rnaseq`)
-•	Step 1: Quality Statistics  
+•	Step 1: Jax Trimmer
 •	Step 2: RSEM  
 •	Step 3: Get Read Group Information  
 •	Step 4: Picard Alignment Metrics  

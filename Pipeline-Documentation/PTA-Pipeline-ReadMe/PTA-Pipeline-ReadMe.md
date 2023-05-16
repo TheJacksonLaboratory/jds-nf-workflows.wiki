@@ -2,13 +2,115 @@
 
 ## Paired Tumor Analysis Pipeline (--workflow pta)
 
-•	Step 1: TO BE ADDED. 
-•	Step 2: TO BE ADDED. 
-•	Step 3: TO BE ADDED.  
-•	Step 4: TO BE ADDED. 
-•	Step 5: TO BE ADDED. 
-•	Step 6: TO BE ADDED. 
-•	Step 7: TO BE ADDED.
+For all input samples: 
+
+•	Step 1: Jax Trimmer   
+•	Step 2: Get Read Group Information   
+•	Step 3: BWA-MEM Alignment   
+•	Step 4: Picard SortSam and Mark Duplicates   
+•	Step 6: Base Recalibrator and Apply BQSR   
+•	Step 5: Collect Alignment Summary Metrics   
+
+
+If paired sample:   
+•	Step 5: Conpair for sample contamination analysis   
+•	Step 5: Germline variant calling  
+•	Step 5: Germline variant filtering   
+•	Step 5: Germline variant annotation   
+
+For all samples (NA12878 used if unpaired):   
+•	Step 8: GATK Mutect2 variant caller  
+•	Step 6: Filter Mutect2 calls  
+
+•	Step 5: Lancet variant caller  
+
+•	Step 6: Manta SV caller   
+•	Step 6: Strelka2 SNV and SV caller   
+
+•	Step 6: Gridss SV caller   
+•	Step 6: Gripss SV filter of Gridss calls  
+
+•	Step 6: Bicseq2 sample normalization for normal and tumor  
+•	Step 6: Bicseq2 segmentation CNV calling (paired for paired, or on single sample for unpaired)  
+
+•	Step 6: MSIsensor2 MSI calling  
+
+
+
+
+
+
+•	Step 5: Collect Alignment Summary Metrics  
+
+
+
+•	Step 10: GATK Select Variants SNP and INDEL (separately)  
+•	Step 11: VCF Annotate SNP and INDEL  
+
+
+If Human:  
+•	Step 12: Cosmic Annotation SNP and INDEL (separately)  
+•	Step 13: SnpEff and DBNSFP  
+•	Step 14: SnpSift Extract Fields  
+
+
+
+
+
+
+
+[85/68bf95] process > PTA:MERGE_PREP (fizzbang--t_bang--n_fizz)                         [100%] 1 of 1
+[fc/5db5a7] process > PTA:RENAME_VCF (fizzbang--t_bang--n_fizz)                         [100%] 1 of 1
+[b0/dc1c40] process > PTA:COMPRESS_INDEX_VCF (fizzbang--t_bang--n_fizz)                 [100%] 1 of 1
+[36/fbf0b9] process > PTA:BCFTOOLS_SPLITMULTIALLELIC (fizzbang--t_bang--n_fizz)         [100%] 1 of 1
+[68/be67b9] process > PTA:SPLIT_MNV (fizzbang--t_bang--n_fizz)                          [100%] 1 of 1
+[0d/3548fe] process > PTA:GATK_SORTVCF_TOOLS (fizzbang--t_bang--n_fizz)                 [100%] 1 of 1
+[-        ] process > PTA:BCFTOOLS_MERGECALLERS                                         -
+[-        ] process > PTA:COMPRESS_INDEX_VCF_ALL_CALLERS                                -
+[-        ] process > PTA:BEDTOOLS_STARTCANDIDATES                                      -
+[-        ] process > PTA:GET_CANDIDATES                                                -
+[-        ] process > PTA:COMPRESS_INDEX_VCF_REGION                                     -
+[-        ] process > PTA:VCF_TO_BED                                                    -
+[-        ] process > PTA:LANCET_CONFIRM                                                -
+[-        ] process > PTA:COMPRESS_INDEX_VCF_REGION_LANCET                              -
+[-        ] process > PTA:BCFTOOLS_INTERSECTVCFS                                        -
+[-        ] process > PTA:RENAME_METADATA_LANCET                                        -
+[-        ] process > PTA:MERGE_PREP_LANCET                                             -
+[-        ] process > PTA:RENAME_VCF_LANCET                                             -
+[-        ] process > PTA:COMPRESS_INDEX_VCF_LANCET                                     -
+[-        ] process > PTA:BCFTOOLS_SPLITMULTIALLELIC_LANCET                             -
+[-        ] process > PTA:SPLIT_MNV_LANCET                                              -
+[-        ] process > PTA:REMOVE_CONTIG                                                 -
+[-        ] process > PTA:GATK_SORTVCF_TOOLS_LANCET                                     -
+[-        ] process > PTA:BCFTOOLS_MERGECALLERS_FINAL                                   -
+[-        ] process > PTA:COMPRESS_INDEX_VCF_MERGED                                     -
+[-        ] process > PTA:MERGE_COLUMNS                                                 -
+[-        ] process > PTA:ADD_NYGC_ALLELE_COUNTS                                        -
+[-        ] process > PTA:ADD_FINAL_ALLELE_COUNTS                                       -
+[-        ] process > PTA:FILTER_PON                                                    -
+[-        ] process > PTA:FILTER_VCF                                                    -
+[-        ] process > PTA:SNV_TO_MNV_FINAL_FILTER                                       -
+[-        ] process > PTA:GATK_SORTVCF_SOMATIC                                          -
+[-        ] process > PTA:REORDER_VCF_COLUMNS                                           -
+[-        ] process > PTA:COMPRESS_INDEX_MERGED_VCF                                     -
+[-        ] process > PTA:VEP_SOMATIC                                                   -
+[-        ] process > PTA:COSMIC_ANNOTATION_SOMATIC                                     -
+[-        ] process > PTA:COSMIC_CANCER_RESISTANCE_MUTATION_SOMATIC                     -
+[-        ] process > PTA:SNPSIFT_ANNOTATE_DBSNP_SOMATIC                                -
+[-        ] process > PTA:SOMATIC_VCF_FINALIZATION                                      -
+[-        ] process > PTA:ANNOTATE_BICSEQ2_CNV                                          -
+[bb/c0a045] process > PTA:MERGE_SV (fizzbang--t_bang--n_fizz)                           [100%] 1 of 1
+[aa/505ba0] process > PTA:ANNOTATE_SV (fizzbang--t_bang--n_fizz)                        [100%] 1 of 1
+[9c/b8ee76] process > PTA:ANNOTATE_SV_SUPPLEMENTAL (fizzbang--t_bang--n_fizz)           [100%] 1 of 1
+[38/14f33b] process > PTA:ANNOTATE_GENES_SV (fizzbang--t_bang--n_fizz)                  [100%] 1 of 1
+[d0/65143e] process > PTA:ANNOTATE_GENES_SV_SUPPLEMENTAL (fizzbang--t_bang--n_fizz)     [100%] 1 of 1
+[-        ] process > PTA:ANNOTATE_SV_WITH_CNV                                          -
+[-        ] process > PTA:ANNOTATE_SV_WITH_CNV_SUPPLEMENTAL                             -
+[-        ] process > PTA:FILTER_BEDPE                                                  -
+[-        ] process > PTA:FILTER_BEDPE_SUPPLEMENTAL                                     -
+[cc/c22654] process > PTA:MULTIQC                                                       [100%] 1 of 1 ✔
+
+
 
 ## Parameters for PTA Pipeline  
 
