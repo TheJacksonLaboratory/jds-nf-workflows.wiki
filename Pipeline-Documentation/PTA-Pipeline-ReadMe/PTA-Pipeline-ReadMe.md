@@ -117,7 +117,7 @@ The required input header is: `patient,sex,status,sampleID,lane,fastq_1,fastq_2`
 * The `sex` column is unused in the workflow at this time.  
 * The `status` column defines if each sample is either `'normal': 0` or `'tumor': 1`.  
 * The `sampleID` column is a unique identifies for each individual sample, which is associated with other samples based on status and patient ID.  
-* The `lane` column contains lane information for individual samples. If a single sample ID is provided with multiple lanes, the seqences from each lane will be concatenated prior to analysis. 
+* The `lane` column contains lane information for individual samples. If a single sample ID is provided with multiple lanes, the sequences from each lane will be concatenated prior to analysis. 
 * The `fastq_1` and `fastq_2` columns must contain absolute paths to read 1 and read 2 from an Illumina paired-end sequencing run.   
 
 

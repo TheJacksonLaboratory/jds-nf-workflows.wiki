@@ -1,53 +1,107 @@
 # Chromatin Immunoprecipitation Sequencing (ChIP-Seq) Documentation
 
-## ChIP-seq Pipeline (--workflow chip-seq)
+## ChIP-seq Pipeline (--workflow chipseq)
 
-•	Step 1: TO BE ADDED.  
+•	Step 1: CSV design file check  
+•	Step 2: Genome filter build, and fasta index file build  
+•	Step 3: FastQC  
+•	Step 4: Read trimming via Trim Galore  
+•	Step 5: Compute read groups  
+•	Step 6: BWA mem alignment  
+•	Step 7: BAM filtering to remove unmapped reads, sort bam, and compute bam stats  
+•	Step 8: Merge filtered BAMs across technical replicates  
+•	Step 9: Duplicate reads marked  
+•	Step 10: Additional BAM filtered to remove duplicate reads  
+•	Step 11: If paired-end data: orphaned reads are filtered
+•	Step 12: If multiple samples are provided, Preseq is run to estimate library complexity   
+•	Step 13: Genome coverage, Picard CollectMultiMetrics, and BigWig files are generated  
+•	Step 14: Deeptools is used to compute a depth matrix for plotting, and plots are subsequently made  
+•	Step 15: Phantom peak qual tools is run to compute ChIP-seq enrichment and quality measures  
+•	Step 16: Deeptools PlotFingerprint  
+•	Step 17: Macs2 peak calling  
+•	Step 18: Fraction of reads in peak computed  
+•	Step 19: Homer peak annotation  
+•	Step 20: Peak QC and plots
+  
+If multiple samples per antibody: 
+•	Step 21: Consensus calling by antibody  
+•	Step 22: Consensus peak Homer annotation   
+•	Step 23: Subread FeatureCounts   
+•	Step 24: DESEQ2  
+  
+•	Step 25: MultiQC  
 
-[b4/71b3cc] process > CHIPSEQ:CHECK_DESIGN (samplesheet_test.csv)                                  [100%] 1 of 1 ✔
-[a5/5ff160] process > CHIPSEQ:SAMTOOLS_FAIDX (Mus_musculus.GRCm38.dna.primary_assembly.fa)         [100%] 1 of 1 ✔
-[9e/b18a92] process > CHIPSEQ:MAKE_GENOME_FILTER (Mus_musculus.GRCm38.dna.primary_assembly.fa.fai) [100%] 1 of 1 ✔
-[4b/ac6efd] process > CHIPSEQ:FASTQC (SPT5_T15_R1_T1)                                              [100%] 6 of 6 ✔
-[b8/861750] process > CHIPSEQ:TRIM_GALORE (SPT5_T15_R2_T1)                                         [100%] 6 of 6 ✔
-[2e/b0836a] process > CHIPSEQ:READ_GROUPS (SPT5_T15_R2_T1)                                         [100%] 6 of 6 ✔
-[dc/9548ca] process > CHIPSEQ:BWA_MEM (SPT5_T15_R2_T1)                                             [100%] 6 of 6 ✔
-[4b/d4c423] process > CHIPSEQ:SAMTOOLS_FILTER (SPT5_T15_R2_T1)                                     [100%] 6 of 6 ✔
-[67/829c80] process > CHIPSEQ:SAMTOOLS_SORT (SPT5_T15_R2_T1)                                       [100%] 6 of 6 ✔
-[57/427c56] process > CHIPSEQ:SAMTOOLS_STATS (SPT5_T15_R2_T1)                                      [100%] 6 of 6 ✔
-[5b/3a7da4] process > CHIPSEQ:PICARD_MERGESAMFILES (SPT5_T15_R2)                                   [100%] 6 of 6 ✔
-[87/90bc2f] process > CHIPSEQ:PICARD_MARKDUPLICATES (SPT5_T15_R2)                                  [100%] 6 of 6 ✔
-[a1/cc6e29] process > CHIPSEQ:SAMTOOLS_STATS_MD (SPT5_T15_R2)                                      [100%] 6 of 6 ✔
-[c9/80617c] process > CHIPSEQ:SAMTOOLS_MERGEBAM_FILTER (SPT5_T0_R1)                                [100%] 6 of 6 ✔
-[66/471933] process > CHIPSEQ:BAMTOOLS_FILTER (SPT5_T0_R1)                                         [100%] 6 of 6 ✔
-[5b/950ca0] process > CHIPSEQ:SAMTOOLS_STATS_BF (SPT5_T0_R1)                                       [100%] 6 of 6 ✔
-[af/2d1ada] process > CHIPSEQ:NAME_SORT (SPT5_T0_R1)                                               [100%] 6 of 6 ✔
-[b8/32490c] process > CHIPSEQ:BAMPE_RM_ORPHAN (SPT5_T15_R2)                                        [100%] 6 of 6 ✔
-[57/861b44] process > CHIPSEQ:PAIR_SORT (SPT5_T15_R2)                                              [100%] 6 of 6 ✔
-[b6/2d36d9] process > CHIPSEQ:SAMTOOLS_STATS_FILTERED (SPT5_T0_R1)                                 [100%] 6 of 6 ✔
-[20/e283fb] process > CHIPSEQ:PRESEQ (SPT5_T15_R2)                                                 [100%] 6 of 6 ✔
-[7e/aa9bfd] process > CHIPSEQ:SAMTOOLS_INDEX (SPT5_T0_R1)                                          [100%] 6 of 6 ✔
-[04/7bb907] process > CHIPSEQ:PICARD_COLLECTMULTIPLEMETRICS (SPT5_T15_R2)                          [100%] 6 of 6 ✔
-[4d/c505f2] process > CHIPSEQ:BEDTOOLS_GENOMECOV (SPT5_T0_R1)                                      [100%] 6 of 6 ✔
-[86/4d81bd] process > CHIPSEQ:UCSC_BEDGRAPHTOBIGWIG (SPT5_T0_R1)                                   [100%] 6 of 6 ✔
-[44/d77af5] process > CHIPSEQ:DEEPTOOLS_COMPUTEMATRIX (SPT5_T0_R1)                                 [ 66%] 4 of 6
-[f2/b011ee] process > CHIPSEQ:DEEPTOOLS_PLOTPROFILE (SPT5_T0_R1)                                   [ 75%] 3 of 4
-[15/764d14] process > CHIPSEQ:DEEPTOOLS_PLOTHEATMAP (SPT5_T0_R1)                                   [ 75%] 3 of 4
-[dd/aebb1c] process > CHIPSEQ:PHANTOMPEAKQUALTOOLS (SPT5_T15_R2)                                   [100%] 6 of 6 ✔
-[a1/652114] process > CHIPSEQ:MULTIQC_CUSTOM_PHANTOMPEAKQUALTOOLS (SPT5_T0_R1)                     [100%] 6 of 6 ✔
-[b1/aaf465] process > CHIPSEQ:DEEPTOOLS_PLOTFINGERPRINT (SPT5_T0_R1 vs SPT5_INPUT_R1)              [100%] 4 of 4 ✔
-[88/13a06f] process > CHIPSEQ:PEAK_CALLING_CHIPSEQ (SPT5_T0_R1 vs SPT5_INPUT_R1)                   [100%] 4 of 4 ✔
-[c0/315d9d] process > CHIPSEQ:FRIP_SCORE (SPT5_T0_R1 vs SPT5_INPUT_R1)                             [100%] 4 of 4 ✔
-[53/76f635] process > CHIPSEQ:HOMER_ANNOTATEPEAKS (SPT5_T15_R1 vs SPT5_INPUT_R1)                   [100%] 4 of 4 ✔
-[d3/3fc7d3] process > CHIPSEQ:PLOT_MACS2_QC                                                        [100%] 1 of 1 ✔
-[bc/a15a1d] process > CHIPSEQ:PLOT_HOMER_ANNOTATEPEAKS                                             [100%] 1 of 1 ✔
-[39/5cebbd] process > CHIPSEQ:MACS2_CONSENSUS (SPT5)                                               [100%] 1 of 1 ✔
-[4c/441c4b] process > CHIPSEQ:CONSENSUS_PEAKS_ANNOTATE (SPT5)                                      [100%] 1 of 1 ✔
-[81/74c0ea] process > CHIPSEQ:ANNOTATE_BOOLEAN_PEAKS (SPT5)                                        [100%] 1 of 1 ✔
-[ce/8727a0] process > CHIPSEQ:SUBREAD_FEATURECOUNTS (SPT5)                                         [100%] 1 of 1 ✔
-[a9/1d0527] process > CHIPSEQ:DESEQ2_QC (SPT5)                                                     [100%] 1 of 1 ✔
-[-        ] process > CHIPSEQ:MULTIQC                                                              -
 
-### `--input`
+
+
+
+
+## Parameters for ChIP-seq Pipeline  
+
+| Parameter                 | Default                                                                            | Description                                                                                                                                                                                                           |
+| ---------------------     | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--pubdir`                | `/<PATH> `                                                                         | The directory that the saved outputs will be stored.
+| `--organize_by`           | `sample`                                                                           | How to organize the output folder structure. Options: sample or analysis.
+| `--cacheDir`              | `/projects/omics_share/meta/containers`                                            | This is directory that contains cached Singularity containers. JAX users should not change this parameter.
+| `-w`                      | `/<PATH>`                                                                          | The directory that all intermediary files and nextflow processes utilize. This directory can become quite large. This should be a location on /fastscratch or other directory with ample storage.
+| `--sample_folder`         | `/<PATH>`                                                                          | The path to the folder that contains all the samples to be run by the pipeline. The files in this path can also be symbolic links.
+| `--extension`             | `.fastq.gz`                                                                        | The expected extension for the input read files.
+| `--pattern`               | `"*_R{1,2}*"`                                                                      | The expected R1 / R2 matching pattern. The default value will match reads with names like this `READ_NAME_R1_MoreText.fastq.gz` or `READ_NAME_R1.fastq.gz`
+| `--read_type`             | `PE`                                                                               | Options: `PE` and `SE`. Default: `PE`. Type of reads: paired end (PE) or single end (SE).
+| `--concat_lanes`          | `false`                                                                            | Options: `false` and `true`. Default: `false`. If this boolean is specific, FASTQ files will be concatenated by sample. Used in cases where samples are divided across individual sequencing lanes.
+| `--csv_input`             | null                                                                               | Provide a CSV manifest file with the header: "sampleID,lane,fastq_1,fastq_2". See below for an example file. Fastq_2 is optional and used only in PE data. Fastq files can either be absolute paths to local files, or URLs to remote files. If remote URLs are provided, `--download_data` can be specified.
+| `--download_data`         | null                                                                               | Requires `--csv_input`. When specified, read data in the CSV manifest will be downloaded from provided URLs with Aria2.
+| `--gen_org`               | `mouse`                                                                            | Options: `mouse` and `human`.
+| `--genome_build`          | `GRCm38`                                                                           | Mouse specific. Options: GRCm38 or GRCm39. If gen_org == human, build defaults to GRCm38.
+| `--input`                 | `null`                                                                             | Required. Input CSV file, see notes below for format. 
+| `--ref_fa`                | `'/projects/omics_share/mouse/GRCm38/genome/sequence/ensembl/v102/Mus_musculus.GRCm38.dna.toplevel.fa'`                       | The reference fasta to be used throughout the process for alignment as well as any downstream analysis, points to human reference when `--gen_org human`.       |
+| `--ref_fa_indices`        | `'/projects/omics_share/mouse/GRCm38/genome/indices/ensembl/v102/bwa/Mus_musculus.GRCm38.dna.toplevel.fa'`                    | Pre-compiled BWA index files, points to human reference when `--gen_org human`. JAX users should not change this parameter.                                                                                 |
+| `--gtf`                   | `'/projects/omics_share/mouse/GRCm38/transcriptome/annotation/ensembl/v102/Mus_musculus.GRCm38.102.gtf'`                      | The full path to GTF file for annotating peaks. Ensembl GTF format required.
+| `--gene_bed`              | `'/projects/omics_share/mouse/GRCm38/transcriptome/annotation/ensembl/v102/Mus_musculus.GRCm38.102.bed'`                      | The full path to BED file for genome-wide gene intervals.
+| `--fragment_size`         | `200`               | Number of base pairs to extend single-end reads when creating bigWig files.
+| `--fingerprint_bins`      | `500000`            | Number of genomic bins to use when generating the deepTools fingerprint plot. Larger numbers will give a smoother profile, but take longer to run.
+| `--macs_gsize`            | `2725537669`        | [Effective genome size](https://github.com/taoliu/MACS#-g--gsize) parameter required by MACS2.
+| `--blacklist`             | `''`                | If provided, alignments that overlap with the regions in this file will be filtered out (see [ENCODE blacklists](https://sites.google.com/site/anshulkundaje/projects/blacklists)). The file should be in BED format.
+| `--trimLength`            | `30`                | Discard reads that became shorter than length 'INT' because of either quality or adapter trimming. A value of 0 effectively disables this behavior.
+| `--qualThreshold`         | `30`                | Trim low-quality ends from reads in addition to adapter removal. Files are quality and adapter trimmed in a single pass. 
+| `--adapOverlap`           | `1`                 | Stringency for overlap with adapter sequence required to trim a sequence. Defaults to a very stringent setting of 1, i.e. a single base pair of overlapping sequence will be trimmed of the 3' end of any read.
+| `--adaptorSeq`            | `'AGATCGGAAGAGC'`   | Adapter sequence to be trimmed. This sequence is the standard Illumina adapter sequence.
+| `--mismatch_penalty`      | ''                  | The BWA penalty for a mismatch. Example required format if used: `-B 4` 
+| `--bwa_min_score`         | `false`             | Don’t output BWA MEM alignments with score lower than this parameter (Default: false)
+| `--keep_dups`             | `false` | Duplicate reads are not filtered from alignments (Default: false)
+| `--keep_multi_map`        | `false` | Reads mapping to multiple locations in the genome are not filtered from alignments (Default: false)
+| `--bamtools_filter_pe_config` | `$projectDir/bin/shared/bamtools/bamtools_filter_pe.json` | The path to bamtools_filter_pe.json for paired end (PE). The configuration file used by bamtools filter 
+| `--bamtools_filter_se_config` | `$projectDir/bin/shared/bamtools/bamtools_filter_se.json` | The path to bamtools_filter_se.json for single end (SE). The configuration file used by bamtools filter 
+| `--narrow_peak`           | `false` | MACS2 is run by default with the --broad flag. Specify this flag to call peaks in narrowPeak mode (Default: false)
+| `--broad_cutoff` | `0.1`  | Specifies broad cut-off value for MACS2. Only used when `--narrow_peak` isn't specified (Default: 0.1)
+| `--macs_fdr` | `false`    | Minimum FDR (q-value) cutoff for peak detection, `--macs_fdr` and `--macs_pvalue` are mutually exclusive (Default: false)
+| `--macs_pvalue`           | false | p-value cutoff for peak detection (Default: false).
+| `--skip_preseq`           | `false` | Skip Preseq
+| `--skip_peak_qc`          | `false` | Skip MACS2 peak QC plot generation (Default: false)
+| `--skip_peak_annotation`  | `false` | Skip MACS2 peak QC plot generation (Default: false)
+| `--skip_consensus_peaks`  | `false` | Skip consensus peak generation, annotation and counting (Default: false)
+| `--skip_diff_analysis`    | `false` | Skip differential binding analysis with DESeq2 (Default: false)
+| `--deseq2_vst`| `false`   | Use vst transformation instead of rlog with DESeq2. (Default: false)
+| `--min_reps_consensus`    | `1` | Number of biological replicates required from a given condition for a peak to contribute to a consensus peak (Default: 1)
+| `--save_macs_pileup`      | `false` | Instruct MACS2 to create bedGraph files using the -B --SPMR parameters (Default: false).
+| `--multiqc_config`        | `${projectDir}/bin/shared/multiqc/chipseq.yaml` | The path to the configuration file used by MultiQC
+
+** Note: some of the above descriptions were taken from [NF-Core ChIP-SEQ v1.2.2 Usage documentation](https://raw.githubusercontent.com/nf-core/chipseq/1.2.2/docs/usage.md)
+
+### Read Type Note: 
+
+If read type is specified as paired-end (PE) when single end (SE) data are passed to the workflow, an error will result: 
+
+```
+Argument of `file` function cannot be empty
+
+ -- Check script '/projects/omics_share/meta/benchmarking/ngs-ops-nf-pipelines/./workflows/chipseq.nf' at line: 81 or see '.nextflow.log' file for more details
+```
+
+If the run is restarted with `--read_type SE` the error should resolve. 
+
+
+### `--input` (this section taken from [NF-core v.1.2.2](https://github.com/nf-core/chipseq/blob/1.2.2/docs/usage.md#--input))
 
 You will need to create a design file with information about the samples in your experiment before running the pipeline. Use this parameter to specify its location. It has to be a comma-separated file with 6 columns, and a header row as shown in the examples below.
 
@@ -129,19 +183,6 @@ NAIVE_INPUT,3,BLA203A49_S1_L006_R1_001.fastq.gz,,,
 | `antibody`  | Antibody name. This is required to segregate downstream analysis for different antibodies. Required when `control` is specified.                 |
 | `control`   | Group identifier for control sample. The pipeline will automatically select the control sample with the same replicate identifier as the IP.     |
 
-Example design files have been provided with the pipeline for [paired-end](../assets/design_pe.csv) and [single-end](../assets/design_se.csv) data.
-
-
-
-
-## Parameters for ChIP-seq Pipeline  
-
-
-
-
-
-
-
 
 
 
@@ -149,8 +190,125 @@ Example design files have been provided with the pipeline for [paired-end](../as
 
 **NOTE:** `*` Represents a wild card that is a placeholder for values that will be filled by input file names and/or parameters when the pipeline is run.  
 
+**NOTE:** All files contained in 'stats' directories are captured by `MultiQC` reports.  
+
+The pipelines will output several directories relative to files that apply to individual samples, or consensus calling by antibody of samples.
+
+The following summary of files assumes the following `--input` CSV file: 
+
+```
+group,replicate,fastq_1,fastq_2,antibody,control
+H3K4me1_T0,1,/projects/compsci/omics_share/human/GRCh38/supporting_files/benchmarking_data/CHIP/raw_reads/ENCFF501VGT.fastq.gz,/projects/compsci/omics_share/human/GRCh38/supporting_files/benchmarking_data/CHIP/raw_reads/ENCFF980OWC.fastq.gz,H3K4me1,H3K4me1_INPUT
+H3K4me1_T0,2,/projects/compsci/omics_share/human/GRCh38/supporting_files/benchmarking_data/CHIP/raw_reads/ENCFF318LVI.fastq.gz,/projects/compsci/omics_share/human/GRCh38/supporting_files/benchmarking_data/CHIP/raw_reads/ENCFF188UNI.fastq.gz,H3K4me1,H3K4me1_INPUT
+H3K4me1_INPUT,1,/projects/compsci/omics_share/human/GRCh38/supporting_files/benchmarking_data/CHIP/raw_reads/ENCFF388YCF.fastq.gz,/projects/compsci/omics_share/human/GRCh38/supporting_files/benchmarking_data/CHIP/raw_reads/ENCFF877ZJH.fastq.gz,,
+```
 
 
+## Summaries of the adjusted fasta reference used (if blacklist is used), and study design are stored in: 
+
+`genome_info`
+
+| Naming Convention                              | Description                                                                                                                      |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `*fasta.include_regions.bed` | Genome regions used in peak calling in bed format |
+| `*fasta.sizes` | Chromosome sizes used in peak calling |
+| `*fasta.fai` | Fasta index file used in peak calling |
+
+
+`parsed_samplesheets`
+
+| Naming Convention                              | Description                                                                                                                      |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `design_reads.csv` | Parsed study design with sample reads |
+| `design_controls.csv` | Parsed study design, used in pairing samples for calling |
+
+
+## Cross sample fastq quality results are found in:
+     
+
+`fastqc`
+
+
+| Naming Convention                              | Description                                                                                                                      |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `SAMPLEID/stats/*fastqc.html` | HTML FastQC report from raw fastq |
+| `SAMPLEID/stats/*fastqc.zip` | FastqQC files in zip format from raw fastq |
+| `SAMPLEID/stats/*_val*_fastqc.html` | HTML FastQC report from trimmed fastq |
+| `SAMPLEID/stats/*_val*_fastqc.zip` | FastqQC files in zip format from trimmed fastq |
+| `SAMPLEID/trimmed_fastq/*trimming_report.txt` | Trim Galore trimming report |
+
+
+## Individual sample results: 
+
+`immuno_precip_samples`
+
+This directory is further divided into individual sample files, and results from Macs2 peak calling, and derived files from those peaks. For example: 
+
+Each sample (e.g., H3K4me1_T0_R1 [replicate 1], and H3K4me1_T0_R2 [replicate 2]) will have a set of files as follows: 
+
+| Naming Convention                              | Description                                                                                                                      |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `H3K4me1_T0_R1/bam/H3K4me1_T0_R1_dedup.bam`    | Final filtered BAM file |
+| `H3K4me1_T0_R1/bigwig/H3K4me1_T0_R1.bigWig`    | BigWig coverage file |
+| `H3K4me1_T0_R1/bigwig/H3K4me1_T0_R1.scale_factor.txt`    | BigWig scaling factor file |
+| `H3K4me1_T0_R1/deeptools/H3K4me1_T0_R1.plotHeatmap.pdf`    | Deeptools gene feature heatmap plot |
+| `H3K4me1_T0_R1/deeptools/H3K4me1_T0_R1.plotProfile.pdf`    | Deeptools profile plot |
+| `H3K4me1_T0_R1/stats/*`    | Collected QC metrics and statsistics. These are summarized across samples in the MultiQC report.
+
+Each sample (e.g., H3K4me1_T0_R1 [replicate 1], and H3K4me1_T0_R2 [replicate 2]) will have a set of files derived from Macs2 peak calling against the assoacited `INPUT` for that sample (e.g., H3K4me1_T0_R1_vs_H3K4me1_INPUT_R1, H3K4me1_T0_R2_vs_H3K4me1_INPUT_R1): 
+
+| Naming Convention                              | Description                                                                                                                      |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `H3K4me1_T0_R1_vs_H3K4me1_INPUT_R1/macs2/H3K4me1_T0_R1_peaks.{broad,narrow}Peak`    | Macs2 broadPeak or narrowPeak depedning on settings used |
+| `H3K4me1_T0_R1_vs_H3K4me1_INPUT_R1/macs2/H3K4me1_T0_R1_peaks.xls`    | Macs2 peaks in xls format |
+| `H3K4me1_T0_R1_vs_H3K4me1_INPUT_R1/macs2/H3K4me1_T0_R1_peaks.annotatePeaks.txt`    | Homer annotated peak file |
+| `H3K4me1_T0_R1_vs_H3K4me1_INPUT_R1/macs2/H3K4me1_T0_R1_peaks.count_mqc.tsv`    | Peak count file for MultiQC |
+| `H3K4me1_T0_R1_vs_H3K4me1_INPUT_R1/macs2/H3K4me1_T0_R1_peaks.FRiP_mqc.tsv`    | Fraction of reads in peaks file for MultiQC  |
+| `H3K4me1_T0_R1_vs_H3K4me1_INPUT_R1/deeptools/H3K4me1_T0_R1.plotFingerprint.pdf`    | Deeptools plotFingerprint plot |
+| `H3K4me1_T0_R1_vs_H3K4me1_INPUT_R1/deeptools/H3K4me1_T0_R1.plotFingerprint.raw.txt`    | Deeptools plotFingerprint data |
+| `H3K4me1_T0_R1_vs_H3K4me1_INPUT_R1/deeptools/H3K4me1_T0_R1.plotFingerprint.qcmetrics.txt  `    | Deeptools plotFingerprint QC metrics |
+
+
+Additionally there are several cross sample QC plots provided in: 
+
+`cross_sample_plots`
+
+| Naming Convention                              | Description                                                                                                                      |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `macs_annotatepeaks.plots.pdf`    | Cross sample annotation summary plots |
+| `macs_annotatepeaks.summary.txt`    | Cross sample annotation summary data |
+| `macs_peak.plots.pdf`    | Cross sample QC metric summary plots (number of peaks, peak length, p-value distribution, etc.) |
+| `macs_peak.summary.txt`    | Cross sample QC metric summary data (number of peaks, peak length, p-value distribution, etc.) |
+
+
+
+## Consensus calling results:    
+
+`consensusCalling_<ANTIBODY_NAME>`
+
+| Naming Convention                              | Description                                                                                                                      |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `deseq2/*` | DeSeq2 QC data, tables and plots. These are further summarized by MultiQC |
+| `macs2/*consensus_peaks.boolean.txt` | Consensus boolean peak file | 
+| `macs2/*consensus_peaks.saf` | Consensus peaks in SAF format |  
+| `macs2/*consensus_peaks.annotatePeaks.txt` | Annotated consensus boolean peak file |
+| `macs2/*consensus_peaks.bed` | Consensus boolean peak file in bed format | 
+| `macs2/*consensus_peaks.antibody.txt` | Header summary file, used in Upset intersection plot generation |
+| `macs2/*consensus_peaks.boolean.intersect.txt` | Consensus peak intersection file used in Upset intersection plot generation |
+| `macs2/*consensus_peaks.boolean.intersect.plot.pdf` | Consensus peak Upset intersection plot |
+| `subread/*consensus_peaks.featureCounts.txt` | Subread feature counts file |
+| `subread/*consensus_peaks.featureCounts.txt.summary` | Subread feature counts summary file |
+
+
+
+## Additional result output: 
+
+
+| Naming Convention              | Description                                                                         |
+| ------------------------------ | ------------------------------------------------------------------------------------|
+| `chipseq_report.html`              | Nextflow autogenerated report.                                                      |
+| `trace`                        | Nextflow autogenerated trace report for resource usage in tabular text format.      |
+| `multiqc`                      | MultiQC report summarizing quality metrics across samples in the analysis run.      |
 
 
 # Pipeline Options Outputs

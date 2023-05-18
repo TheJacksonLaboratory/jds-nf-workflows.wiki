@@ -9,60 +9,69 @@
 •	Step 6: Variant Pre-Processing – Part 2 (GATK Base Recalibrator Apply BQSR)  
 •	Step 7: Variant Calling (GATK Mutect2)  
 •	Step 8: Variant Filtration (GATK FilterMutectCalls)   
-•	Step 9: Post Variant Calling Processing - Part 1 (Cosmic, SnpEff, SnpSift)    
+•	Step 9: Post Variant Calling Annotation - Part 1 (Cosmic, SnpEff, SnpSift)    
 •	Step 10: Picard Collect HS Metrics  
 •	Step 11: MultiQC  
 
 ## Parameters for WES Pipeline  
 
-
-MWL NOTE: ADD MISSING AND REMOVE EXTRA
-
-| Parameter            | Default                                                                                                                       | Description                                                                                                                                                                                                           |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--sample_folder`    | `/<PATH>`                                                                                                                     | The path to the folder that contains all the samples to be run by the pipeline. The files in this path can also be symbolic links.                                                                                    |
-| `--extension`        | `.fastq.gz`                                                                                                                   | The expected extension for the input read files.                                                                                                                                                                      |
-| `--pattern`          | `"*_R{1,2}*"`                                                                                                                 | The expected R1 / R2 matching pattern. The default value will match reads with names like this `READ_NAME_R1_MoreText.fastq.gz` or `READ_NAME_R1.fastq.gz`                                                            |
-| `--read_type`        | `PE`                                                                                                                          | Options: `PE` and `SE`. Default: `PE`. Type of reads: paired end (PE) or single end (SE).                                                                                                                             |
-| `--concat_lanes`     | `false`                                                                                                                       | Options: `false` and `true`. Default: `false`. If this boolean is specific, FASTQ files will be concatenated by sample. Used in cases where samples are divided across individual sequencing lanes.                   |
-| `--gen_org`          | `mouse`                                                                                                                       | Options: `mouse` and `human`.                                                                                                                                                                                         |
-| `--ref_fa`           | `'/projects/omics_share/mouse/GRCm38/genome/sequence/ensembl/v102/Mus_musculus.GRCm38.dna.toplevel.fa'`                       | The reference fasta to be used throughout the process for alignment as well as any downstream analysis, points to human reference when `--gen_org human`. JAX users should not change this parameter.                 |
-| `--ref_fa_indices`   | `'/projects/omics_share/mouse/GRCm38/genome/indices/ensembl/v102/bwa/Mus_musculus.GRCm38.dna.toplevel.fa'`                    | Pre-compiled BWA index files, points to human reference when `--gen_org human`. JAX users should not change this parameter.                                                                                           |
-| `--min_pct_hq_reads` | `0.0`                                                                                                                         | The minimum percent of high-quality reads passing when trimming the fastq files.                                                                                                                                      |
-| `--target_gatk`      | `'/projects/omics_share/mouse/GRCm38/supporting_files/mm10Exome_v4_12-19.1.mm10.baits_and_targets.bare.bed'`                  | A bed file with WES target intervals as defined in the capture array used in the data, points to human bed file when `--gen_org human`. NOTE: This file MUST reflect the capture array used to generate your data.    |
-| `--target_picard`    | `'/projects/omics_share/mouse/GRCm38/supporting_files/mm10Exome_v4_12-19.1.mm10.baits_and_targets.bare.picard.interval_list'` | A GATK interval file covering WES target intervals. Used in calculating coverage metrics. NOTE: This file MUST reflect the capture array used to generate your data.                                                  |
-| `--bait_picard`      | `'/projects/omics_share/mouse/GRCm38/supporting_files/mm10Exome_v4_12-19.1.mm10.baits_and_targets.bare.picard.interval_list'` | A GATK interval file covering WES target intervals. Used in calculating coverage metrics. This file can be the same as the interval file,  NOTE: This file MUST reflect the capture array used to generate your data. |
-| `--mismatch_penalty` | `-B 8`                                                                                                                        | The BWA penalty for a mismatch.                                                                                                                                                                                       |
-| `--call_val`         | `50`                                                                                                                          | The minimum phred-scaled confidence threshold at which variants should be called.                                                                                                                                     |
-| `--ploidy_val`       | `"-ploidy 2"`                                                                                                                 | Sample ploidy                                                                                                                                                                                                         |
-| `--dbSNP`            | `'/projects/omics_share/mouse/GRCm38/genome/annotation/snps_indels/GCA_000001635.6_current_ids.vcf.gz'`                       | The dbSNP database contains known single nucleotide polymorphisms, and is used in the annotation of known variants. Points to human dbSNP when `--gen_org human`. JAX users should not change this parameter.         |
-| `--gen_ver`          | `"GRCm38.99"`                                                                                                                 | snpEff genome version. Sets to 'hg38' when `--gen_org human`                                                                                                                                                          |
-| `--snpEff_config`    | `"/projects/omics_share/mouse/GRCm38/genome/indices/snpEff_5_1/snpEff.config"`                                                | The configuration file used while running snpEff, points to human snpEff file when `--gen_org human`. JAX users should not change this parameter.                                                                     |
-| `--gold_std_indels`  | `'/projects/omics_share/human/GRCh38/genome/annotation/snps_indels/Mills_and_1000G_gold_standard.indels.hg38.vcf.gz’`         | Human Only - Used in GATK BaseRecalibrator. JAX users should not change this parameter.                                                                                                                               |
-| `--phase1_1000G`     | `'/projects/omics_share/human/GRCh38/genome/annotation/snps_indels/1000G_phase1.snps.high_confidence.hg38.vcf.gz'`            | Human Only - Used in GATK BaseRecalibrator. JAX users should not change this parameter.                                                                                                                               |
-| `--dbNSFP`           | `'/projects/omics_share/human/GRCh38/genome/annotation/function/dbNSFP4.2a.gatk_formatted.txt.gz'`                            | Human Only - Used in variant annotation.                                                                                                                                                                              |
-| `--cosmic`           | `'/projects/omics_share/human/GRCh38/genome/annotation/function/COSMICv95_Coding_Noncoding.gatk_formatted.vcf'`               | Human Only - Used in variant annotation.                                                                                                                                                                              |
-
+| Parameter            | Default                                                                                                                                                  | Description                                                                                                                                                                                                           |
+| -------------------- | -----------------------------------------------------------------------------------------------------------------------------                            | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--pubdir`           | `/<PATH> `                                                                                                                                               | The directory that the saved outputs will be stored.
+| `--organize_by`      | `sample`                                                                                                                                                 | How to organize the output folder structure. Options: sample or analysis.
+| `--cacheDir`         | `/projects/omics_share/meta/containers`                                                                                                                  | This is directory that contains cached Singularity containers. JAX users should not change this parameter.
+| `-w`                 | `/<PATH>`                                                                                                                                                | The directory that all intermediary files and nextflow processes utilize. This directory can become quite large. This should be a location on /fastscratch or other directory with ample storage.
+| `--sample_folder`    | `/<PATH>`                                                                                                                                                | The path to the folder that contains all the samples to be run by the pipeline. The files in this path can also be symbolic links.                                                                                    |
+| `--extension`        | `.fastq.gz`                                                                                                                                              | The expected extension for the input read files.                                                                                                                                                                      |
+| `--pattern`          | `"*_R{1,2}*"`                                                                                                                                            | The expected R1 / R2 matching pattern. The default value will match reads with names like this `READ_NAME_R1_MoreText.fastq.gz` or `READ_NAME_R1.fastq.gz`                                                            |
+| `--read_type`        | `PE`                                                                                                                                                     | Options: `PE` and `SE`. Default: `PE`. Type of reads: paired end (PE) or single end (SE).                                                                                                                             |
+| `--concat_lanes`     | `false`                                                                                                                                                  | Options: `false` and `true`. Default: `false`. If this boolean is specific, FASTQ files will be concatenated by sample. Used in cases where samples are divided across individual sequencing lanes.                   |
+| `--csv_input`        | null                                                                                                                                                     | Provide a CSV manifest file with the header: "sampleID,lane,fastq_1,fastq_2". See below for an example file. Fastq_2 is optional and used only in PE data. Fastq files can either be absolute paths to local files, or URLs to remote files. If remote URLs are provided, `--download_data` can be specified.
+| `--download_data`    | null                                                                                                                                                     | Requires `--csv_input`. When specified, read data in the CSV manifest will be downloaded from provided URLs with Aria2.
+| `--gen_org`          | `human`                                                                                                                                                  | Options: `human`.                                                                                                                                                                                         |
+| `--ref_fa`           | `'/projects/omics_share/human/GRCh38/genome/sequence/gatk/Homo_sapiens_assembly38.fasta'`                                                                | The reference fasta to be used throughout the process for alignment as well as any downstream analysis. JAX users should not change this parameter.                 |
+| `--ref_fa_indices`   | `'/projects/omics_share/human/GRCh38/genome/indices/gatk/bwa/Homo_sapiens_assembly38.fasta'`                                                             | Pre-compiled BWA index files. JAX users should not change this parameter.                                                                                           |
+| `--min_pct_hq_reads` | `0.0`                                                                                                                                                    | The minimum percent of high-quality reads passing when trimming the fastq files.                                                                                                                                      |
+| `--hq_pct`           | `70`                                                                                                                                                     | Percent of bases in a read that must be of high quality for the read to pass filter 
+| `--xenome_prefix`    |` /projects/compsci/omics_share/human/GRCh38/supporting_files/xenome/trans_human_GRCh38_84_NOD_based_on_mm10_k25`                                         | Xenome index for deconvolution of human and mouse reads. 
+| `--target_gatk`      | `'/projects/omics_share/human/GRCh38/supporting_files/capture_kit_files/agilent/v7/S31285117_MergedProbes_no_gene_names.bed'`                            | A bed file with WES target intervals as defined in the capture array used in the data. NOTE: This file MUST reflect the capture array used to generate your data.    |
+| `--target_picard`    | `'/projects/omics_share/human/GRCh38/supporting_files/capture_kit_files/agilent/v7/S31285117_MergedProbes_no_gene_names.picard.interval_list'`           | A GATK interval file covering WES target intervals. Used in calculating coverage metrics. NOTE: This file MUST reflect the capture array used to generate your data.                                                  |
+| `--bait_picard`      | `'/projects/omics_share/human/GRCh38/supporting_files/capture_kit_files/agilent/v7/S31285117_MergedProbes_no_gene_names.picard.interval_list'`           | A GATK interval file covering WES target intervals. Used in calculating coverage metrics. This file can be the same as the interval file,  NOTE: This file MUST reflect the capture array used to generate your data. |
+| `--mismatch_penalty` | `-B 8`                                                                                                                                                   | The BWA penalty for a mismatch.                                                                                                                                                                                       |
+| `--call_val`         | `50`                                                                                                                                                     | The minimum phred-scaled confidence threshold at which variants should be called.                                                                                                                                     |
+| `--ploidy_val`       | `"-ploidy 2"`                                                                                                                                            | Sample ploidy                                                                                                                                                                                                         |
+| `--gnomad_ref`       | `'/projects/compsci/omics_share/human/GRCh38/genome/annotation/snps_indels/af-only-gnomad.hg38.vcf.gz'`                                                  | GnomAD germline reference from GATK resource pack. 
+| `--pon_ref`          | `'/projects/compsci/omics_share/human/GRCh38/genome/annotation/snps_indels/1000g_pon.hg38.vcf.gz'`                                                       | 1000 genome germline panel of normals from GATK resource pack.
+| `--dbSNP`            | `'/projects/omics_share/human/GRCh38/genome/annotation/snps_indels/dbsnp_151.vcf.gz'`                                                                    | The dbSNP database contains known single nucleotide polymorphisms, and is used in the annotation of known variants. JAX users should not change this parameter.         |
+| `--dbSNP_index`      | `'/projects/omics_share/human/GRCh38/genome/annotation/snps_indels/dbsnp_151.vcf.gz.tbi'`                                                                | dbDNP index file.
+| `--gen_ver`          | `"hg38"`                                                                                                                                                 | snpEff genome version.                                                                                                                                                      |
+| `--snpEff_config`    | `'/projects/omics_share/human/GRCh38/genome/indices/snpEff_5_1/snpEff.config'`                                                                           | The configuration file used while running snpEff. JAX users should not change this parameter.                                                                     |
+| `--gold_std_indels`  | `'/projects/omics_share/human/GRCh38/genome/annotation/snps_indels/Mills_and_1000G_gold_standard.indels.hg38.vcf.gz’`                                    | Used in GATK BaseRecalibrator. JAX users should not change this parameter.                                                                                                                               |
+| `--phase1_1000G`     | `'/projects/omics_share/human/GRCh38/genome/annotation/snps_indels/1000G_phase1.snps.high_confidence.hg38.vcf.gz'`                                       | Used in GATK BaseRecalibrator. JAX users should not change this parameter.                                                                                                                               |
+| `--dbNSFP`           | `'/projects/omics_share/human/GRCh38/genome/annotation/function/dbNSFP4.2a.gatk_formatted.txt.gz'`                                                       | Used in variant annotation.                                                                                                                                                                              |
+| `--cosmic`           | `'/projects/omics_share/human/GRCh38/genome/annotation/function/COSMICv95_Coding_Noncoding.gatk_formatted.vcf'`                                          | COSMIC annotations.                                                                                                                                                                           |
+| `--cosmic_index`     | `'/projects/omics_share/human/GRCh38/genome/annotation/function/COSMICv95_Coding_Noncoding.gatk_formatted.vcf.gz.tbi'`                                   | COSMIC annotation index file.
+| `--msisensor_model`  | `'/projects/compsci/omics_share/human/GRCh38/supporting_files/msisensor2/models_hg38'`                                                                   | MSIsensor2 model files
+| `--multiqc_config`        | `${projectDir}/bin/shared/multiqc/pdx_wes_multiqc.yaml` | The path to the configuration file used by MultiQC
 
 # Pipeline Default Outputs  
 
 **NOTE:** `*` Represents a wild card that is a placeholder for values that will be filled by input file names and/or parameters when the pipeline is run. 
 
-
-MWL NOTE: CHECK THAT THESE ARE THE SAME. ADD MISSING AND REMOVE EXTRA
-
-
 | Naming Convention                              | Description                                                                                                               |
 | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------|
 | `wes_report.html`                              | Nextflow autogenerated report                                                                                             |
 | `trace.txt`                                    | Nextflow trace of processes                                                                                               |
-| `*/*_variants_raw.vcf`                         | VCF from GATK_MUTECT2                                                                                            |
+| `multiqc`                                      | MultiQC report summarizing quality metrics across samples in the analysis run.                                            |
+| `*/bam/*_realigned_BQSR.bam`                   | Final BAM alignment file                                                                                                  |
+| `*/bam/*_realigned_BQSR.bai    `               | Final BAM index file                                                                                                      | 
+| `*/*_variants_raw.vcf`                         | VCF from GATK_MUTECT2                                                                                                     |
 | `*/*_INDEL_filtered_dbsnpID.vcf`               | Filtered unannotated INDELs only                                                                                          | 
 | `*/*_SNP_filtered_dbsnpID.vcf`                 | Filtered unannotated SNPs only                                                                                            | 
 | `*/*SNP_INDEL_filtered_unannotated_final.vcf`  | Final VCF file, with filtered unannotated INDEL and SNP calls                                                             |
 | `*/*SNP_INDEL_filtered_annotated_final.vcf`    | Final VCF file, with filtered SNPeff annotated INDEL and SNP calls. See SNPEff notes below                                |
 | `*/*_snpsift_finalTable.txt`                   | Extracted fields from final VCF, in tabular format. From SNPSIFT_EXTRACTFIELDS                                            |
-| `*/stats/*.fastq.gz_stat`                      | Statistics output from quality trimming using QUALITY_STATS process                                                       |
+| `*/stats/*.fastq.gz_stat`                      | Statistics output from quality trimming using JAX_TRIMMER process                                                       |
 | `*/stats/*_dup_metrics.txt`                    | Duplicate metrics from PICARD_MARKDUPLICATES                                                                              |
 | `*/stats/*_recal_data.table`                   | (human only) recalibrated table for BQSR from GATK_BASERECALIBRATOR                                                       |
 | `*/stats/*_CoverageMetrics.txt`                | Coverage metrics from PICARD_COLLECTHSMETRICS                                                                             |
@@ -93,7 +102,7 @@ From the [SNPeff documentation](https://pcingola.github.io/SnpEff/se_faq/#number
 >    This is counting "lines in a VCF file that have at least one missense variants", as opposed to counting "missense annotations" and, as mentioned previously, the number of lines in a VCF file is not the same as the number of annotations or the number of variants.
 
 
-# Pipeline Options Outputs
+# Pipeline Optional Outputs
 
 These output will only be saved when `--keep_intermediate true` is specified. 
 
@@ -107,3 +116,37 @@ These output will only be saved when `--keep_intermediate true` is specified.
 | `*/*_selectedvariants_SNP.vcf`                 | (human only) selected variants from GATK_SELECTVARIANTS                                                                          |
 | `*/*_snpeff_INDEL.vcf`                         | (human only) from SNPEFF_HUMAN                                                                                                   |
 | `*/*_snpeff_SNP.vcf`                           | (human only) from SNPEFF_HUMAN                                                                                                   |
+
+
+
+
+
+## CSV Input Sample Sheet
+
+The required input header is: `sampleID,lane,fastq_1,fastq_2`. Samples can be provided either paired or un-paired. 
+
+* The `sampleID` column is a unique identifies for each individual sample, which is associated with other samples based on status and patient ID.  
+* The `lane` column contains lane information for individual samples. If a single sample ID is provided with multiple lanes, the sequences from each lane will be concatenated prior to analysis. 
+* The `fastq_1` and `fastq_2` columns must contain absolute paths or URLs to read 1 and read 2 from an Illumina paired-end sequencing run.   
+
+### Basic examples: 
+
+#### An example PE csv file:
+
+```
+sampleID,lane,fastq_1,fastq_2
+Sample_42,Lane_1,/path/to/sample_42_001_R1.fastq.gz,sample_42_001_R2.fastq.gz
+Sample_42,Lane_2,/path/to/sample_42_002_R1.fastq.gz,sample_42_002_R2.fastq.gz
+Sample_101,Lane_1,/path/to/sample_101_001_R1.fastq.gz,sample_101_001_R2.fastq.gz
+Sample_10191,Lane_1,/path/to/sample_10191_001_R1.fastq.gz,sample_10191_001_R2.fastq.gz
+```
+
+#### An example SE csv file:
+
+```
+sampleID,lane,fastq_1,fastq_2
+Sample_42,Lane_1,/path/to/sample_42_001_R1.fastq.gz,
+Sample_42,Lane_2,/path/to/sample_42_002_R1.fastq.gz,
+Sample_101,Lane_1,/path/to/sample_101_001_R1.fastq.gz,
+Sample_10191,Lane_1,/path/to/sample_10191_001_R1.fastq.gz,
+```
