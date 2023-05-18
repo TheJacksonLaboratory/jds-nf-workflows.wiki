@@ -102,25 +102,4 @@ These parameters are utilized by all pipelines
 | `--profile`     | `sumner`                                | This is the main parameter that will set runtime options relating to the HPC enrvironment being used. Currently supported options are `sumner` and `elion`                                         |
 | `--workflow`    | `rnaseq`                                | This is the main parameter that will set the pipeline in motion. Options: `wgs`, `wes`, `rnaseq`                                                                                                   |
 | `--help`        | NA                                      | When this flag is used, pipeline will print help information and quit.                                                                                                                             |
-| `--gen_org`     | `mouse`                                 | This specifies either `mouse` or `human` pipeline version be run. See individual pipeline documentation for more information on species-level differences in analysis pipelines.                   |
-| `--pubdir`      | `/<PATH>`                               | The directory that the saved outputs will be stored.                                                                                                                                               |
-| `--organize_by` | `sample`                                | How to organize the output folder structure. Options: `sample` or `analysis`                                                                                                                       |
-| `-cacheDir`     | `/projects/omics_share/meta/containers` | This is directory that contains cached Singularity containers. JAX users should not change this parameter.                                                                                         |
-| `-w`            | `/<PATH>`                               | The directory that all intermediary files and nextflow processes utilize. This directory can become quite large. This should be a location on `/fastscratch` or other directory with ample storage.|
-	
-
-# Pipeline Level Documentation
-
-Additional information for each pipeline is contained on individual pages: 
-
-[RNA sequencing](RNA-Pipeline-ReadMe/RNA-Pipeline-ReadMe)
-
-[Whole Exome Sequencing ](WES-Pipeline-ReadMe/WES-Pipeline-ReadMe)
-
-[Whole Genome Sequencing](WGS-Pipeline-ReadMe/WGS-Pipeline-ReadMe)
-
-[Reduced Representation Bisulfite Sequencing](RRBS-Pipeline-ReadMe/RRBS-Pipeline-ReadMe)
-
-[ATAC Sequencing](ATAC-Pipeline-ReadMe/ATAC-Pipeline-ReadMe)
-
 

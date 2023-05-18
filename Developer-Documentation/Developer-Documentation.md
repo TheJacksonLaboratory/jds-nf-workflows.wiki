@@ -20,7 +20,7 @@ The rest of this section is dedicated to the developer. If you look at the root 
 [[images/nextflow_config.png]]
 
 
-## Example Module Process ([`modules/quality_stats.nf`](modules/quality_stats.nf))
+## Example Module Process (`modules/quality_stats.nf`)
 
 [[images/module_file.png]]
 

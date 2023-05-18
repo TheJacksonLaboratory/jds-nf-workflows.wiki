@@ -41,15 +41,15 @@ CHIP_mouse_nxf_bench/immuno_precip_samples/aged_anti-IL17A_F_treated_R1_vs_aged_
 
 Adult mouse control sample:
 
-[[aged_untreated.pdf]]
+[[aged_untreated.png]]
 
 Aged mouse untreated: 
 
-[[aged_treated.pdf]]
+[[aged_treated.png]]
 
 Aged mouse treated:
 
-[[aged_treated.pdf]]
+[[aged_treated.png]]
 
 
 # Human
@@ -77,8 +77,8 @@ CHIP_human_nxf_bench/immuno_precip_samples/H3K4me1_T0_R2_vs_H3K4me1_INPUT_R1/mac
 
 Replicate 2:  
 
-[[replicate_1.pdf]]
+[[replicate_1.png]]
 
 Replicate 1:  
 
-[[replicate_2.pdf]]
+[[replicate_2.png]]
