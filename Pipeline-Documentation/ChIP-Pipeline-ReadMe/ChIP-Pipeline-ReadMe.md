@@ -12,7 +12,7 @@
 •	Step 8: Merge filtered BAMs across technical replicates  
 •	Step 9: Duplicate reads marked  
 •	Step 10: Additional BAM filtered to remove duplicate reads  
-•	Step 11: If paired-end data: orphaned reads are filtered
+•	Step 11: If paired-end data: orphaned reads are filtered  
 •	Step 12: If multiple samples are provided, Preseq is run to estimate library complexity   
 •	Step 13: Genome coverage, Picard CollectMultiMetrics, and BigWig files are generated  
 •	Step 14: Deeptools is used to compute a depth matrix for plotting, and plots are subsequently made  
@@ -23,7 +23,7 @@
 •	Step 19: Homer peak annotation  
 •	Step 20: Peak QC and plots
   
-If multiple samples per antibody: 
+If multiple samples per antibody:   
 •	Step 21: Consensus calling by antibody  
 •	Step 22: Consensus peak Homer annotation   
 •	Step 23: Subread FeatureCounts   

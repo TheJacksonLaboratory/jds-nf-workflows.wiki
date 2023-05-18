@@ -1,7 +1,7 @@
 # Whole Genome Sequencing (WGS) Documentation
 
 ## Whole Genome Sequencing Pipeline (`--workflow wgs`)  
-•	Step 1: Jax Trimmer
+•	Step 1: Jax Trimmer  
 •	Step 2: Get Read Group Information  
 •	Step 3: BWA-MEM Alignment  
 •	Step 4: Picard SortSam and Mark Duplicates  

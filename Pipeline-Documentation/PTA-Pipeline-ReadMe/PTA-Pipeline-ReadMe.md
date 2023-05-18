@@ -4,46 +4,46 @@
 
 For all input samples: 
 
-•   Jax Trimmer   
-•   Get Read Group Information   
-•   BWA-MEM Alignment   
-•   Picard SortSam and Mark Duplicates   
-•   Base Recalibrator and Apply BQSR   
-•   Collect Alignment Summary Metrics   
+    •   Jax Trimmer   
+    •   Get Read Group Information   
+    •   BWA-MEM Alignment   
+    •   Picard SortSam and Mark Duplicates   
+    •   Base Recalibrator and Apply BQSR   
+    •   Collect Alignment Summary Metrics   
 
 If paired sample:   
-•   Conpair for sample contamination analysis   
-•   Germline variant calling  
-•   Germline variant filtering   
-•   Germline variant annotation   
+    •   Conpair for sample contamination analysis   
+    •   Germline variant calling  
+    •   Germline variant filtering   
+    •   Germline variant annotation   
 
 For all samples (NA12878 used if unpaired):   
-•	GATK Mutect2 variant caller  
-•	Filter Mutect2 calls  
-•	Lancet variant caller  
-•	Manta SV caller   
-•	Strelka2 SNV and SV caller   
-•	Gridss SV caller   
-•	Gripss SV filter of Gridss calls  
-•	Bicseq2 sample normalization for normal and tumor  
-•	Bicseq2 segmentation CNV calling (paired for paired, or on single sample for unpaired)  
-•	MSIsensor2 MSI calling  
-•	VCF Merge prep steps. 
-    A number of scripts are applied to ensure samples within 
-    VCF files are properly oriented prior to merging, and calls are properly formatted
-•	Intergenic variant rescue and confirmation via Lancet   
-    A number of scripts are applied to determine if intergenic variants are supported by the caller Lancet  
-•	Intergenic variant rescue and confirmation via Lancet  
-    A number of scripts are applied to determine if intergenic variants are supported by the caller Lancet  
-•	SNV VCF files are merged across all SNV callers  
-•	Panel of normal filtering is applied  
-•	VEP annotation of merged SNVs  
-•	COSMIC cancer resistance mutations, and COSMIC cancer gene annotations are added to merged SNV calls  
-•	Bicseq2 CNV calls are annotated   
-•	SV calls are merged across callers  
-•	SV calls are annotated   
-•	SV calls are annotated with CNV regions  
-•	A final filter is applied to CNV annotated SV calls  
+    •	GATK Mutect2 variant caller  
+    •	Filter Mutect2 calls  
+    •	Lancet variant caller  
+    •	Manta SV caller   
+    •	Strelka2 SNV and SV caller   
+    •	Gridss SV caller   
+    •	Gripss SV filter of Gridss calls  
+    •	Bicseq2 sample normalization for normal and tumor  
+    •	Bicseq2 segmentation CNV calling (paired for paired, or on single sample for unpaired)  
+    •	MSIsensor2 MSI calling  
+    •	VCF Merge prep steps   
+        A number of scripts are applied to ensure samples within  
+        VCF files are properly oriented prior to merging, and calls are properly formatted  
+    •	Intergenic variant rescue and confirmation via Lancet   
+        A number of scripts are applied to determine if intergenic variants are supported by the caller Lancet  
+    •	Intergenic variant rescue and confirmation via Lancet  
+        A number of scripts are applied to determine if intergenic variants are supported by the caller Lancet  
+    •	SNV VCF files are merged across all SNV callers  
+    •	Panel of normal filtering is applied  
+    •	VEP annotation of merged SNVs  
+    •	COSMIC cancer resistance mutations, and COSMIC cancer gene annotations are added to merged SNV calls  
+    •	Bicseq2 CNV calls are annotated   
+    •	SV calls are merged across callers  
+    •	SV calls are annotated   
+    •	SV calls are annotated with CNV regions  
+    •	A final filter is applied to CNV annotated SV calls  
 
 
 ## Parameters for PTA Pipeline  

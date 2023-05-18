@@ -12,7 +12,7 @@
 •	Step 8: Run deeptools alignmentSieve to offset reads by +4 bp on + strand, and −5 bp on the – strand. Tn5 transposase has been shown to bind as a dimer and insert two adaptors separated by 9 bp.    
 •	Step 9: Re-sort shifted bam    
 
-Mouse - NON-B6 Strains: 
+Mouse - NON-B6 Strains:  
 •	Step 10: Liftover mapped read coordinates using chain file. Sort bam by coordinates, and remove reads that failed to liftover. Sort and Re-index lifted BAM.   
 
 Mouse - B6 Strains:   

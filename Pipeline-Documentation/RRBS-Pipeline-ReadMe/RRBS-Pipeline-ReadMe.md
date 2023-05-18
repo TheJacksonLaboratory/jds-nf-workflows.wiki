@@ -3,7 +3,7 @@
 ## Reduced Representation Bisulfite Sequencing Pipeline (--workflow rrbs)
 
 •	Step 1: FASTQC quality statistics  
-•	Step 2: Read trimming with `Trim-galore` and trimmed read FASTQC quality statistics  
+•	Step 2: Read trimming with `Trim-galore` and trimmed read FASTQC quality statistics   
 •	Step 3: Bismark alignment with either Bowtie2 or Hisat2  
 •	Step 4: Bismark de-duplication [OPTIONAL]  
 •	Step 5: Bismark methylation calling  

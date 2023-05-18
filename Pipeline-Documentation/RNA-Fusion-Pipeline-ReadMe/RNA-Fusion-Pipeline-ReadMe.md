@@ -2,8 +2,8 @@
 
 ## RNA Fusion Pipeline (--workflow rna_fusion)
 
-•	Step 1: Unzip compressed fastq files
-•	Step 2: FastQC
+•	Step 1: Unzip compressed fastq files  
+•	Step 2: FastQC  
 •	Step 3: If PDX: Xenome human / mouse read disambiguation   
 •	Step 4: STAR for Arriba, sort and index BAM  
 •	Step 5: Arriba  
