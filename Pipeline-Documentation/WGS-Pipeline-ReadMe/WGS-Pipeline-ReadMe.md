@@ -1,40 +1,47 @@
 # Whole Genome Sequencing (WGS) Documentation
 
-## Whole Genome Sequencing Pipeline (`--workflow wgs`)  
-•	Step 1: Jax Trimmer  
-•	Step 2: Get Read Group Information  
-•	Step 3: BWA-MEM Alignment  
-•	Step 4: Picard SortSam and Mark Duplicates  
+## Whole Genome Sequencing Pipeline (`--workflow wgs`)   
+
+    •	Step 1: Jax Trimmer  
+    •	Step 2: Get Read Group Information  
+    •	Step 3: BWA-MEM Alignment  
+    •	Step 4: Picard SortSam and Mark Duplicates  
 
 If Mouse:   
-•	Step 5: Collect Alignment Summary Metrics  
-•	Step 6: Create Chromosome Channel  
-•	Step 7: GATK Haplotype Caller on Each Chromosome  
-•	Step 7a: GATK Haplotype Caller on Each Chromosome for GVCF  
-•	Step 8: Merge VCFs  
+
+    •	Step 5: Collect Alignment Summary Metrics  
+    •	Step 6: Create Chromosome Channel  
+    •	Step 7: GATK Haplotype Caller on Each Chromosome  
+    •	Step 7a: GATK Haplotype Caller on Each Chromosome for GVCF  
+    •	Step 8: Merge VCFs  
 
 If Human:  
-•	Step 5: Base Recalibrator and Apply BQSR  
-•	Step 6: Create Chromosome Channel  
-•	Step 7: GATK Haplotype Caller on Each Chromosome  
-•	Step 7a: GATK Haplotype Caller on Each Chromosome for GVCF   
-•	Step 8: Merge VCFs  
 
-Both Mouse and Human:  
-•	Step 9: GATK Select Variants SNP and INDEL (separately)  
-•	Step 10: VCF Annotate SNP and INDEL  
+    •	Step 5: Base Recalibrator and Apply BQSR  
+    •	Step 6: Create Chromosome Channel  
+    •	Step 7: GATK Haplotype Caller on Each Chromosome  
+    •	Step 7a: GATK Haplotype Caller on Each Chromosome for GVCF   
+    •	Step 8: Merge VCFs  
 
-If Mouse:  
-•	Step 11: SnpEff and dbSFP  
-•	Step 12: SnpSift Extract Fields  
+Both Mouse and Human:   
+
+    •	Step 9: GATK Select Variants SNP and INDEL (separately)  
+    •	Step 10: VCF Annotate SNP and INDEL  
+
+If Mouse:   
+
+    •	Step 11: SnpEff and dbSFP  
+    •	Step 12: SnpSift Extract Fields  
 
 If Human:  
-•	Step 11: Cosmic Annotation SNP and INDEL (separately)  
-•	Step 12: SnpEff and DBNSFP  
-•	Step 13: SnpSift Extract Fields  
+
+    •	Step 11: Cosmic Annotation SNP and INDEL (separately)  
+    •	Step 12: SnpEff and DBNSFP  
+    •	Step 13: SnpSift Extract Fields  
 
 Both Mouse and Human:  
-•	Step 14: Aggregate Stats  
+
+    •	Step 14: Aggregate Stats  
 
 
 ## Parameters for WGS Pipeline

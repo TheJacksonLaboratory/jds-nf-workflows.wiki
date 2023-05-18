@@ -2,21 +2,21 @@
 
 ## RNA Fusion Pipeline (--workflow rna_fusion)
 
-•	Step 1: Unzip compressed fastq files  
-•	Step 2: FastQC  
-•	Step 3: If PDX: Xenome human / mouse read disambiguation   
-•	Step 4: STAR for Arriba, sort and index BAM  
-•	Step 5: Arriba  
-•	Step 6: Fusioncatcher  
-•	Step 7: Jaffa  
-•	Step 8: Kallisto quantification and insert size computation for Pizzly  
-•	Step 9: Pizzly    
-•	Step 10: STAR for Squid, and sort BAM
-•	Step 11: Squid  
-•	Step 12: Squid annotation  
-•	Step 13: Star Fusion  
- •	Step 14: Fusion Report  
-•	Step 15: MultiQC  
+    •	Step 1: Unzip compressed fastq files  
+    •	Step 2: FastQC  
+    •	Step 3: If PDX: Xenome human / mouse read disambiguation   
+    •	Step 4: STAR for Arriba, sort and index BAM  
+    •	Step 5: Arriba  
+    •	Step 6: Fusioncatcher  
+    •	Step 7: Jaffa  
+    •	Step 8: Kallisto quantification and insert size computation for Pizzly  
+    •	Step 9: Pizzly    
+    •	Step 10: STAR for Squid, and sort BAM
+    •	Step 11: Squid  
+    •	Step 12: Squid annotation  
+    •	Step 13: Star Fusion  
+    •	Step 14: Fusion Report  
+    •	Step 15: MultiQC  
 
 
 ## Parameters for RNA Fusion Pipeline

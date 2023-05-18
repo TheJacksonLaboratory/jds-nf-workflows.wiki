@@ -12,12 +12,14 @@ For all input samples:
     •   Collect Alignment Summary Metrics   
 
 If paired sample:   
+
     •   Conpair for sample contamination analysis   
     •   Germline variant calling  
     •   Germline variant filtering   
     •   Germline variant annotation   
 
 For all samples (NA12878 used if unpaired):   
+
     •	GATK Mutect2 variant caller  
     •	Filter Mutect2 calls  
     •	Lancet variant caller  

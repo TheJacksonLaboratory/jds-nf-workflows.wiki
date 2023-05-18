@@ -1,23 +1,25 @@
 # RNA sequencing Documentation 
 
-## RNA-Sequencing Pipeline (`--workflow rnaseq`)
-•	Step 1: Jax Trimmer  
-•	Step 2: RSEM  
-•	Step 3: Get Read Group Information  
-•	Step 4: Picard Alignment Metrics  
-•	Step 5: Summary Stats
+## RNA-Sequencing Pipeline (`--workflow rnaseq`)  
+
+    •	Step 1: Jax Trimmer  
+    •	Step 2: RSEM  
+    •	Step 3: Get Read Group Information  
+    •	Step 4: Picard Alignment Metrics  
+    •	Step 5: Summary Stats
 
 If PDX (`--pdx`):  
-•	Step 1: Jax Trimmer  
-•	Step 2: Xenome human / mouse read disambiguation   
-•	Step 2: RSEM on human reads  
-•	Step 3: Get Read Group Information for human reads  
-•	Step 4: Picard Alignment Metrics for human reads  
-•	Step 5: Summary Stats for human reads  
-•	Step 2: RSEM on mouse reads  
-•	Step 3: Get Read Group Information for mouse reads  
-•	Step 4: Picard Alignment Metrics for mouse reads  
-•	Step 5: Summary Stats for mouse reads  
+
+    •	Step 1: Jax Trimmer  
+    •	Step 2: Xenome human / mouse read disambiguation   
+    •	Step 2: RSEM on human reads  
+    •	Step 3: Get Read Group Information for human reads  
+    •	Step 4: Picard Alignment Metrics for human reads  
+    •	Step 5: Summary Stats for human reads  
+    •	Step 2: RSEM on mouse reads  
+    •	Step 3: Get Read Group Information for mouse reads  
+    •	Step 4: Picard Alignment Metrics for mouse reads  
+    •	Step 5: Summary Stats for mouse reads  
 
 ## Parameters for RNA-seq Pipeline
 

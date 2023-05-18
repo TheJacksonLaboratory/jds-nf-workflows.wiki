@@ -1,17 +1,17 @@
 # Whole Exome Sequencing (WES) Documentation
 
 ## Whole Exome Sequencing Pipeline (--workflow wes)
-•	Step 1: Jax Trimmer  
-•	Step 2: Get Read Group Information  
-•	Step 3: Xenome human / mouse read disambiguation   
-•	Step 4: BWA-MEM Alignment  
-•	Step 5: Variant Preprocessing - Part 1 (Picard sortsam/mark duplicates)  
-•	Step 6: Variant Pre-Processing – Part 2 (GATK Base Recalibrator Apply BQSR)  
-•	Step 7: Variant Calling (GATK Mutect2)  
-•	Step 8: Variant Filtration (GATK FilterMutectCalls)   
-•	Step 9: Post Variant Calling Annotation - Part 1 (Cosmic, SnpEff, SnpSift)    
-•	Step 10: Picard Collect HS Metrics  
-•	Step 11: MultiQC  
+    •	Step 1: Jax Trimmer  
+    •	Step 2: Get Read Group Information  
+    •	Step 3: Xenome human / mouse read disambiguation   
+    •	Step 4: BWA-MEM Alignment  
+    •	Step 5: Variant Preprocessing - Part 1 (Picard sortsam/mark duplicates)  
+    •	Step 6: Variant Pre-Processing – Part 2 (GATK Base Recalibrator Apply BQSR)  
+    •	Step 7: Variant Calling (GATK Mutect2)  
+    •	Step 8: Variant Filtration (GATK FilterMutectCalls)   
+    •	Step 9: Post Variant Calling Annotation - Part 1 (Cosmic, SnpEff, SnpSift)    
+    •	Step 10: Picard Collect HS Metrics  
+    •	Step 11: MultiQC  
 
 ## Parameters for WES Pipeline  
 

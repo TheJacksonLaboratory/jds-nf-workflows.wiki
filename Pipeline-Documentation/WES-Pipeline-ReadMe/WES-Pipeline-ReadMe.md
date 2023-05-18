@@ -1,26 +1,30 @@
 # Whole Exome Sequencing (WES) Documentation
 
-## Whole Exome Sequencing Pipeline (--workflow wes)
-•	Step 1: Jax Trimmer  
-•	Step 2: Get Read Group Information  
-•	Step 3: BWA-MEM Alignment  
-•	Step 4: Variant Preprocessing (Picard sortsam/mark duplicates)  
+## Whole Exome Sequencing Pipeline (--workflow wes)  
+
+    •	Step 1: Jax Trimmer  
+    •	Step 2: Get Read Group Information  
+    •	Step 3: BWA-MEM Alignment  
+    •	Step 4: Variant Preprocessing (Picard sortsam/mark duplicates)  
 
 If Mouse:  
-•	Step 6: Variant Calling (GATK Haplotype Caller)  
-•	Step 7: Variant Filtration (GATK)  
-•	Step 8: Post Variant Calling Processing (spnEff, GATK VariantAnnotator, snpSift Extract Fields)  
+
+    •	Step 6: Variant Calling (GATK Haplotype Caller)  
+    •	Step 7: Variant Filtration (GATK)  
+    •	Step 8: Post Variant Calling Processing (spnEff, GATK VariantAnnotator, snpSift Extract Fields)  
 
 If Human:  
-•	Step 5: Variant Pre-Processing – Part 2 (GATK Base Recalibrator Apply BQSR)  
-•	Step 6: Variant Calling (GATK Haplotype Caller)  
-•	Step 7: Variant Filtration (GATK Select Variants and Variant Filtration)  SNP and Indel  
-•	Step 8: Post Variant Calling Processing - Part 1 (Cosmic, SnpEff, SnpSift) SNP and Indel  
-•	Step 9: Post Variant Calling Processing - Part 2 (GATK Merge VCF)  
+
+    •	Step 5: Variant Pre-Processing – Part 2 (GATK Base Recalibrator Apply BQSR)  
+    •	Step 6: Variant Calling (GATK Haplotype Caller)  
+    •	Step 7: Variant Filtration (GATK Select Variants and Variant Filtration)  SNP and Indel  
+    •	Step 8: Post Variant Calling Processing - Part 1 (Cosmic, SnpEff, SnpSift) SNP and Indel  
+    •	Step 9: Post Variant Calling Processing - Part 2 (GATK Merge VCF)  
 
 Both Mouse and Human:  
-•	Step 10: Picard Collect HS Metrics  
-•	Step 11: Aggregate Stats  
+
+    •	Step 10: Picard Collect HS Metrics  
+    •	Step 11: Aggregate Stats  
 
 ## Parameters for WES Pipeline  
 

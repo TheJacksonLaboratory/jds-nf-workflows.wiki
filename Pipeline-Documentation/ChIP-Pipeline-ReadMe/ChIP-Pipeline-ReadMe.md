@@ -2,34 +2,35 @@
 
 ## ChIP-seq Pipeline (--workflow chipseq)
 
-•	Step 1: CSV design file check  
-•	Step 2: Genome filter build, and fasta index file build  
-•	Step 3: FastQC  
-•	Step 4: Read trimming via Trim Galore  
-•	Step 5: Compute read groups  
-•	Step 6: BWA mem alignment  
-•	Step 7: BAM filtering to remove unmapped reads, sort bam, and compute bam stats  
-•	Step 8: Merge filtered BAMs across technical replicates  
-•	Step 9: Duplicate reads marked  
-•	Step 10: Additional BAM filtered to remove duplicate reads  
-•	Step 11: If paired-end data: orphaned reads are filtered  
-•	Step 12: If multiple samples are provided, Preseq is run to estimate library complexity   
-•	Step 13: Genome coverage, Picard CollectMultiMetrics, and BigWig files are generated  
-•	Step 14: Deeptools is used to compute a depth matrix for plotting, and plots are subsequently made  
-•	Step 15: Phantom peak qual tools is run to compute ChIP-seq enrichment and quality measures  
-•	Step 16: Deeptools PlotFingerprint  
-•	Step 17: Macs2 peak calling  
-•	Step 18: Fraction of reads in peak computed  
-•	Step 19: Homer peak annotation  
-•	Step 20: Peak QC and plots
+    •	Step 1: CSV design file check  
+    •	Step 2: Genome filter build, and fasta index file build  
+    •	Step 3: FastQC  
+    •	Step 4: Read trimming via Trim Galore  
+    •	Step 5: Compute read groups  
+    •	Step 6: BWA mem alignment  
+    •	Step 7: BAM filtering to remove unmapped reads, sort bam, and compute bam stats  
+    •	Step 8: Merge filtered BAMs across technical replicates  
+    •	Step 9: Duplicate reads marked  
+    •	Step 10: Additional BAM filtered to remove duplicate reads  
+    •	Step 11: If paired-end data: orphaned reads are filtered  
+    •	Step 12: If multiple samples are provided, Preseq is run to estimate library complexity   
+    •	Step 13: Genome coverage, Picard CollectMultiMetrics, and BigWig files are generated  
+    •	Step 14: Deeptools is used to compute a depth matrix for plotting, and plots are subsequently made  
+    •	Step 15: Phantom peak qual tools is run to compute ChIP-seq enrichment and quality measures  
+    •	Step 16: Deeptools PlotFingerprint  
+    •	Step 17: Macs2 peak calling  
+    •	Step 18: Fraction of reads in peak computed  
+    •	Step 19: Homer peak annotation  
+    •	Step 20: Peak QC and plots
   
 If multiple samples per antibody:   
-•	Step 21: Consensus calling by antibody  
-•	Step 22: Consensus peak Homer annotation   
-•	Step 23: Subread FeatureCounts   
-•	Step 24: DESEQ2  
-  
-•	Step 25: MultiQC  
+
+    •	Step 21: Consensus calling by antibody  
+    •	Step 22: Consensus peak Homer annotation   
+    •	Step 23: Subread FeatureCounts   
+    •	Step 24: DESEQ2  
+    
+    •	Step 25: MultiQC  
 
 
 
