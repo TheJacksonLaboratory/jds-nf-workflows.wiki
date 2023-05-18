@@ -32,31 +32,98 @@ Both:
 
 ## Parameters for RRBS Pipeline  
 
-| Parameter                 | Default                                                                            | Description                                                                                                                                                                                                           |
-| ---------------------     | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--pubdir`                | `/<PATH> `                                                                         | The directory that the saved outputs will be stored.
-| `--organize_by`           | `sample`                                                                           | How to organize the output folder structure. Options: sample or analysis.
-| `--cacheDir`              | `/projects/omics_share/meta/containers`                                            | This is directory that contains cached Singularity containers. JAX users should not change this parameter.
-| `-w`                      | `/<PATH>`                                                                          | The directory that all intermediary files and nextflow processes utilize. This directory can become quite large. This should be a location on /fastscratch or other directory with ample storage.
-| `--sample_folder`         | `/<PATH>`                                                                          | The path to the folder that contains all the samples to be run by the pipeline. The files in this path can also be symbolic links.
-| `--extension`             | `.fastq.gz`                                                                        | The expected extension for the input read files.
-| `--pattern`               | `"*_R{1,2}*"`                                                                      | The expected R1 / R2 matching pattern. The default value will match reads with names like this `READ_NAME_R1_MoreText.fastq.gz` or `READ_NAME_R1.fastq.gz`
-| `--read_type`             | `PE`                                                                               | Options: `PE` and `SE`. Default: `PE`. Type of reads: paired end (PE) or single end (SE).
-| `--concat_lanes`          | `false`                                                                            | Options: `false` and `true`. Default: `false`. If this boolean is specific, FASTQ files will be concatenated by sample. Used in cases where samples are divided across individual sequencing lanes.
-| `--csv_input`             | null                                                                               | Provide a CSV manifest file with the header: "sampleID,lane,fastq_1,fastq_2". See below for an example file. Fastq_2 is optional and used only in PE data. Fastq files can either be absolute paths to local files, or URLs to remote files. If remote URLs are provided, `--download_data` can be specified.
-| `--download_data`         | null                                                                               | Requires `--csv_input`. When specified, read data in the CSV manifest will be downloaded from provided URLs with Aria2.
-| `--gen_org`               | `mouse`                                                                            | Options: `mouse` and `human`.
-| `--genome_build`          | `GRCm38`                                                                           | Mouse specific. Options: GRCm38 or GRCm39. If gen_org == human, build defaults to GRCm38.
-| `--effective_genome_size` | `2652783500`                                                                       | The length of the “mappable” genome. Mouse only - Please see : 'https://deeptools.readthedocs.io/en/develop/content/feature/effectiveGenomeSize.html'.
-| `--chain`                 | `null`                                                                             | Mouse Reference Strain chain file. Needed for final liftover to GRCm38 when running non-B6 samples. See RShiny App (https://rshiny.jax.org/omics_share/) for available values. 
-| `--bowtie2Index`          | `'/projects/omics_share/mouse/GRCm38/genome/indices/ensembl/v102/bowtie2/Mus_musculus.GRCm38.dna.primary_assembly.fa'` | Pre-compiled Bowtie2 index file. Default is GRCm38 for mouse and GRCh38 for human. If using pseudo-reference, set appropriate chain file for final result liftover. See RShiny App (https://rshiny.jax.org/omics_share/) for available indicies.
-| `--bowtieVSensitive`      | `true`                                                                             | Options: `true` and `false`. Default: `true`. When `true`, use `very-sensitive` Bowtie2 alignment setting.
-| `--bowtieMaxInsert`       | `1000`                                                                             | The maximum fragment length for valid paired-end alignments.
-| `--cutadaptMinLength`     | `20`                                                                               | The minimum length to discard processed reads.
-| `--cutadaptQualCutoff`    | `20`                                                                               | The quality cutoff used to trim low-quality ends from reads.
-| `--cutadaptAdapterR1`     | `'CTGTCTCTTATACACATCTCCGAGCCCACGAGAC'`                                             | Specification of a 3’ adapter or a linked adapter. Default value is Illumina based adapter. 
-| `--cutadaptAdapterR2`     | `'CTGTCTCTTATACACATCTGACGCTGCCGACGA'`                                              | Specification of a 5’ adapter or a linked adapter.
-| `--tmpdir`                | `'/fastscratch/${USER}'`                                                           | Temporary directory to store intermediate files generated outside of the standard Nextflow cache location.
+
+* `--pubdir`                
+	* Default: `/<PATH> `                                                                         
+	* Comment: The directory that the saved outputs will be stored.
+
+* `--organize_by`           
+	* Default: `sample`                                                                           
+	* Comment: How to organize the output folder structure. Options: sample or analysis.
+
+* `--cacheDir`              
+	* Default: `/projects/omics_share/meta/containers`                                            
+	* Comment: This is directory that contains cached Singularity containers. JAX users should not change this parameter.
+
+`-w`                      
+	* Default: `/<PATH>`                                                                          
+	* Comment: The directory that all intermediary files and nextflow processes utilize. This directory can become quite large. This should be a location on /fastscratch or other directory with ample storage.
+
+* `--sample_folder`         
+	* Default: `/<PATH>`                                                                          
+	* Comment: The path to the folder that contains all the samples to be run by the pipeline. The files in this path can also be symbolic links.
+
+* `--extension`             
+	* Default: `.fastq.gz`                                                                        
+	* Comment: The expected extension for the input read files.
+
+* `--pattern`               
+	* Default: `"*_R{1,2}*"`                                                                      
+	* Comment: The expected R1 / R2 matching pattern. The default value will match reads with names like this `READ_NAME_R1_MoreText.fastq.gz` or `READ_NAME_R1.fastq.gz`
+
+* `--read_type`             
+	* Default: `PE`                                                                               
+	* Comment: Options: `PE` and `SE`. Default: `PE`. Type of reads: paired end (PE) or single end (SE).
+
+* `--concat_lanes`          
+	* Default: `false`                                                                            
+	* Comment: Options: `false` and `true`. Default: `false`. If this boolean is specific, FASTQ files will be concatenated by sample. Used in cases where samples are divided across individual sequencing lanes.
+
+* `--csv_input`             
+	* Default: null                                                                               
+	* Comment: Provide a CSV manifest file with the header: "sampleID,lane,fastq_1,fastq_2". See below for an example file. Fastq_2 is optional and used only in PE data. Fastq files can either be absolute paths to local files, or URLs to remote files. If remote URLs are provided, * `--download_data` can be specified.
+
+* `--download_data`         
+	* Default: null                                                                               
+	* Comment: Requires * `--csv_input`. When specified, read data in the CSV manifest will be downloaded from provided URLs with Aria2.
+
+* `--gen_org`               
+	* Default: `mouse`                                                                            
+	* Comment: Options: `mouse` and `human`.
+
+* `--genome_build`          
+	* Default: `GRCm38`                                                                           
+	* Comment: Mouse specific. Options: GRCm38 or GRCm39. If gen_org == human, build defaults to GRCm38.
+
+* `--effective_genome_size` 
+	* Default: `2652783500`                                                                       
+	* Comment: The length of the “mappable” genome. Mouse only - Please see : 'https://deeptools.readthedocs.io/en/develop/content/feature/effectiveGenomeSize.html'.
+
+* `--chain`                 
+	* Default: `null`                                                                             
+	* Comment: Mouse Reference Strain chain file. Needed for final liftover to GRCm38 when running non-B6 samples. See RShiny App (https://rshiny.jax.org/omics_share/) for available values. 
+
+* `--bowtie2Index`          
+	* Default: `'/projects/omics_share/mouse/GRCm38/genome/indices/ensembl/v102/bowtie2/Mus_musculus.GRCm38.dna.primary_assembly.fa'` 
+	* Comment: Pre-compiled Bowtie2 index file. Default is GRCm38 for mouse and GRCh38 for human. If using pseudo-reference, set appropriate chain file for final result liftover. See RShiny App (https://rshiny.jax.org/omics_share/) for available indicies.
+
+* `--bowtieVSensitive`      
+	* Default: `true`                                                                             
+	* Comment: Options: `true` and `false`. Default: `true`. When `true`, use `very-sensitive` Bowtie2 alignment setting.
+
+* `--bowtieMaxInsert`       
+	* Default: `1000`                                                                             
+	* Comment: The maximum fragment length for valid paired-end alignments.
+
+* `--cutadaptMinLength`     
+	* Default: `20`                                                                               
+	* Comment: The minimum length to discard processed reads.
+
+* `--cutadaptQualCutoff`    
+	* Default: `20`                                                                               
+	* Comment: The quality cutoff used to trim low-quality ends from reads.
+
+* `--cutadaptAdapterR1`     
+	* Default: `'CTGTCTCTTATACACATCTCCGAGCCCACGAGAC'`                                             
+	* Comment: Specification of a 3’ adapter or a linked adapter. Default value is Illumina based adapter. 
+
+* `--cutadaptAdapterR2`     
+	* Default: `'CTGTCTCTTATACACATCTGACGCTGCCGACGA'`                                              
+	* Comment: Specification of a 5’ adapter or a linked adapter.
+
+* `--tmpdir`                
+	* Default: `'/fastscratch/${USER}'`                                                           
+	* Comment: Temporary directory to store intermediate files generated outside of the standard Nextflow cache location.
 
 
 # Pipeline Default Outputs 

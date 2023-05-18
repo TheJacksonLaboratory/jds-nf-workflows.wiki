@@ -46,64 +46,230 @@ For all samples (NA12878 used if unpaired):
 
 ## Parameters for PTA Pipeline  
 
-| Parameter              | Default                                                                            | Description                                                                                                                                                                                                           |
-| ---------------------  | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--pubdir` | `/<PATH>` | The directory that the saved outputs will be stored.
-| `--organize_by` | `sample` | How to organize the output folder structure. Options: sample or analysis.
-| `--cacheDir` | `/projects/omics_share/meta/containers` | This is directory that contains cached Singularity containers. JAX users should not change this parameter.
-| `-w `| `/<PATH>` | The directory that all intermediary files and nextflow processes utilize. This directory can become quite large. This should be a location on /fastscratch or other directory with ample storage.
-| `--csv_input` | `/<FILE_PATH>` | CSV delimited sample sheet that controls how samples are processed. The required input header is: patient,sex,status,sampleID,lane,fastq_1,fastq_2. See note below on this page for additional information on file format. 
-| `--xenome_prefix` |` /projects/compsci/omics_share/human/GRCh38/supporting_files/xenome/trans_human_GRCh38_84_NOD_based_on_mm10_k25`| Xenome index for deconvolution of human and mouse reads. Used when `--pdx` is run. 
-| `--pdx` | `false` | Options: false, true. If specified, 'Xenome' is run on reads to deconvolute human and mouse reads. Human only reads are used in analysis. 
-| `--min_pct_hq_reads` | `0.0` | The minimum percent of high-quality reads passing when trimming the fastq files to continue with the analysis. 0.0 disables this filter.
-| `--hq_pct` | `70` | The percentage of bases within a read that must be high quality for the read to pass filtering"
-| `--ref_fa` | `'/projects/omics_share/human/GRCh38/genome/sequence/gatk/Homo_sapiens_assembly38.fasta'` | The reference fasta to be used throughout the process for alignment as well as any downstream analysis, points to human reference when --gen_org human. JAX users should not change this parameter.
-| `--ref_fa_indices` | `'/projects/omics_share/human/GRCh38/genome/indices/gatk/bwa/Homo_sapiens_assembly38.fasta'` | Pre-compiled BWA index files. JAX users should not change this parameter.
-| `--ref_fa_dict` | `'/projects/omics_share/human/GRCh38/genome/sequence/gatk/Homo_sapiens_assembly38.dict'` | FASTA dictonary file. JAX users should not change this parameter. 
-| `--combined_reference_set`| `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/combined_ref_set/Homo_sapiens_assembly38.fasta'` | Several tools (GRIDSS, SVABA) requires reference and bwa index files in same directory. Links used within this directory to avoid duplication of fasta and bwa indicies. See note in directory. 
-| `--mismatch_penalty` | `-B 8` | The BWA penalty for a mismatch.
-| `--gold_std_indels` | `'/projects/omics_share/human/GRCh38/genome/annotation/snps_indels/Mills_and_1000G_gold_standard.indels.hg38.vcf.gz’`| Used in GATK BaseRecalibrator and variant tranche recalibration derived from the GATK resource bundle. JAX users should not change this parameter.
-| `--phase1_1000G `| `'/projects/omics_share/human/GRCh38/genome/annotation/snps_indels/1000G_phase1.snps.high_confidence.hg38.vcf.gz'` | Used in GATK BaseRecalibrator derived from the GATK resource bundle. JAX users should not change this parameter.
-| `--dbSNP` | `'/projects/omics_share/human/GRCh38/genome/annotation/snps_indels/dbsnp_151.vcf.gz'` | Used in variant annotation, GATK BaseRecalibrator, variant tranche recalibration, and by SVABA. JAX users should not change this parameter.
-| `--dbSNP_index` | `'/projects/omics_share/human/GRCh38/genome/annotation/snps_indels/dbsnp_151.vcf.gz.tbi'` | Index associated with the dbsnp file. 
-| `--chrom_contigs` | `'/projects/omics_share/human/GRCh38/genome/sequence/gatk/Homo_sapiens_assembly38.primaryChr.contig_list'` | Contig list used for scatter / gather in calling and annotation. 
-| `--chrom_intervals` | `'/projects/omics_share/human/GRCh38/genome/annotation/intervals/hg38_calling_intervals/'` | Chromosome intervals used for scatter gather in calling. 
-| `--call_val` | `50` | The minimum phred-scaled confidence threshold at which variants should be called.
-| `--ploidy_val `| `'-ploidy 2'` | Sample ploidy used by Haplotypecaller in germline small variant calling. 
-| `--excludeIntervalList` | `'/projects/compsci/omics_share/human/GRCh38/genome/annotation/intervals/hg38_haplotypeCaller_skip.interval_list'` | Germline caller exclusion list. 
-| `--hapmap` | `'/projects/compsci/omics_share/human/GRCh38/genome/annotation/snps_indels/hapmap_3.3.hg38.vcf.gz'` | variant tranche recalibration requirement derived from the GATK resource bundle. 
-| `--omni` | `'/projects/compsci/omics_share/human/GRCh38/genome/annotation/snps_indels/1000G_omni2.5.hg38.vcf.gz'` | variant tranche recalibration requirement derived from GATK resource bundle. 
-| `--pon_bed` | `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/filtering/WGS_1000g_GRCh38.pon.bed'` | Panel of normal samples used in in snp and indel filtering.
-| `--intervalListBed` | `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/filtering/SureSelect_V6plusCOSMIC.target.GRCh38_full_analysis_set_plus_decoy_hla.interval_list.bed'` | This file is used to extract small variants in non-exonic regions. Such calls are then attempted to be recovered via Lancet calls.
-| `--lancet_beds_directory` | `'/projects/omics_share/human/GRCh38/genome/annotation/intervals/lancet_chr_beds/'` | Lancet interval bed files used in calling by that tool. 
-| `--mappability_directory` | `'/projects/compsci/omics_share/human/GRCh38/genome/annotation/intervals/mappability'` | Bicseq2 input requirement. Derived from the tool developer resource pack. 
-| `--bicseq2_chromList` | `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/configs/sampleId.bicseq2.config'` | Bicseq2 config requirement. Derived from the tool developer resource pack.
-| `--bicseq2_no_scaling`| `false` | false: estimate 'lamda' smoothing factor from data for CNV profile calling. true: Use standard 'lamda | 4' smoothing for CNV profile calling. If BicSeq2 fails with an error, set this parameter to 'true'.
-| `--germline_filtering_vcf` | `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/filtering/gnomad-and-ALL_GRCh38_sites.20170504.normalized.modified.PASS.vcf.gz'` | Germline reference file used in Gridss SV call filtering. Provided by the tool developer resource pack. 
-| `--gripss_pon` | `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/gripss_pon'` | Panel of normal files for Gripss SV call filering. Provided by the tool developer resource pack.
-| `--callRegions` | `'/projects/compsci/omics_share/human/GRCh38/genome/annotation/intervals/GRCh38.callregions.bed.gz'` | Manta calling regions. Provided by the tool developer resource pack.
-| `--strelka_config` | `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/configs/configureStrelkaSomaticWorkflow.py.ini'` | Strelka input configuration. Provided by the tool developer resource pack.
-| `--msisensor_model` | `'/projects/compsci/omics_share/human/GRCh38/supporting_files/msisensor2/models_hg38'` | Model files for MSI calling via MSIsensor2. Provided by the tool developer resource pack.
-| `--vep_cache_directory` | `'/projects/compsci/omics_share/human/GRCh38/genome/annotation/vep_data'` | VEP annotation cache. Cache provided is for Ensembl v109.  
-| `--vep_fasta` | `'/projects/compsci/omics_share/human/GRCh38/genome/sequence/ensembl/GRCh38.p13/Homo_sapiens.GRCh38.dna.primary_assembly.fa'` | VEP requires an ensembl based fasta. GRCh38.p13 is used for v97-v109.  
-| `--cosmic_cgc` | `'/projects/compsci/omics_share/human/GRCh38/genome/annotation/function/cancer_gene_census_v97.csv'` | COSMIC Cancer Gene Census annotation file. Index for file required within same location. 
-| `--cosmic_cancer_resistance_muts` | `'/projects/compsci/omics_share/human/GRCh38/genome/annotation/function/CosmicResistanceMutations.tsv.gz'` | COSMIC Resistance Mutations file. Index for file required within same location. 
-| `--ensembl_entrez` | `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/annotations/GRCh39.p13_ensemblv109_entrez_id_map.csv'`| Ensembl to Entrez gene ID to HGNC symbol mapping file. used in somatic vcf finalization.
-| `--cytoband` | `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/annotations/GRCh38.cytoBand.UCSC.chr.sorted.txt'` | File used in bicseq2 annotations
-| `--dgv` | `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/annotations/DGV.GRCh38_hg38_variants_2020-02-25.bed'` | File used in bicseq2 annotations
-| `--thousandG` | `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/annotations/1KGP.CNV.GRCh38.canvas.merged.bed'` | File used in bicseq2 annotations
-| `--cosmicUniqueBed` | `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/annotations/CosmicCompleteCNA_uniqIntervals.bed'` | File used in bicseq2 annotations
-| `--cancerCensusBed` | `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/annotations/cancer_gene_census.GRCh38-v92.bed'` | File used in bicseq2 annotations and SV annotation. 
-| `--ensemblUniqueBed` | `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/annotations/ensembl_genes_unique_sorted.final.v93.chr.sorted.bed'` | File used in bicseq2 annotations and SV annotation.   
-| `--gap` | `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/annotations/GRCh38.gap.UCSC.annotated.chr.sorted.bed'` | File used in SV annotation.
-| `--dgvBedpe` | `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/annotations/DGV.GRCh38_hg38_variants_2020-02-25.bedpe'` | File used in SV annotation.
-| `--thousandGVcf` | `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/annotations/1KGP.pruned_wAFs.PASS_and_MULTIALLELIC_Mosaic.GRCh38.vcf'` | File used in SV annotation.
-| `--svPon` | `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/annotations/1000G-SV-PON.survivor-merged.GRCh38.filtered.bedpe'` | File used in SV annotation.
-| `--cosmicBedPe` | `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/annotations/cosmic-sv-GRCh38-v92.bedpe'` | File used in SV annotation.
-| `--na12878_bam` | `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/NA12878/NA12878_realigned_BQSR.bam'` | NA12878 BAM file. Used in un-paired sample analysis. 
-| `--na12878_bai` | `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/NA12878/NA12878_realigned_BQSR.bai'` | NA12878 BAM index file. Used in un-paired sample analysis. 
-| `--na12878_sampleName` | `'ERR194147_1.fastq.gz_filtered_trimmed'` | NA12878 sample name within the NA12878 BAM file. 
-| `--read_type` | `PE` | Only 'PE' is accepted for this workflow. 
+* `--pubdir` 
+	* Default: `/<PATH>` 
+	* Comment: The directory that the saved outputs will be stored.
+
+* `--organize_by` 
+	* Default: `sample` 
+	* Comment: How to organize the output folder structure. Options: sample or analysis.
+
+* `--cacheDir` 
+	* Default: `/projects/omics_share/meta/containers` 
+	* Comment: This is directory that contains cached Singularity containers. JAX users should not change this parameter.
+
+`-w `
+	* Default: `/<PATH>` 
+	* Comment: The directory that all intermediary files and nextflow processes utilize. This directory can become quite large. This should be a location on /fastscratch or other directory with ample storage.
+
+* `--csv_input` 
+	* Default: `/<FILE_PATH>` 
+	* Comment: CSV delimited sample sheet that controls how samples are processed. The required input header is: patient,sex,status,sampleID,lane,fastq_1,fastq_2. See note below on this page for additional information on file format. 
+
+* `--xenome_prefix` 
+	* Default: `/projects/compsci/omics_share/human/GRCh38/supporting_files/xenome/trans_human_GRCh38_84_NOD_based_on_mm10_k25`
+	* Comment: Xenome index for deconvolution of human and mouse reads. Used when * `--pdx` is run. 
+
+* `--pdx` 
+	* Default: `false` 
+	* Comment: Options: false, true. If specified, 'Xenome' is run on reads to deconvolute human and mouse reads. Human only reads are used in analysis. 
+
+* `--min_pct_hq_reads` 
+	* Default: `0.0` 
+	* Comment: The minimum percent of high-quality reads passing when trimming the fastq files to continue with the analysis. 0.0 disables this filter.
+
+* `--hq_pct` 
+	* Default: `70` 
+	* Comment: The percentage of bases within a read that must be high quality for the read to pass filtering"
+
+* `--ref_fa` 
+	* Default: `'/projects/omics_share/human/GRCh38/genome/sequence/gatk/Homo_sapiens_assembly38.fasta'` 
+	* Comment: The reference fasta to be used throughout the process for alignment as well as any downstream analysis, points to human reference when --gen_org human. JAX users should not change this parameter.
+
+* `--ref_fa_indices` 
+	* Default: `'/projects/omics_share/human/GRCh38/genome/indices/gatk/bwa/Homo_sapiens_assembly38.fasta'` 
+	* Comment: Pre-compiled BWA index files. JAX users should not change this parameter.
+
+* `--ref_fa_dict` 
+	* Default: `'/projects/omics_share/human/GRCh38/genome/sequence/gatk/Homo_sapiens_assembly38.dict'` 
+	* Comment: FASTA dictonary file. JAX users should not change this parameter. 
+
+* `--combined_reference_set`
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/combined_ref_set/Homo_sapiens_assembly38.fasta'` 
+	* Comment: Several tools (GRIDSS, SVABA) requires reference and bwa index files in same directory. Links used within this directory to avoid duplication of fasta and bwa indicies. See note in directory. 
+
+* `--mismatch_penalty` 
+	* Default: `-B 8` 
+	* Comment: The BWA penalty for a mismatch.
+
+* `--gold_std_indels` 
+	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/snps_indels/Mills_and_1000G_gold_standard.indels.hg38.vcf.gz’`
+	* Comment: Used in GATK BaseRecalibrator and variant tranche recalibration derived from the GATK resource bundle. JAX users should not change this parameter.
+
+* `--phase1_1000G `
+	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/snps_indels/1000G_phase1.snps.high_confidence.hg38.vcf.gz'` 
+	* Comment: Used in GATK BaseRecalibrator derived from the GATK resource bundle. JAX users should not change this parameter.
+
+* `--dbSNP` 
+	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/snps_indels/dbsnp_151.vcf.gz'` 
+	* Comment: Used in variant annotation, GATK BaseRecalibrator, variant tranche recalibration, and by SVABA. JAX users should not change this parameter.
+
+* `--dbSNP_index` 
+	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/snps_indels/dbsnp_151.vcf.gz.tbi'` 
+	* Comment: Index associated with the dbsnp file. 
+
+* `--chrom_contigs` 
+	* Default: `'/projects/omics_share/human/GRCh38/genome/sequence/gatk/Homo_sapiens_assembly38.primaryChr.contig_list'` 
+	* Comment: Contig list used for scatter / gather in calling and annotation. 
+
+* `--chrom_intervals` 
+	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/intervals/hg38_calling_intervals/'` 
+	* Comment: Chromosome intervals used for scatter gather in calling. 
+
+* `--call_val` 
+	* Default: `50` 
+	* Comment: The minimum phred-scaled confidence threshold at which variants should be called.
+
+* `--ploidy_val `
+	* Default: `'-ploidy 2'` 
+	* Comment: Sample ploidy used by Haplotypecaller in germline small variant calling. 
+
+* `--excludeIntervalList` 
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/genome/annotation/intervals/hg38_haplotypeCaller_skip.interval_list'` 
+	* Comment: Germline caller exclusion list. 
+
+* `--hapmap` 
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/genome/annotation/snps_indels/hapmap_3.3.hg38.vcf.gz'` 
+	* Comment: variant tranche recalibration requirement derived from the GATK resource bundle. 
+
+* `--omni` 
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/genome/annotation/snps_indels/1000G_omni2.5.hg38.vcf.gz'` 
+	* Comment: variant tranche recalibration requirement derived from GATK resource bundle. 
+
+* `--pon_bed` 
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/filtering/WGS_1000g_GRCh38.pon.bed'` 
+	* Comment: Panel of normal samples used in in snp and indel filtering.
+
+* `--intervalListBed` 
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/filtering/SureSelect_V6plusCOSMIC.target.GRCh38_full_analysis_set_plus_decoy_hla.interval_list.bed'` 
+	* Comment: This file is used to extract small variants in non-exonic regions. Such calls are then attempted to be recovered via Lancet calls.
+
+* `--lancet_beds_directory` 
+	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/intervals/lancet_chr_beds/'` 
+	* Comment: Lancet interval bed files used in calling by that tool. 
+
+* `--mappability_directory` 
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/genome/annotation/intervals/mappability'` 
+	* Comment: Bicseq2 input requirement. Derived from the tool developer resource pack. 
+
+* `--bicseq2_chromList` 
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/configs/sampleId.bicseq2.config'` 
+	* Comment: Bicseq2 config requirement. Derived from the tool developer resource pack.
+
+* `--bicseq2_no_scaling`
+	* Default: `false` 
+	* Comment: false: estimate 'lamda' smoothing factor from data for CNV profile calling. true: Use standard 'lamda 4' smoothing for CNV profile calling. If BicSeq2 fails with an error, set this parameter to 'true'.
+
+* `--germline_filtering_vcf` 
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/filtering/gnomad-and-ALL_GRCh38_sites.20170504.normalized.modified.PASS.vcf.gz'` 
+	* Comment: Germline reference file used in Gridss SV call filtering. Provided by the tool developer resource pack. 
+
+* `--gripss_pon` 
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/gripss_pon'` 
+	* Comment: Panel of normal files for Gripss SV call filering. Provided by the tool developer resource pack.
+
+* `--callRegions` 
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/genome/annotation/intervals/GRCh38.callregions.bed.gz'` 
+	* Comment: Manta calling regions. Provided by the tool developer resource pack.
+
+* `--strelka_config` 
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/configs/configureStrelkaSomaticWorkflow.py.ini'` 
+	* Comment: Strelka input configuration. Provided by the tool developer resource pack.
+
+* `--msisensor_model` 
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/msisensor2/models_hg38'` 
+	* Comment: Model files for MSI calling via MSIsensor2. Provided by the tool developer resource pack.
+
+* `--vep_cache_directory` 
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/genome/annotation/vep_data'` 
+	* Comment: VEP annotation cache. Cache provided is for Ensembl v109.  
+
+* `--vep_fasta` 
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/genome/sequence/ensembl/GRCh38.p13/Homo_sapiens.GRCh38.dna.primary_assembly.fa'` 
+	* Comment: VEP requires an ensembl based fasta. GRCh38.p13 is used for v97-v109.  
+
+* `--cosmic_cgc` 
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/genome/annotation/function/cancer_gene_census_v97.csv'` 
+	* Comment: COSMIC Cancer Gene Census annotation file. Index for file required within same location. 
+
+* `--cosmic_cancer_resistance_muts` 
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/genome/annotation/function/CosmicResistanceMutations.tsv.gz'` 
+	* Comment: COSMIC Resistance Mutations file. Index for file required within same location. 
+
+* `--ensembl_entrez` 
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/annotations/GRCh39.p13_ensemblv109_entrez_id_map.csv'`
+	* Comment: Ensembl to Entrez gene ID to HGNC symbol mapping file. used in somatic vcf finalization.
+
+* `--cytoband` 
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/annotations/GRCh38.cytoBand.UCSC.chr.sorted.txt'` 
+	* Comment: File used in bicseq2 annotations
+
+* `--dgv` 
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/annotations/DGV.GRCh38_hg38_variants_2020-02-25.bed'` 
+	* Comment: File used in bicseq2 annotations
+
+* `--thousandG` 
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/annotations/1KGP.CNV.GRCh38.canvas.merged.bed'` 
+	* Comment: File used in bicseq2 annotations
+
+* `--cosmicUniqueBed` 
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/annotations/CosmicCompleteCNA_uniqIntervals.bed'` 
+	* Comment: File used in bicseq2 annotations
+
+* `--cancerCensusBed` 
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/annotations/cancer_gene_census.GRCh38-v92.bed'` 
+	* Comment: File used in bicseq2 annotations and SV annotation. 
+
+* `--ensemblUniqueBed` 
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/annotations/ensembl_genes_unique_sorted.final.v93.chr.sorted.bed'` 
+	* Comment: File used in bicseq2 annotations and SV annotation.   
+
+* `--gap` 
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/annotations/GRCh38.gap.UCSC.annotated.chr.sorted.bed'` 
+	* Comment: File used in SV annotation.
+
+* `--dgvBedpe` 
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/annotations/DGV.GRCh38_hg38_variants_2020-02-25.bedpe'` 
+	* Comment: File used in SV annotation.
+
+* `--thousandGVcf` 
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/annotations/1KGP.pruned_wAFs.PASS_and_MULTIALLELIC_Mosaic.GRCh38.vcf'` 
+	* Comment: File used in SV annotation.
+
+* `--svPon` 
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/annotations/1000G-SV-PON.survivor-merged.GRCh38.filtered.bedpe'` 
+	* Comment: File used in SV annotation.
+
+* `--cosmicBedPe` 
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/annotations/cosmic-sv-GRCh38-v92.bedpe'` 
+	* Comment: File used in SV annotation.
+
+* `--na12878_bam` 
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/NA12878/NA12878_realigned_BQSR.bam'` 
+	* Comment: NA12878 BAM file. Used in un-paired sample analysis. 
+
+* `--na12878_bai` 
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/PTA_inputs/NA12878/NA12878_realigned_BQSR.bai'` 
+	* Comment: NA12878 BAM index file. Used in un-paired sample analysis. 
+
+* `--na12878_sampleName` 
+	* Default: `'ERR194147_1.fastq.gz_filtered_trimmed'` 
+	* Comment: NA12878 sample name within the NA12878 BAM file. 
+
+* `--read_type` 
+	* Default: `PE` 
+	* Comment: Only 'PE' is accepted for this workflow. 
+
 
 
 
