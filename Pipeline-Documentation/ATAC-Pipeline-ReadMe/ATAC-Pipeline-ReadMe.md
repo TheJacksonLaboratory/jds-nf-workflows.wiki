@@ -45,7 +45,7 @@ Both:
 	* Default: `/projects/omics_share/meta/containers`                                            
 	* Comment: This is directory that contains cached Singularity containers. JAX users should not change this parameter.
 
-`-w`                      
+* `-w`                      
 	* Default: `/<PATH>`                                                                          
 	* Comment: The directory that all intermediary files and nextflow processes utilize. This directory can become quite large. This should be a location on /fastscratch or other directory with ample storage.
 

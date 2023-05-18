@@ -35,26 +35,21 @@
 	* Default: `/<PATH>`                                                                                                                                                
 	* Comment: The path to the folder that contains all the samples to be run by the pipeline. The files in this path can also be symbolic links.                                                                                    
 
-
 * `--extension`        
 	* Default: `.fastq.gz`                                                                                                                                              
 	* Comment: The expected extension for the input read files.                                                                                                                                                                      
-
 
 * `--pattern`          
 	* Default: `"*_R{1,2}*"`                                                                                                                                            
 	* Comment: The expected R1 / R2 matching pattern. The default value will match reads with names like this `READ_NAME_R1_MoreText.fastq.gz` or `READ_NAME_R1.fastq.gz`                                                            
 
-
 * `--read_type`        
 	* Default: `PE`                                                                                                                                                     
 	* Comment: Options: `PE` and `SE`. Default: `PE`. Type of reads: paired end (PE) or single end (SE).                                                                                                                             
 
-
 * `--concat_lanes`     
 	* Default: `false`                                                                                                                                                  
 	* Comment: Options: `false` and `true`. Default: `false`. If this boolean is specific, FASTQ files will be concatenated by sample. Used in cases where samples are divided across individual sequencing lanes.                   
-
 
 * `--csv_input`        
 	* Default: null                                                                                                                                                     
@@ -68,21 +63,17 @@
 	* Default: `human`                                                                                                                                                  
 	* Comment: Options: `human`.                                                                                                                                                                                         
 
-
 * `--ref_fa`           
 	* Default: `'/projects/omics_share/human/GRCh38/genome/sequence/gatk/Homo_sapiens_assembly38.fasta'`                                                                
 	* Comment: The reference fasta to be used throughout the process for alignment as well as any downstream analysis. JAX users should not change this parameter.                 
-
 
 * `--ref_fa_indices`   
 	* Default: `'/projects/omics_share/human/GRCh38/genome/indices/gatk/bwa/Homo_sapiens_assembly38.fasta'`                                                             
 	* Comment: Pre-compiled BWA index files. JAX users should not change this parameter.                                                                                           
 
-
 * `--min_pct_hq_reads` 
 	* Default: `0.0`                                                                                                                                                    
 	* Comment: The minimum percent of high-quality reads passing when trimming the fastq files.                                                                                                                                      
-
 
 * `--hq_pct`           
 	* Default: `70`                                                                                                                                                     
@@ -96,31 +87,25 @@
 	* Default: `'/projects/omics_share/human/GRCh38/supporting_files/capture_kit_files/agilent/v7/S31285117_MergedProbes_no_gene_names.bed'`                            
 	* Comment: A bed file with WES target intervals as defined in the capture array used in the data. NOTE: This file MUST reflect the capture array used to generate your data.    
 
-
 * `--target_picard`    
 	* Default: `'/projects/omics_share/human/GRCh38/supporting_files/capture_kit_files/agilent/v7/S31285117_MergedProbes_no_gene_names.picard.interval_list'`           
 	* Comment: A GATK interval file covering WES target intervals. Used in calculating coverage metrics. NOTE: This file MUST reflect the capture array used to generate your data.                                                  
-
 
 * `--bait_picard`      
 	* Default: `'/projects/omics_share/human/GRCh38/supporting_files/capture_kit_files/agilent/v7/S31285117_MergedProbes_no_gene_names.picard.interval_list'`           
 	* Comment: A GATK interval file covering WES target intervals. Used in calculating coverage metrics. This file can be the same as the interval file,  NOTE: This file MUST reflect the capture array used to generate your data. 
 
-
 * `--mismatch_penalty` 
 	* Default: `-B 8`                                                                                                                                                   
 	* Comment: The BWA penalty for a mismatch.                                                                                                                                                                                       
-
 
 * `--call_val`         
 	* Default: `50`                                                                                                                                                     
 	* Comment: The minimum phred-scaled confidence threshold at which variants should be called.                                                                                                                                     
 
-
 * `--ploidy_val`       
 	* Default: `"-ploidy 2"`                                                                                                                                            
 	* Comment: Sample ploidy                                                                                                                                                                                                         
-
 
 * `--gnomad_ref`       
 	* Default: `'/projects/compsci/omics_share/human/GRCh38/genome/annotation/snps_indels/af-only-gnomad.hg38.vcf.gz'`                                                  
@@ -134,7 +119,6 @@
 	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/snps_indels/dbsnp_151.vcf.gz'`                                                                    
 	* Comment: The dbSNP database contains known single nucleotide polymorphisms, and is used in the annotation of known variants. JAX users should not change this parameter.         
 
-
 * `--dbSNP_index`      
 	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/snps_indels/dbsnp_151.vcf.gz.tbi'`                                                                
 	* Comment: dbDNP index file.
@@ -143,31 +127,25 @@
 	* Default: `"hg38"`                                                                                                                                                 
 	* Comment: snpEff genome version.                                                                                                                                                      
 
-
 * `--snpEff_config`    
 	* Default: `'/projects/omics_share/human/GRCh38/genome/indices/snpEff_5_1/snpEff.config'`                                                                           
 	* Comment: The configuration file used while running snpEff. JAX users should not change this parameter.                                                                     
-
 
 * `--gold_std_indels`  
 	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/snps_indels/Mills_and_1000G_gold_standard.indels.hg38.vcf.gz’`                                    
 	* Comment: Used in GATK BaseRecalibrator. JAX users should not change this parameter.                                                                                                                               
 
-
 * `--phase1_1000G`     
 	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/snps_indels/1000G_phase1.snps.high_confidence.hg38.vcf.gz'`                                       
 	* Comment: Used in GATK BaseRecalibrator. JAX users should not change this parameter.                                                                                                                               
-
 
 * `--dbNSFP`           
 	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/function/dbNSFP4.2a.gatk_formatted.txt.gz'`                                                       
 	* Comment: Used in variant annotation.                                                                                                                                                                              
 
-
 * `--cosmic`           
 	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/function/COSMICv95_Coding_Noncoding.gatk_formatted.vcf'`                                          
 	* Comment: COSMIC annotations.                                                                                                                                                                           
-
 
 * `--cosmic_index`     
 	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/function/COSMICv95_Coding_Noncoding.gatk_formatted.vcf.gz.tbi'`                                   

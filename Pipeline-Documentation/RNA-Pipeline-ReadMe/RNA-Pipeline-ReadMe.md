@@ -25,41 +25,110 @@ If PDX (`--pdx`):
 
 ## Parameters for RNA-seq Pipeline
 
-| Parameter            | Default                                                                                                                                      | Description                                                                                                                                                                                         |
-| -------------------  | -------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--pubdir`           | `/<PATH> `                                                                                                                                   | The directory that the saved outputs will be stored.
-| `--organize_by`      | `sample`                                                                                                                                     | How to organize the output folder structure. Options: sample or analysis.
-| `--cacheDir`         | `/projects/omics_share/meta/containers`                                                                                                      | This is directory that contains cached Singularity containers. JAX users should not change this parameter.
-| `-w`                 | `/<PATH>`                                                                                                                                    | The directory that all intermediary files and nextflow processes utilize. This directory can become quite large. This should be a location on /fastscratch or other directory with ample storage.
-| `--sample_folder`    | `/<PATH>`                                                                                                                                    | The path to the folder that contains all the samples to be run by the pipeline. The files in this path can also be symbolic links.                                                                  |
-| `--extension`        | `.fastq.gz`                                                                                                                                  | The expected extension for the input read files.                                                                                                                                                    |
-| `--pattern`          | `"*_R{1,2}*"`                                                                                                                                | The expected R1 / R2 matching pattern. The default value will match reads with names like this `READ_NAME_R1_MoreText.fastq.gz` or `READ_NAME_R1.fastq.gz`                                          |
-| `--read_type`        | `PE`                                                                                                                                         | Options: `PE` and `SE`. Default: `PE`. Type of reads: paired end (PE) or single end (SE).                                                                                                           |
-| `--concat_lanes`     | `false`                                                                                                                                      | Options: `false` and `true`. Default: `false`. If this boolean is specific, FASTQ files will be concatenated by sample. Used in cases where samples are divided across individual sequencing lanes. |
-| `--csv_input`        | null                                                                                                                                         | Provide a CSV manifest file with the header: "sampleID,lane,fastq_1,fastq_2". See below for an example file. Fastq_2 is optional and used only in PE data. Fastq files can either be absolute paths to local files, or URLs to remote files. If remote URLs are provided, `--download_data` can be specified.
-| `--download_data`    | null                                                                                                                                         | Requires `--csv_input`. When specified, read data in the CSV manifest will be downloaded from provided URLs with Aria2.
-| `--gen_org`          | `mouse`                                                                                                                                      | Options: `mouse` and `human`.                                                                                                                                                                       |
-| `--genome_build`     | `GRCm38`                                                                                                                                     | Mouse specific. Options: GRCm38 or GRCm39. If gen_org == human, build defaults to GRCm38.
-| `--pdx`              | `false`                                                                                                                                      | Options: false, true. If specified, 'Xenome' is run on reads to deconvolute human and mouse reads. Human only reads are used in analysis. 
-| `--strandedness_ref` | `'/projects/compsci/omics_share/human/GRCh38/transcriptome/indices/ensembl/v104/kallisto/kallisto_index'`                                    | Modfied kallisto index file used in strandedness determination. 
-| `--strandedness_gtf` | `'/projects/compsci/omics_share/mouse/GRCm38/transcriptome/annotation/ensembl/v102/Mus_musculus.GRCm38.102.gtf'`                             | GTF file used with kallisto index file used in strandedness determination. 
-| `--xenome_prefix`    |` /projects/compsci/omics_share/human/GRCh38/supporting_files/xenome/trans_human_GRCh38_84_NOD_based_on_mm10_k25`                             | Required when `--pdx` is specified. Xenome index for deconvolution of human and mouse reads. 
-| `--min_pct_hq_reads` | `'0.0'                                                                                                                                       | The minimum percent of high-quality reads passing when trimming the fastq files.                                                                                                                    |
-| `--hq_pct`           | `70`                                                                                                                                         | Percent of bases in a read that must be of high quality for the read to pass filter 
-| `--rsem_ref_files`   | `/projects/omics_share/mouse/GRCm38/transcriptome/indices/ensembl/v102/bowtie2`                                                              | Pre-compiled index files. Refers to human indices when `--gen_org human`. JAX users should not change this, unless using `STAR` indices.                                                            |
-| `--rsem_ref_prefix`  | `'Mus_musculus.GRCm38.dna.primary_assembly'`                                                                                                 | Prefix for index files. JAX users should not change this, unless using `STAR` indices. Refers to human indices when `--gen_org human`.                                                              |
-| `--seed_length`      | `25`                                                                                                                                         | "Seed length used by the read aligner. Providing the correct value is important for RSEM. If RSEM runs Bowtie, it uses this value for Bowtie's seed length parameter."                              |
-| `--rsem_aligner`     | `'bowtie2'`                                                                                                                                  | Options: `bowtie2` or `star`. The aligner algorithm used by RSEM. Note, if using STAR, point `rsem_ref_files` to STAR based indices.                                                                |
-| `--picard_dict`      | `'/projects/omics_share/mouse/GRCm38/genome/sequence/ensembl/v102/Mus_musculus.GRCm38.dna.toplevel.dict'`                                    | The coverage metric calculation step requires this file. Refers to human assembly when `--gen_org human`. JAX users should not change this parameter.                                               |
-| `--ref_flat`         | `'/projects/omics_share/mouse/GRCm38/transcriptome/annotation/ensembl/v102/Mus_musculus.GRCm38.102.chr_patch_hapl_scaff.refFlat.txt'`        | The coverage metric calculation step requires this file. Refers to human assembly when `--gen_org human`. JAX users should not change this parameter.                                               |
-| `--ribo_intervals`   | `'/projects/omics_share/mouse/GRCm38/transcriptome/annotation/ensembl/v102/Mus_musculus.GRCm38.102.chr_patch_hapl_scaff.rRNA.interval_list'` | The coverage metric calculation step requires this file. Refers to human assembly when `--gen_org human`. JAX users should not change this parameter.                                               |
+* `--pubdir`           
+	* Default: `/<PATH> `                                                                                                                                   
+	* Comment: The directory that the saved outputs will be stored.
 
+* `--organize_by`      
+	* Default: `sample`                                                                                                                                     
+	* Comment: How to organize the output folder structure. Options: sample or analysis.
 
-There are three additional parameters that are human specific. They are: 
+* `--cacheDir`         
+	* Default: `/projects/omics_share/meta/containers`                                                                                                      
+	* Comment: This is directory that contains cached Singularity containers. JAX users should not change this parameter.
 
-| Parameter     | Default                                                                                                                                   | Description                                                                                                                                                      |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--ref_fa`    | `'/projects/omics_share/human/GRCh38/genome/sequence/ensembl/v104/Homo_sapiens.GRCh38.dna.toplevel.fa'`                                   | Reference fasta to be used in alignment calculation as well as any downstream analysis. JAX users should not change this parameter. |
+* `-w`                 
+	* Default: `/<PATH>`                                                                                                                                    
+	* Comment: The directory that all intermediary files and nextflow processes utilize. This directory can become quite large. This should be a location on /fastscratch or other directory with ample storage.
+
+* `--sample_folder`    
+	* Default: `/<PATH>`                                                                                                                                    
+	* Comment: The path to the folder that contains all the samples to be run by the pipeline. The files in this path can also be symbolic links.                                                                  
+
+* `--extension`        
+	* Default: `.fastq.gz`                                                                                                                                  
+	* Comment: The expected extension for the input read files.                                                                                                                                                    
+
+* `--pattern`          
+	* Default: `"*_R{1,2}*"`                                                                                                                                
+	* Comment: The expected R1 / R2 matching pattern. The default value will match reads with names like this `READ_NAME_R1_MoreText.fastq.gz` or `READ_NAME_R1.fastq.gz`                                          
+
+* `--read_type`        
+	* Default: `PE`                                                                                                                                         
+	* Comment: Options: `PE` and `SE`. Default: `PE`. Type of reads: paired end (PE) or single end (SE).                                                                                                           
+
+* `--concat_lanes`     
+	* Default: `false`                                                                                                                                      
+	* Comment: Options: `false` and `true`. Default: `false`. If this boolean is specific, FASTQ files will be concatenated by sample. Used in cases where samples are divided across individual sequencing lanes. 
+
+* `--csv_input`        
+	* Default: null                                                                                                                                         
+	* Comment: Provide a CSV manifest file with the header: "sampleID,lane,fastq_1,fastq_2". See below for an example file. Fastq_2 is optional and used only in PE data. Fastq files can either be absolute paths to local files, or URLs to remote files. If remote URLs are provided, * `--download_data` can be specified.
+
+* `--download_data`    
+	* Default: null                                                                                                                                         
+	* Comment: Requires * `--csv_input`. When specified, read data in the CSV manifest will be downloaded from provided URLs with Aria2.
+
+* `--gen_org`          
+	* Default: `mouse`                                                                                                                                      
+	* Comment: Options: `mouse` and `human`.                                                                                                                                                                       
+
+* `--genome_build`     
+	* Default: `GRCm38`                                                                                                                                     
+	* Comment: Mouse specific. Options: GRCm38 or GRCm39. If gen_org == human, build defaults to GRCm38.
+
+* `--pdx`              
+	* Default: `false`                                                                                                                                      
+	* Comment: Options: false, true. If specified, 'Xenome' is run on reads to deconvolute human and mouse reads. Human only reads are used in analysis. 
+
+* `--strandedness_ref` 
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/transcriptome/indices/ensembl/v104/kallisto/kallisto_index'`                                    
+	* Comment: Modfied kallisto index file used in strandedness determination. 
+
+* `--strandedness_gtf` 
+	* Default: `'/projects/compsci/omics_share/mouse/GRCm38/transcriptome/annotation/ensembl/v102/Mus_musculus.GRCm38.102.gtf'`                             
+	* Comment: GTF file used with kallisto index file used in strandedness determination. 
+
+* `--xenome_prefix`    
+	* Default:  /projects/compsci/omics_share/human/GRCh38/supporting_files/xenome/trans_human_GRCh38_84_NOD_based_on_mm10_k25`                             
+	* Comment: Required when * `--pdx` is specified. Xenome index for deconvolution of human and mouse reads. 
+
+* `--min_pct_hq_reads` 
+	* Default: `'0.0'                                                                                                                                       
+	* Comment: The minimum percent of high-quality reads passing when trimming the fastq files.                                                                                                                    
+
+* `--hq_pct`           
+	* Default: `70`                                                                                                                                         
+	* Comment: Percent of bases in a read that must be of high quality for the read to pass filter 
+
+* `--rsem_ref_files`   
+	* Default: `/projects/omics_share/mouse/GRCm38/transcriptome/indices/ensembl/v102/bowtie2`                                                              
+	* Comment: Pre-compiled index files. Refers to human indices when * `--gen_org human`. JAX users should not change this, unless using `STAR` indices.                                                            
+
+* `--rsem_ref_prefix`  
+	* Default: `'Mus_musculus.GRCm38.dna.primary_assembly'`                                                                                                 
+	* Comment: Prefix for index files. JAX users should not change this, unless using `STAR` indices. Refers to human indices when * `--gen_org human`.                                                              
+
+* `--seed_length`      
+	* Default: `25`                                                                                                                                         
+	* Comment: "Seed length used by the read aligner. Providing the correct value is important for RSEM. If RSEM runs Bowtie, it uses this value for Bowtie's seed length parameter."                              
+
+* `--rsem_aligner`     
+	* Default: `'bowtie2'`                                                                                                                                  
+	* Comment: Options: `bowtie2` or `star`. The aligner algorithm used by RSEM. Note, if using STAR, point `rsem_ref_files` to STAR based indices.                                                                
+
+* `--picard_dict`      
+	* Default: `'/projects/omics_share/mouse/GRCm38/genome/sequence/ensembl/v102/Mus_musculus.GRCm38.dna.toplevel.dict'`                                    
+	* Comment: The coverage metric calculation step requires this file. Refers to human assembly when * `--gen_org human`. JAX users should not change this parameter.                                               
+
+* `--ref_flat`         
+	* Default: `'/projects/omics_share/mouse/GRCm38/transcriptome/annotation/ensembl/v102/Mus_musculus.GRCm38.102.chr_patch_hapl_scaff.refFlat.txt'`        
+	* Comment: The coverage metric calculation step requires this file. Refers to human assembly when * `--gen_org human`. JAX users should not change this parameter.                                               
+
+* `--ribo_intervals`   
+	* Default: `'/projects/omics_share/mouse/GRCm38/transcriptome/annotation/ensembl/v102/Mus_musculus.GRCm38.102.chr_patch_hapl_scaff.rRNA.interval_list'` 
+	* Comment: The coverage metric calculation step requires this file. Refers to human assembly when * `--gen_org human`. JAX users should not change this parameter.                                               
+
 
 # Pipeline Default Outputs 
 

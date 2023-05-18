@@ -12,35 +12,113 @@
 
 ## Parameters for RRBS Pipeline  
 
-| Parameter              | Default                                                                            | Description                                                                                                                                                                                                           |
-| ---------------------  | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--pubdir`             | `/<PATH> `                                                                         | The directory that the saved outputs will be stored.
-| `--organize_by`        | `sample`                                                                           | How to organize the output folder structure. Options: sample or analysis.
-| `--cacheDir`           | `/projects/omics_share/meta/containers`                                            | This is directory that contains cached Singularity containers. JAX users should not change this parameter.
-| `-w`                   | `/<PATH>`                                                                          | The directory that all intermediary files and nextflow processes utilize. This directory can become quite large. This should be a location on /fastscratch or other directory with ample storage.
-| `--sample_folder`      | `/<PATH>`                                                                          | The path to the folder that contains all the samples to be run by the pipeline. The files in this path can also be symbolic links.
-| `--extension`          | `.fastq.gz`                                                                        | The expected extension for the input read files.
-| `--pattern`            | `"*_R{1,2}*"`                                                                      | The expected R1 / R2 matching pattern. The default value will match reads with names like this `READ_NAME_R1_MoreText.fastq.gz` or `READ_NAME_R1.fastq.gz`
-| `--read_type`          | `PE`                                                                               | Options: `PE` and `SE`. Default: `PE`. Type of reads: paired end (PE) or single end (SE).
-| `--concat_lanes`       | `false`                                                                            | Options: `false` and `true`. Default: `false`. If this boolean is specific, FASTQ files will be concatenated by sample. Used in cases where samples are divided across individual sequencing lanes.
-| `--csv_input`          | null                                                                               | Provide a CSV manifest file with the header: "sampleID,lane,fastq_1,fastq_2". See below for an example file. Fastq_2 is optional and used only in PE data. Fastq files can either be absolute paths to local files, or URLs to remote files. If remote URLs are provided, `--download_data` can be specified.
-| `--download_data`      | null                                                                               | Requires `--csv_input`. When specified, read data in the CSV manifest will be downloaded from provided URLs with Aria2.
-| `--gen_org`            | `mouse`                                                                            | Options: `mouse` and `human`.
-| `--genome_build`       | `GRCm38`                                                                           | Mouse specific. Options: GRCm38 or GRCm39. If gen_org == human, build defaults to GRCm38.
-| `--non_directional`    | `true`                                                                             | Options: true and false. Selecting this option for non-directional RRBS libraries will screen quality-trimmed sequences for CAA or CGA at the start of the read and, if found, removes the first two base pairs. 
-| `--trimLength`         | `30`                                                                               | Discard reads that became shorter than length 'INT' because of either quality or adapter trimming. A value of 0 effectively disables this behaviour.
-| `--qualThreshold`      | `30`                                                                               | Trim low-quality ends from reads in addition to adapter removal. For RRBS samples, quality trimming will be performed first, and adapter trimming is carried in a second round. Other files are quality and adapter trimmed in a single pass. The algorithm is the same as the one used by BWA (Subtract INT from all qualities; compute partial sums from all indices to the end of the sequence; cut sequence at the index at which the sum is minimal).
-| `--adapOverlap`        | `1`                                                                                | Stringency for overlap with adapter sequence required to trim a sequence. Defaults to a very stringent setting of 1, i.e. even a single base pair of overlapping sequence will be trimmed of the 3' end of any read.
-| `--adaptorSeq`         | `'AGATCGGAAGAGC'`                                                                  | Adapter sequence to be trimmed. This sequence is the standard Illumina adapter sequence. 
-| `--seedLength`         | `20`                                                                               | Sets the length of the seed substrings to align during multiseed alignment. Smaller values make alignment slower but more sensitive    
-| `--seedMismatch`       | `0`                                                                                | Sets the number of mismatches to be allowed in a seed alignment during multiseed alignment. Can be set to 0 or 1. Setting this higher makes alignment slower (often much slower) but increases sensitivity.
-| `--MinInsert`          | `0`                                                                                | The minimum insert size for valid paired-end alignments. E.g. if -I 60 is specified and a paired-end alignment consists of two 20-bp alignments in the appropriate orientation with a 20-bp gap between them, that alignment is considered valid (as long as -X is also satisfied). A 19-bp gap would not be valid in that case.
-| `--MaxInsert`          | `1000`                                                                             | The maximum insert size for valid paired-end alignments. E.g. if -X 100 is specified and a paired-end alignment consists of two 20-bp alignments in the proper orientation with a 60-bp gap between them, that alignment is considered valid (as long as -I is also satisfied). A 61-bp gap would not be valid in that case
-| `--ref_fa_index`       | `'/projects/omics_share/mouse/GRCm38/genome/indices/ensembl/v102/bismark/bowtie2'` | Pre-compiled Bismark Bowtie2 index files. Points to human reference when --gen_org human. JAX users should change this parameter only if changing aligner used.
-| `--aligner`            | `'bowtie2'`                                                                        | Options: bowtie2 and hisat2. Bismark alignment tool. If hisat2 is specified, change `ref_fa_index` to the appropriate index files. 
-| `--skip_deduplication` | `true`                                                                             | Options: `true` and `false`. Default: `true`. If `false` Bismark Deduplication will be used. "It is important to note that de-duplication is not recommended for RRBS, amplicon or other target enrichment-type libraries. This step is recommended for only whole-genome bisulfite samples."
-| `--cytosine_report`    | `false`                                                                            | After the conversion to bedGraph has completed, the option --cytosine_report produces a genome-wide methylation report for all cytosines in the genome
-| `--comprehensive`      | `true`                                                                             | Specifying this option will merge all four possible strand-specific methylation info into context-dependent output files.
+* `--pubdir`             
+	* Default: `/<PATH> `                                                                         
+	* Comment: The directory that the saved outputs will be stored.
+
+* `--organize_by`        
+	* Default: `sample`                                                                           
+	* Comment: How to organize the output folder structure. Options: sample or analysis.
+
+* `--cacheDir`           
+	* Default: `/projects/omics_share/meta/containers`                                            
+	* Comment: This is directory that contains cached Singularity containers. JAX users should not change this parameter.
+
+* `-w`                   
+	* Default: `/<PATH>`                                                                          
+	* Comment: The directory that all intermediary files and nextflow processes utilize. This directory can become quite large. This should be a location on /fastscratch or other directory with ample storage.
+
+* `--sample_folder`      
+	* Default: `/<PATH>`                                                                          
+	* Comment: The path to the folder that contains all the samples to be run by the pipeline. The files in this path can also be symbolic links.
+
+* `--extension`          
+	* Default: `.fastq.gz`                                                                        
+	* Comment: The expected extension for the input read files.
+
+* `--pattern`            
+	* Default: `"*_R{1,2}*"`                                                                      
+	* Comment: The expected R1 / R2 matching pattern. The default value will match reads with names like this `READ_NAME_R1_MoreText.fastq.gz` or `READ_NAME_R1.fastq.gz`
+
+* `--read_type`          
+	* Default: `PE`                                                                               
+	* Comment: Options: `PE` and `SE`. Default: `PE`. Type of reads: paired end (PE) or single end (SE).
+
+* `--concat_lanes`       
+	* Default: `false`                                                                            
+	* Comment: Options: `false` and `true`. Default: `false`. If this boolean is specific, FASTQ files will be concatenated by sample. Used in cases where samples are divided across individual sequencing lanes.
+
+* `--csv_input`          
+	* Default: null                                                                               
+	* Comment: Provide a CSV manifest file with the header: "sampleID,lane,fastq_1,fastq_2". See below for an example file. Fastq_2 is optional and used only in PE data. Fastq files can either be absolute paths to local files, or URLs to remote files. If remote URLs are provided, * `--download_data` can be specified.
+
+* `--download_data`      
+	* Default: null                                                                               
+	* Comment: Requires * `--csv_input`. When specified, read data in the CSV manifest will be downloaded from provided URLs with Aria2.
+
+* `--gen_org`            
+	* Default: `mouse`                                                                            
+	* Comment: Options: `mouse` and `human`.
+
+* `--genome_build`       
+	* Default: `GRCm38`                                                                           
+	* Comment: Mouse specific. Options: GRCm38 or GRCm39. If gen_org == human, build defaults to GRCm38.
+
+* `--non_directional`    
+	* Default: `true`                                                                             
+	* Comment: Options: true and false. Selecting this option for non-directional RRBS libraries will screen quality-trimmed sequences for CAA or CGA at the start of the read and, if found, removes the first two base pairs. 
+
+* `--trimLength`         
+	* Default: `30`                                                                               
+	* Comment: Discard reads that became shorter than length 'INT' because of either quality or adapter trimming. A value of 0 effectively disables this behaviour.
+
+* `--qualThreshold`      
+	* Default: `30`                                                                               
+	* Comment: Trim low-quality ends from reads in addition to adapter removal. For RRBS samples, quality trimming will be performed first, and adapter trimming is carried in a second round. Other files are quality and adapter trimmed in a single pass. The algorithm is the same as the one used by BWA (Subtract INT from all qualities; compute partial sums from all indices to the end of the sequence; cut sequence at the index at which the sum is minimal).
+
+* `--adapOverlap`        
+	* Default: `1`                                                                                
+	* Comment: Stringency for overlap with adapter sequence required to trim a sequence. Defaults to a very stringent setting of 1, i.e. even a single base pair of overlapping sequence will be trimmed of the 3' end of any read.
+
+* `--adaptorSeq`         
+	* Default: `'AGATCGGAAGAGC'`                                                                  
+	* Comment: Adapter sequence to be trimmed. This sequence is the standard Illumina adapter sequence. 
+
+* `--seedLength`         
+	* Default: `20`                                                                               
+	* Comment: Sets the length of the seed substrings to align during multiseed alignment. Smaller values make alignment slower but more sensitive    
+
+* `--seedMismatch`       
+	* Default: `0`                                                                                
+	* Comment: Sets the number of mismatches to be allowed in a seed alignment during multiseed alignment. Can be set to 0 or 1. Setting this higher makes alignment slower (often much slower) but increases sensitivity.
+
+* `--MinInsert`          
+	* Default: `0`                                                                                
+	* Comment: The minimum insert size for valid paired-end alignments. E.g. if -I 60 is specified and a paired-end alignment consists of two 20-bp alignments in the appropriate orientation with a 20-bp gap between them, that alignment is considered valid (as long as -X is also satisfied). A 19-bp gap would not be valid in that case.
+
+* `--MaxInsert`          
+	* Default: `1000`                                                                             
+	* Comment: The maximum insert size for valid paired-end alignments. E.g. if -X 100 is specified and a paired-end alignment consists of two 20-bp alignments in the proper orientation with a 60-bp gap between them, that alignment is considered valid (as long as -I is also satisfied). A 61-bp gap would not be valid in that case
+
+* `--ref_fa_index`       
+	* Default: `'/projects/omics_share/mouse/GRCm38/genome/indices/ensembl/v102/bismark/bowtie2'` 
+	* Comment: Pre-compiled Bismark Bowtie2 index files. Points to human reference when --gen_org human. JAX users should change this parameter only if changing aligner used.
+
+* `--aligner`            
+	* Default: `'bowtie2'`                                                                        
+	* Comment: Options: bowtie2 and hisat2. Bismark alignment tool. If hisat2 is specified, change `ref_fa_index` to the appropriate index files. 
+
+* `--skip_deduplication` 
+	* Default: `true`                                                                             
+	* Comment: Options: `true` and `false`. Default: `true`. If `false` Bismark Deduplication will be used. "It is important to note that de-duplication is not recommended for RRBS, amplicon or other target enrichment-type libraries. This step is recommended for only whole-genome bisulfite samples."
+
+* `--cytosine_report`    
+	* Default: `false`                                                                            
+	* Comment: After the conversion to bedGraph has completed, the option --cytosine_report produces a genome-wide methylation report for all cytosines in the genome
+
+* `--comprehensive`      
+	* Default: `true`                                                                             
+	* Comment: Specifying this option will merge all four possible strand-specific methylation info into context-dependent output files.
 
 
 # Pipeline Default Outputs 

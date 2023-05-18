@@ -41,53 +41,185 @@ All runs:
 
 ## Parameters for ChIP-seq Pipeline  
 
-| Parameter                 | Default                                                                            | Description                                                                                                                                                                                                           |
-| ---------------------     | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--pubdir`                | `/<PATH> `                                                                         | The directory that the saved outputs will be stored.
-| `--organize_by`           | `sample`                                                                           | How to organize the output folder structure. Options: sample or analysis.
-| `--cacheDir`              | `/projects/omics_share/meta/containers`                                            | This is directory that contains cached Singularity containers. JAX users should not change this parameter.
-| `-w`                      | `/<PATH>`                                                                          | The directory that all intermediary files and nextflow processes utilize. This directory can become quite large. This should be a location on /fastscratch or other directory with ample storage.
-| `--sample_folder`         | `/<PATH>`                                                                          | The path to the folder that contains all the samples to be run by the pipeline. The files in this path can also be symbolic links.
-| `--extension`             | `.fastq.gz`                                                                        | The expected extension for the input read files.
-| `--pattern`               | `"*_R{1,2}*"`                                                                      | The expected R1 / R2 matching pattern. The default value will match reads with names like this `READ_NAME_R1_MoreText.fastq.gz` or `READ_NAME_R1.fastq.gz`
-| `--read_type`             | `PE`                                                                               | Options: `PE` and `SE`. Default: `PE`. Type of reads: paired end (PE) or single end (SE).
-| `--concat_lanes`          | `false`                                                                            | Options: `false` and `true`. Default: `false`. If this boolean is specific, FASTQ files will be concatenated by sample. Used in cases where samples are divided across individual sequencing lanes.
-| `--csv_input`             | null                                                                               | Provide a CSV manifest file with the header: "sampleID,lane,fastq_1,fastq_2". See below for an example file. Fastq_2 is optional and used only in PE data. Fastq files can either be absolute paths to local files, or URLs to remote files. If remote URLs are provided, `--download_data` can be specified.
-| `--download_data`         | null                                                                               | Requires `--csv_input`. When specified, read data in the CSV manifest will be downloaded from provided URLs with Aria2.
-| `--gen_org`               | `mouse`                                                                            | Options: `mouse` and `human`.
-| `--genome_build`          | `GRCm38`                                                                           | Mouse specific. Options: GRCm38 or GRCm39. If gen_org == human, build defaults to GRCm38.
-| `--input`                 | `null`                                                                             | Required. Input CSV file, see notes below for format. 
-| `--ref_fa`                | `'/projects/omics_share/mouse/GRCm38/genome/sequence/ensembl/v102/Mus_musculus.GRCm38.dna.toplevel.fa'`                       | The reference fasta to be used throughout the process for alignment as well as any downstream analysis, points to human reference when `--gen_org human`.       |
-| `--ref_fa_indices`        | `'/projects/omics_share/mouse/GRCm38/genome/indices/ensembl/v102/bwa/Mus_musculus.GRCm38.dna.toplevel.fa'`                    | Pre-compiled BWA index files, points to human reference when `--gen_org human`. JAX users should not change this parameter.                                                                                 |
-| `--gtf`                   | `'/projects/omics_share/mouse/GRCm38/transcriptome/annotation/ensembl/v102/Mus_musculus.GRCm38.102.gtf'`                      | The full path to GTF file for annotating peaks. Ensembl GTF format required.
-| `--gene_bed`              | `'/projects/omics_share/mouse/GRCm38/transcriptome/annotation/ensembl/v102/Mus_musculus.GRCm38.102.bed'`                      | The full path to BED file for genome-wide gene intervals.
-| `--fragment_size`         | `200`               | Number of base pairs to extend single-end reads when creating bigWig files.
-| `--fingerprint_bins`      | `500000`            | Number of genomic bins to use when generating the deepTools fingerprint plot. Larger numbers will give a smoother profile, but take longer to run.
-| `--macs_gsize`            | `2725537669`        | [Effective genome size](https://github.com/taoliu/MACS#-g--gsize) parameter required by MACS2.
-| `--blacklist`             | `''`                | If provided, alignments that overlap with the regions in this file will be filtered out (see [ENCODE blacklists](https://sites.google.com/site/anshulkundaje/projects/blacklists)). The file should be in BED format.
-| `--trimLength`            | `30`                | Discard reads that became shorter than length 'INT' because of either quality or adapter trimming. A value of 0 effectively disables this behavior.
-| `--qualThreshold`         | `30`                | Trim low-quality ends from reads in addition to adapter removal. Files are quality and adapter trimmed in a single pass. 
-| `--adapOverlap`           | `1`                 | Stringency for overlap with adapter sequence required to trim a sequence. Defaults to a very stringent setting of 1, i.e. a single base pair of overlapping sequence will be trimmed of the 3' end of any read.
-| `--adaptorSeq`            | `'AGATCGGAAGAGC'`   | Adapter sequence to be trimmed. This sequence is the standard Illumina adapter sequence.
-| `--mismatch_penalty`      | ''                  | The BWA penalty for a mismatch. Example required format if used: `-B 4` 
-| `--bwa_min_score`         | `false`             | Don’t output BWA MEM alignments with score lower than this parameter (Default: false)
-| `--keep_dups`             | `false` | Duplicate reads are not filtered from alignments (Default: false)
-| `--keep_multi_map`        | `false` | Reads mapping to multiple locations in the genome are not filtered from alignments (Default: false)
-| `--bamtools_filter_pe_config` | `$projectDir/bin/shared/bamtools/bamtools_filter_pe.json` | The path to bamtools_filter_pe.json for paired end (PE). The configuration file used by bamtools filter 
-| `--bamtools_filter_se_config` | `$projectDir/bin/shared/bamtools/bamtools_filter_se.json` | The path to bamtools_filter_se.json for single end (SE). The configuration file used by bamtools filter 
-| `--narrow_peak`           | `false` | MACS2 is run by default with the --broad flag. Specify this flag to call peaks in narrowPeak mode (Default: false)
-| `--broad_cutoff` | `0.1`  | Specifies broad cut-off value for MACS2. Only used when `--narrow_peak` isn't specified (Default: 0.1)
-| `--macs_fdr` | `false`    | Minimum FDR (q-value) cutoff for peak detection, `--macs_fdr` and `--macs_pvalue` are mutually exclusive (Default: false)
-| `--macs_pvalue`           | false | p-value cutoff for peak detection (Default: false).
-| `--skip_preseq`           | `false` | Skip Preseq
-| `--skip_peak_qc`          | `false` | Skip MACS2 peak QC plot generation (Default: false)
-| `--skip_peak_annotation`  | `false` | Skip MACS2 peak QC plot generation (Default: false)
-| `--skip_consensus_peaks`  | `false` | Skip consensus peak generation, annotation and counting (Default: false)
-| `--skip_diff_analysis`    | `false` | Skip differential binding analysis with DESeq2 (Default: false)
-| `--deseq2_vst`| `false`   | Use vst transformation instead of rlog with DESeq2. (Default: false)
-| `--min_reps_consensus`    | `1` | Number of biological replicates required from a given condition for a peak to contribute to a consensus peak (Default: 1)
-| `--save_macs_pileup`      | `false` | Instruct MACS2 to create bedGraph files using the -B --SPMR parameters (Default: false).
-| `--multiqc_config`        | `${projectDir}/bin/shared/multiqc/chipseq.yaml` | The path to the configuration file used by MultiQC
+* `--pubdir`                
+	* Default: `/<PATH> `                                                                         
+	* Comment: The directory that the saved outputs will be stored.
+
+* `--organize_by`           
+	* Default: `sample`                                                                           
+	* Comment: How to organize the output folder structure. Options: sample or analysis.
+
+* `--cacheDir`              
+	* Default: `/projects/omics_share/meta/containers`                                            
+	* Comment: This is directory that contains cached Singularity containers. JAX users should not change this parameter.
+
+* `-w`                      
+	* Default: `/<PATH>`                                                                          
+	* Comment: The directory that all intermediary files and nextflow processes utilize. This directory can become quite large. This should be a location on /fastscratch or other directory with ample storage.
+
+* `--sample_folder`         
+	* Default: `/<PATH>`                                                                          
+	* Comment: The path to the folder that contains all the samples to be run by the pipeline. The files in this path can also be symbolic links.
+
+* `--extension`             
+	* Default: `.fastq.gz`                                                                        
+	* Comment: The expected extension for the input read files.
+
+* `--pattern`               
+	* Default: `"*_R{1,2}*"`                                                                      
+	* Comment: The expected R1 / R2 matching pattern. The default value will match reads with names like this `READ_NAME_R1_MoreText.fastq.gz` or `READ_NAME_R1.fastq.gz`
+
+* `--read_type`             
+	* Default: `PE`                                                                               
+	* Comment: Options: `PE` and `SE`. Default: `PE`. Type of reads: paired end (PE) or single end (SE).
+
+* `--concat_lanes`          
+	* Default: `false`                                                                            
+	* Comment: Options: `false` and `true`. Default: `false`. If this boolean is specific, FASTQ files will be concatenated by sample. Used in cases where samples are divided across individual sequencing lanes.
+
+* `--csv_input`             
+	* Default: null                                                                               
+	* Comment: Provide a CSV manifest file with the header: "sampleID,lane,fastq_1,fastq_2". See below for an example file. Fastq_2 is optional and used only in PE data. Fastq files can either be absolute paths to local files, or URLs to remote files. If remote URLs are provided, * `--download_data` can be specified.
+
+* `--download_data`         
+	* Default: null                                                                               
+	* Comment: Requires * `--csv_input`. When specified, read data in the CSV manifest will be downloaded from provided URLs with Aria2.
+
+* `--gen_org`               
+	* Default: `mouse`                                                                            
+	* Comment: Options: `mouse` and `human`.
+
+* `--genome_build`          
+	* Default: `GRCm38`                                                                           
+	* Comment: Mouse specific. Options: GRCm38 or GRCm39. If gen_org == human, build defaults to GRCm38.
+
+* `--input`                 
+	* Default: `null`                                                                             
+	* Comment: Required. Input CSV file, see notes below for format. 
+
+* `--ref_fa`                
+	* Default: `'/projects/omics_share/mouse/GRCm38/genome/sequence/ensembl/v102/Mus_musculus.GRCm38.dna.toplevel.fa'`                       
+	* Comment: The reference fasta to be used throughout the process for alignment as well as any downstream analysis, points to human reference when * `--gen_org human`.       
+
+* `--ref_fa_indices`        
+	* Default: `'/projects/omics_share/mouse/GRCm38/genome/indices/ensembl/v102/bwa/Mus_musculus.GRCm38.dna.toplevel.fa'`                    
+	* Comment: Pre-compiled BWA index files, points to human reference when * `--gen_org human`. JAX users should not change this parameter.                                                                                 
+
+* `--gtf`                   
+	* Default: `'/projects/omics_share/mouse/GRCm38/transcriptome/annotation/ensembl/v102/Mus_musculus.GRCm38.102.gtf'`                      
+	* Comment: The full path to GTF file for annotating peaks. Ensembl GTF format required.
+
+* `--gene_bed`              
+	* Default: `'/projects/omics_share/mouse/GRCm38/transcriptome/annotation/ensembl/v102/Mus_musculus.GRCm38.102.bed'`                      
+	* Comment: The full path to BED file for genome-wide gene intervals.
+
+* `--fragment_size`         
+	* Default: `200`               
+	* Comment: Number of base pairs to extend single-end reads when creating bigWig files.
+
+* `--fingerprint_bins`      
+	* Default: `500000`            
+	* Comment: Number of genomic bins to use when generating the deepTools fingerprint plot. Larger numbers will give a smoother profile, but take longer to run.
+
+* `--macs_gsize`            
+	* Default: `2725537669`        
+	* Comment: [Effective genome size](https://github.com/taoliu/MACS#-g--gsize) parameter required by MACS2.
+
+* `--blacklist`             
+	* Default: `''`                
+	* Comment: If provided, alignments that overlap with the regions in this file will be filtered out (see [ENCODE blacklists](https://sites.google.com/site/anshulkundaje/projects/blacklists)). The file should be in BED format.
+
+* `--trimLength`            
+	* Default: `30`                
+	* Comment: Discard reads that became shorter than length 'INT' because of either quality or adapter trimming. A value of 0 effectively disables this behavior.
+
+* `--qualThreshold`         
+	* Default: `30`                
+	* Comment: Trim low-quality ends from reads in addition to adapter removal. Files are quality and adapter trimmed in a single pass. 
+
+* `--adapOverlap`           
+	* Default: `1`                 
+	* Comment: Stringency for overlap with adapter sequence required to trim a sequence. Defaults to a very stringent setting of 1, i.e. a single base pair of overlapping sequence will be trimmed of the 3' end of any read.
+
+* `--adaptorSeq`            
+	* Default: `'AGATCGGAAGAGC'`   
+	* Comment: Adapter sequence to be trimmed. This sequence is the standard Illumina adapter sequence.
+
+* `--mismatch_penalty`      
+	* Default: ''                  
+	* Comment: The BWA penalty for a mismatch. Example required format if used: `-B 4` 
+
+* `--bwa_min_score`         
+	* Default: `false`             
+	* Comment: Don’t output BWA MEM alignments with score lower than this parameter (Default: false)
+
+* `--keep_dups`             
+	* Default: `false` 
+	* Comment: Duplicate reads are not filtered from alignments (Default: false)
+
+* `--keep_multi_map`        
+	* Default: `false` 
+	* Comment: Reads mapping to multiple locations in the genome are not filtered from alignments (Default: false)
+
+* `--bamtools_filter_pe_config` 
+	* Default: `$projectDir/bin/shared/bamtools/bamtools_filter_pe.json` 
+	* Comment: The path to bamtools_filter_pe.json for paired end (PE). The configuration file used by bamtools filter 
+
+* `--bamtools_filter_se_config` 
+	* Default: `$projectDir/bin/shared/bamtools/bamtools_filter_se.json` 
+	* Comment: The path to bamtools_filter_se.json for single end (SE). The configuration file used by bamtools filter 
+
+* `--narrow_peak`           
+	* Default: `false` 
+	* Comment: MACS2 is run by default with the --broad flag. Specify this flag to call peaks in narrowPeak mode (Default: false)
+
+* `--broad_cutoff` 
+	* Default: `0.1`  
+	* Comment: Specifies broad cut-off value for MACS2. Only used when * `--narrow_peak` isn't specified (Default: 0.1)
+
+* `--macs_fdr` 
+	* Default: `false`    
+	* Comment: Minimum FDR (q-value) cutoff for peak detection, * `--macs_fdr` and * `--macs_pvalue` are mutually exclusive (Default: false)
+
+* `--macs_pvalue`           
+	* Default: false 
+	* Comment: p-value cutoff for peak detection (Default: false).
+
+* `--skip_preseq`           
+	* Default: `false` 
+	* Comment: Skip Preseq
+
+* `--skip_peak_qc`          
+	* Default: `false` 
+	* Comment: Skip MACS2 peak QC plot generation (Default: false)
+
+* `--skip_peak_annotation`  
+	* Default: `false` 
+	* Comment: Skip MACS2 peak QC plot generation (Default: false)
+
+* `--skip_consensus_peaks`  
+	* Default: `false` 
+	* Comment: Skip consensus peak generation, annotation and counting (Default: false)
+
+* `--skip_diff_analysis`    
+	* Default: `false` 
+	* Comment: Skip differential binding analysis with DESeq2 (Default: false)
+
+* `--deseq2_vst`
+	* Default: `false`   
+	* Comment: Use vst transformation instead of rlog with DESeq2. (Default: false)
+
+* `--min_reps_consensus`    
+	* Default: `1` 
+	* Comment: Number of biological replicates required from a given condition for a peak to contribute to a consensus peak (Default: 1)
+
+* `--save_macs_pileup`      
+	* Default: `false` 
+	* Comment: Instruct MACS2 to create bedGraph files using the -B --SPMR parameters (Default: false).
+
+* `--multiqc_config`        
+	* Default: `${projectDir}/bin/shared/multiqc/chipseq.yaml` 
+	* Comment: The path to the configuration file used by MultiQC
 
 ** Note: some of the above descriptions were taken from [NF-Core ChIP-SEQ v1.2.2 Usage documentation](https://raw.githubusercontent.com/nf-core/chipseq/1.2.2/docs/usage.md)
 
