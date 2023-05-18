@@ -25,6 +25,7 @@ Both Mouse and Human:
 
     •	Step 10: Picard Collect HS Metrics  
     •	Step 11: Aggregate Stats  
+    •	Step 12: MultiQC report generation 
 
 ## Parameters for WES Pipeline  
 

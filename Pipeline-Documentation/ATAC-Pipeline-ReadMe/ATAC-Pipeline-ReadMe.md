@@ -24,8 +24,11 @@ Human:
 
     •	Step 10: Index BAM file  
 
+Both: 
+
     •	Step 11: Peak calling with MACS2   
-    •	Step 12: Calculate fraction of reads in peak, peak depths, and final QC metrics.   
+    •	Step 12: Calculate fraction of reads in peak, peak depths, and final QC metrics.
+    •	Step 13: MultiQC report generation    
 
 ## Parameters for RRBS Pipeline  
 

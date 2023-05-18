@@ -6,7 +6,8 @@
     •	Step 2: RSEM  
     •	Step 3: Get Read Group Information  
     •	Step 4: Picard Alignment Metrics  
-    •	Step 5: Summary Stats
+    •	Step 5: Summary Stats  
+    •	Step 6: MultiQC 
 
 If PDX (`--pdx`):  
 
@@ -20,6 +21,7 @@ If PDX (`--pdx`):
     •	Step 3: Get Read Group Information for mouse reads  
     •	Step 4: Picard Alignment Metrics for mouse reads  
     •	Step 5: Summary Stats for mouse reads  
+    •	Step 6: MultiQC report generation 
 
 ## Parameters for RNA-seq Pipeline
 

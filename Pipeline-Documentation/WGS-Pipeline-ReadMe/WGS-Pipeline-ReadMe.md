@@ -42,7 +42,7 @@ If Human:
 Both Mouse and Human:  
 
     •	Step 14: Aggregate Stats  
-
+    •	Step 15: MultiQC report generation 
 
 ## Parameters for WGS Pipeline
 

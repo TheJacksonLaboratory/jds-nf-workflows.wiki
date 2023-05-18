@@ -16,7 +16,7 @@
     •	Step 12: Squid annotation  
     •	Step 13: Star Fusion  
     •	Step 14: Fusion Report  
-    •	Step 15: MultiQC  
+    •	Step 15: MultiQC report generation  
 
 
 ## Parameters for RNA Fusion Pipeline

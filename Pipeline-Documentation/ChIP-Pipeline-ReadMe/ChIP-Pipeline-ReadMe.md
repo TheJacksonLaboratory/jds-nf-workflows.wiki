@@ -30,7 +30,9 @@ If multiple samples per antibody:
     •	Step 23: Subread FeatureCounts   
     •	Step 24: DESEQ2  
     
-    •	Step 25: MultiQC  
+All runs: 
+
+    •	Step 25: MultiQC report generation    
 
 
 
