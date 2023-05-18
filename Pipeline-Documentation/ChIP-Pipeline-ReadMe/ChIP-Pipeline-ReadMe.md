@@ -209,7 +209,7 @@ H3K4me1_INPUT,1,/projects/compsci/omics_share/human/GRCh38/supporting_files/benc
 
 ## Summaries of the adjusted fasta reference used (if blacklist is used), and study design are stored in: 
 
-`genome_info`
+### `genome_info`
 
 | Naming Convention                              | Description                                                                                                                      |
 | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
@@ -218,7 +218,7 @@ H3K4me1_INPUT,1,/projects/compsci/omics_share/human/GRCh38/supporting_files/benc
 | `*fasta.fai` | Fasta index file used in peak calling |
 
 
-`parsed_samplesheets`
+### `parsed_samplesheets`
 
 | Naming Convention                              | Description                                                                                                                      |
 | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
@@ -229,7 +229,7 @@ H3K4me1_INPUT,1,/projects/compsci/omics_share/human/GRCh38/supporting_files/benc
 ## Cross sample fastq quality results are found in:
      
 
-`fastqc`
+### `fastqc`
 
 
 | Naming Convention                              | Description                                                                                                                      |
@@ -243,7 +243,7 @@ H3K4me1_INPUT,1,/projects/compsci/omics_share/human/GRCh38/supporting_files/benc
 
 ## Individual sample results: 
 
-`immuno_precip_samples`
+### `immuno_precip_samples`
 
 This directory is further divided into individual sample files, and results from Macs2 peak calling, and derived files from those peaks. For example: 
 
@@ -272,9 +272,9 @@ Each sample (e.g., H3K4me1_T0_R1 [replicate 1], and H3K4me1_T0_R2 [replicate 2])
 | `H3K4me1_T0_R1_vs_H3K4me1_INPUT_R1/deeptools/H3K4me1_T0_R1.plotFingerprint.qcmetrics.txt  `    | Deeptools plotFingerprint QC metrics |
 
 
-Additionally there are several cross sample QC plots provided in: 
+## Additionally there are several cross sample QC plots provided in: 
 
-`cross_sample_plots`
+### `cross_sample_plots`
 
 | Naming Convention                              | Description                                                                                                                      |
 | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |

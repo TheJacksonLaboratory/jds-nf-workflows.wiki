@@ -251,9 +251,9 @@ The pipelines will output several directories relative to files that apply to in
 
 Following the example naming in the csv section above for "an example paired analysis": 
 
-Normal specific results: 
+## Normal specific results: 
 
-`PATIENT_42--NORMAL_1: Contains all NORMAL_1 sample specific files`
+### `PATIENT_42--NORMAL_1: Contains all NORMAL_1 sample specific files`
 
 | Naming Convention                              | Description                                                                                                                      |
 | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
@@ -280,7 +280,7 @@ Normal specific results:
 
 ## Tumor specific results: 
 
-`PATIENT_42--TUMOR_1: Contains all TUMOR_1 specific files`
+### `PATIENT_42--TUMOR_1: Contains all TUMOR_1 specific files`
 
 
 | Naming Convention                              | Description                                                                                                                      |
@@ -303,7 +303,7 @@ Normal specific results:
 
 ## Paired sample results: 
 
-`PATIENT_42--TUMOR_1--NORMAL_1: Contains all TUMOR_1 by NORMAL_1 specific files`
+### `PATIENT_42--TUMOR_1--NORMAL_1: Contains all TUMOR_1 by NORMAL_1 specific files`
 
 | Naming Convention                              | Description                                                                                                                      |
 | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
