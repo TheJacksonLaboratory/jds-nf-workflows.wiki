@@ -2,6 +2,8 @@
 
 **[Quick Start for JAX Users](Pipeline-Documentation#quick-start-for-jax-users)**
 
+[Troubleshooting](Troubleshooting/Troubleshooting-Documentation.md)
+
 # Documentation 
 
 ## [Pipeline Documentation](Pipeline-Documentation)
