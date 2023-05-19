@@ -2,7 +2,7 @@
 
 **[Quick Start for JAX Users](Pipeline-Documentation#quick-start-for-jax-users)**
 
-[Troubleshooting](Troubleshooting/Troubleshooting-Documentation.md)
+[Troubleshooting](Troubleshooting/)
 
 # Documentation 
 
@@ -39,8 +39,7 @@
 * [Whole Exome Sequencing ](WES-Pipeline-ReadMe)  
     * [Overview](WES-Pipeline-ReadMe#whole-exome-sequencing-pipeline---workflow-wes) 
     * [Parameters](WES-Pipeline-ReadMe#parameters-for-wes-pipeline) 
-    * [Default Outputs](WES-Pipeline-ReadMe#pipeline-default-outputs) 
-    * [Optional Outputs](WES-Pipeline-ReadMe#pipeline-options-outputs) 
+    * [Default Outputs](WES-Pipeline-ReadMe#pipeline-default-outputs)
   
 * [PDX Whole Exome Sequencing](PDX-WES-Pipeline-ReadMe)  
     * [Overview](PDX-WES-Pipeline-ReadMe#PDX-WES-Sequencing-Pipeline---workflow-pdx-wes) 
