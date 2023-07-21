@@ -30,7 +30,7 @@ Both:
     •	Step 12: Calculate fraction of reads in peak, peak depths, and final QC metrics.
     •	Step 13: MultiQC report generation    
 
-## Parameters for RRBS Pipeline  
+## Parameters for ATAC Pipeline  
 
 
 * `--pubdir`                

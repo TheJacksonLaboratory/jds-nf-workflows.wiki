@@ -1,4 +1,4 @@
-# Chromatin Immunoprecipitation Sequencing (ChIP-Seq) Documentation
+# RNA Fusion Documentation
 
 ## RNA Fusion Pipeline (--workflow rna_fusion)
 
@@ -157,10 +157,6 @@
 * `--pdx`                              
 	* Default: `false`                                                                                                                                      
 	* Comment: Options: false, true. If specified, 'Xenome' is run on reads to deconvolute human and mouse reads. Human only reads are used in analysis. 
-
-
-
-
 
 
 # Pipeline Default Outputs 

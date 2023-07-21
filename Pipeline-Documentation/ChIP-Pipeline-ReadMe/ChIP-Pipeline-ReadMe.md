@@ -35,10 +35,6 @@ All runs:
     •	Step 25: MultiQC report generation    
 
 
-
-
-
-
 ## Parameters for ChIP-seq Pipeline  
 
 * `--pubdir`                

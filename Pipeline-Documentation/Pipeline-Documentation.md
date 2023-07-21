@@ -2,6 +2,24 @@
 
 Each pipeline functions based on a standardized framework, which was inspired by [NF-core, an open-source group developing Nextflow (NF) pipelines](https://nf-co.re/). The framework we have established allows a user to call any pipeline from this repository from a single script using with a restricted vocabulary of parameters.   
 
+
+Currently Supported Workflows: 
+
+1.  [ATAC Sequencing](ATAC-Pipeline-ReadMe)  
+2.  [ChIP Sequencing](ChIP-Pipeline-ReadMe)  
+3.  [RNA sequencing](RNA-Pipeline-ReadMe)  
+4.  [RNA Fusion](RNA-Fusion-Pipeline-ReadMe)  
+5.  [RRBS](RRBS-Pipeline-ReadMe)  
+6.  [Whole Exome Sequencing ](WES-Pipeline-ReadMe)  
+7.  [PDX Whole Exome Sequencing](PDX-WES-Pipeline-ReadMe)  
+8.  [Whole Genome Sequencing](WGS-Pipeline-ReadMe)  
+9.  [Paired Tumor Analysis](PTA-Pipeline-ReadMe)  
+10. [EMASE](EMASE-Pipeline-ReadMe)  
+11. [GBRS](GBRS-Pipeline-ReadMe)  
+12. [Generate Pseuoreferences](Generate-Pseudoreference-Pipeline-ReadMe)  
+13. [Prepare EMASE Inputs](Prepare-EMASE-Pipeline-ReadMe)  
+14. [Prepare DO GBRS Inputs](Prepare-DO-GBRS-Input-Pipeline-ReadMe)  
+
 # Quick Start for JAX Users
 
 1)	Secure shell login to Sumner:    
