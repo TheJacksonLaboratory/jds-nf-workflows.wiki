@@ -1,6 +1,6 @@
 # Prepare-EMASE Documentation  
 
-## Prepare-EMASE Pipeline (`--workflow prepare_emase`)  
+## Prepare-EMASE Pipeline (--workflow prepare_emase)  
 
 •	Step 1: Prepare EMASE Reference   
 •	Step 2: Clean Transcript Lists    

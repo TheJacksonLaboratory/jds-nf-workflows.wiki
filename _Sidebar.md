@@ -4,40 +4,47 @@
 
 **[Troubleshooting](Troubleshooting-Documentation)**
 
-# Documentation 
-
-## [Pipeline Documentation](Pipeline-Documentation)
-
-* [ATAC Sequencing](ATAC-Pipeline-ReadMe)  
-
-* [ChIP Sequencing](ChIP-Pipeline-ReadMe)  
-
-* [RNA sequencing](RNA-Pipeline-ReadMe)  
-
-* [RNA Fusion](RNA-Fusion-Pipeline-ReadMe)  
-
-* [RRBS](RRBS-Pipeline-ReadMe)  
-
-* [Whole Exome Sequencing ](WES-Pipeline-ReadMe)  
-
-* [PDX Whole Exome Sequencing](PDX-WES-Pipeline-ReadMe)  
-
-* [Whole Genome Sequencing](WGS-Pipeline-ReadMe)  
-
-* [Paired Tumor Analysis](PTA-Pipeline-ReadMe)  
-
-* [EMASE](EMASE-Pipeline-ReadMe)  
-
-* [GBRS](GBRS-Pipeline-ReadMe)  
-
-* [Generate Pseudoreference](Generate-Pseudoreference-Pipeline-ReadMe)  
-
-* [Prepare EMASE Inputs](Prepare-EMASE-Pipeline-ReadMe)  
-
-* [Prepare DO GBRS Inputs](Prepare-DO-GBRS-Input-Pipeline-ReadMe)  
+<h2><a href="https://github.com/TheJacksonLaboratory/cs-nf-pipelines/wiki/Pipeline-Documentation">Pipeline Documentation</a></h2>
 
 * [Global Pipeline Configurations](Pipeline-Documentation#global-pipeline-configs-nextflowconfig)  
+
+<details open><summary>NGS-Ops Workflows</summary>
+
+* [ATAC Sequencing: `atac`](ATAC-Pipeline-ReadMe)  
+
+* [ChIP Sequencing: `chipseq`](ChIP-Pipeline-ReadMe)  
+
+* [RNA sequencing: `rnaseq`](RNA-Pipeline-ReadMe)  
+
+* [RNA Fusion: `rna_fusion`](RNA-Fusion-Pipeline-ReadMe)  
+
+* [RRBS: `rrbs`](RRBS-Pipeline-ReadMe)  
+
+* [Whole Exome Sequencing: `wes`](WES-Pipeline-ReadMe)  
+
+* [PDX Whole Exome Sequencing: `pdx_wes`](PDX-WES-Pipeline-ReadMe)  
+
+* [Whole Genome Sequencing: `wgs`](WGS-Pipeline-ReadMe)  
+
+* [Paired Tumor Analysis: `pta`](PTA-Pipeline-ReadMe)  
+
+</details>
+
+<details open><summary>Genetic Diversity Analysis Suite</summary>
+
+* [EMASE: `emase`](EMASE-Pipeline-ReadMe)  
+
+* [GBRS: `gbrs`](GBRS-Pipeline-ReadMe)  
+
+* [Generate Pseudoreference: `generate_pseudoreference`](Generate-Pseudoreference-Pipeline-ReadMe)  
+
+* [Prepare EMASE Inputs: `prepare_emase`](Prepare-EMASE-Pipeline-ReadMe)  
+
+* [Prepare DO GBRS Inputs: `prep_do_gbrs_inputs`](Prepare-DO-GBRS-Input-Pipeline-ReadMe)  
+
+</details>
 
 ## [Benchmarking Documentation](Benchmarking-Documentation)  
 
 ## [Pipeline development and Release Documentation](Developer-Documentation)
+

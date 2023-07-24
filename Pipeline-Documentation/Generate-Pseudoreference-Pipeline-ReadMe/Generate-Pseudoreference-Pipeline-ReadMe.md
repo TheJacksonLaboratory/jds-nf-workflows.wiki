@@ -1,6 +1,6 @@
 # Generate Pseudoreference Documentation  
 
-## Generate-Pseudoreference Pipeline (`--workflow generate_pseudoreference`)  
+## Generate-Pseudoreference Pipeline (--workflow generate_pseudoreference)  
 
 •	Step 1: Convert VCF to VCI (chain file equivalent)  
 •	Step 2: Path SNPs into reference  

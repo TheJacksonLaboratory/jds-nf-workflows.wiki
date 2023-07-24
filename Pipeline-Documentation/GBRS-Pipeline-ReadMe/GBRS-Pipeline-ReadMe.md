@@ -2,7 +2,7 @@
 
 **NOTE:** EMASE and GBRS are part of the same software package, and share functions between them. Outputs from EMASE and GBRS come from the same software package. 
 
-## GBRS Pipeline (`--workflow gbrs`)  
+## GBRS Pipeline (--workflow gbrs)  
 •	Step 1: Map each read with BOWTIE, and convert SAM to BAM  
 •	Step 2: Compress BAM to EMASE format (paired end and single end are compressed differently)
             Single end data are compressed once. Paired end data are first compressed by read, and then read 1 and read 2 are compressed again as a pair.  

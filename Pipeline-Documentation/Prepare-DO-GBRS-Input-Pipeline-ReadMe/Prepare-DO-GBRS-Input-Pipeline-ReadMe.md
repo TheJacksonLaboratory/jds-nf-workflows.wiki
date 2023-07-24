@@ -5,7 +5,7 @@
 1. The required conversion of gene and marker positions from base pair locations to centimorgan positions, which requires an R package that only supports GRCm39.  
 2. The pseudo-marker generation step is based on telomeric positions in GRCm39 coordinates. 
 
-## Prepare DO GBRS Input Pipeline (`--workflow prep_do_gbrs_inputs`)  
+## Prepare DO GBRS Input Pipeline (--workflow prep_do_gbrs_inputs)  
 
 •	Step 1: Generate transition probabilities  
 •	Step 2: Parse transition probabilities to NPZ format  

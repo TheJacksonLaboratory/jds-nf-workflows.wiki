@@ -5,20 +5,31 @@ Each pipeline functions based on a standardized framework, which was inspired by
 
 Currently Supported Workflows: 
 
-1.  [ATAC Sequencing](ATAC-Pipeline-ReadMe)  
-2.  [ChIP Sequencing](ChIP-Pipeline-ReadMe)  
-3.  [RNA sequencing](RNA-Pipeline-ReadMe)  
-4.  [RNA Fusion](RNA-Fusion-Pipeline-ReadMe)  
-5.  [RRBS](RRBS-Pipeline-ReadMe)  
-6.  [Whole Exome Sequencing ](WES-Pipeline-ReadMe)  
-7.  [PDX Whole Exome Sequencing](PDX-WES-Pipeline-ReadMe)  
-8.  [Whole Genome Sequencing](WGS-Pipeline-ReadMe)  
-9.  [Paired Tumor Analysis](PTA-Pipeline-ReadMe)  
-10. [EMASE](EMASE-Pipeline-ReadMe)  
-11. [GBRS](GBRS-Pipeline-ReadMe)  
-12. [Generate Pseuoreferences](Generate-Pseudoreference-Pipeline-ReadMe)  
-13. [Prepare EMASE Inputs](Prepare-EMASE-Pipeline-ReadMe)  
-14. [Prepare DO GBRS Inputs](Prepare-DO-GBRS-Input-Pipeline-ReadMe)  
+<details open><summary>NGS-Ops Pipelines:</summary>
+
+1. [ATAC Sequencing: `atac`](ATAC-Pipeline-ReadMe)  
+1. [ChIP Sequencing: `chipseq`](ChIP-Pipeline-ReadMe)  
+1. [RNA sequencing: `rnaseq`](RNA-Pipeline-ReadMe)  
+1. [RNA Fusion: `rna_fusion`](RNA-Fusion-Pipeline-ReadMe)  
+1. [RRBS: `rrbs`](RRBS-Pipeline-ReadMe)  
+1. [Whole Exome Sequencing: `wes`](WES-Pipeline-ReadMe)  
+1. [PDX Whole Exome Sequencing: `pdx_wes`](PDX-WES-Pipeline-ReadMe)  
+1. [Whole Genome Sequencing: `wgs`](WGS-Pipeline-ReadMe)  
+1. [Paired Tumor Analysis: `pta`](PTA-Pipeline-ReadMe)  
+
+</details>
+
+<details open><summary>Genetic Diversity Analysis Suite:</summary>
+
+1. [EMASE: `emase`](EMASE-Pipeline-ReadMe)  
+1. [GBRS: `gbrs`](GBRS-Pipeline-ReadMe)  
+1. [Generate Pseudoreference: `generate_pseudoreference`](Generate-Pseudoreference-Pipeline-ReadMe)  
+1. [Prepare EMASE Inputs: `prepare_emase`](Prepare-EMASE-Pipeline-ReadMe)  
+1. [Prepare DO GBRS Inputs: `prep_do_gbrs_inputs`](Prepare-DO-GBRS-Input-Pipeline-ReadMe)  
+
+</details>
+
+
 
 # Quick Start for JAX Users
 
@@ -61,8 +72,8 @@ nextflow main.nf \
 --workflow rnaseq \
 --gen_org mouse \
 --sample_folder 'test/rna/mouse' \
---pubdir '/fastscratch/outputDir' \
--w '/fastscratch/outputDir/work'
+--pubdir '/fastscratch/${USER}/outputDir' \
+-w '/fastscratch/${USER}/outputDir/work'
 ```
 
 **Notes:** 
@@ -102,12 +113,12 @@ Alternative method for local Nextflow install: See [Nextflow Installation](Nextf
 3) The pipeline can be run as follows: 
 
 ```
-nextflow run TheJacksonLaboratory/cs-nf-pipelines -r v0.1.0 --workflow rnaseq --gen_org mouse --sample_folder '/home/<USERNAME>/.nextflow/assets/TheJacksonLaboratory/cs-nf-pipelines/test/rna/mouse' --pubdir '/fastscratch/outputDir' -w '/fastscratch/outputDir/work'
+nextflow run TheJacksonLaboratory/cs-nf-pipelines -r v0.3.1 --workflow rnaseq --gen_org mouse --sample_folder '/home/${USER}/.nextflow/assets/TheJacksonLaboratory/cs-nf-pipelines/test/rna/mouse' --pubdir '/fastscratch/outputDir' -w '/fastscratch/outputDir/work'
 ```
 
 4) Pipelines are by default pulled to: `/home/<USERNAME>/.nextflow/assets/TheJacksonLaboratory/cs-nf-pipelines` and to run the test data, you must add your user change this to reflect your user name. 
 
-5) The above command will run release `v0.1.0` for any other release, change this tag to the release number. [Project release numbers are found on GitHub](https://github.com/TheJacksonLaboratory/cs-nf-pipelines/releases) 
+5) The above command will run release `v0.3.1` for any other release, change this tag to the release number. [Project release numbers are found on GitHub](https://github.com/TheJacksonLaboratory/cs-nf-pipelines/releases) 
 
 6) Additional information on using nextflow run with remote repositories is provided by the [Nextflow documentation](https://www.nextflow.io/docs/latest/sharing.html). 
 
@@ -117,7 +128,7 @@ These parameters are utilized by all pipelines
 
 | Parameter       | Default                                 | Description                                                                                                                                                                                        |
 | --------------- | --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--profile`     | `sumner`                                | This is the main parameter that will set runtime options relating to the HPC enrvironment being used. Currently supported options are `sumner` and `elion`                                         |
-| `--workflow`    | `rnaseq`                                | This is the main parameter that will set the pipeline in motion. Options: `wgs`, `wes`, `rnaseq`                                                                                                   |
+| `--profile`     | `sumner`                                | This is the main parameter that will set runtime options relating to the HPC environment being used.                                      |
+| `--workflow`    | `rnaseq`                                | This is the main parameter that will set the pipeline in motion.                                                                                                 |
 | `--help`        | NA                                      | When this flag is used, pipeline will print help information and quit.                                                                                                                             |
 
