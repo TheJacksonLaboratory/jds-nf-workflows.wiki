@@ -1,6 +1,6 @@
-# ATAC Sequencing (ATAC) Documentation
+# Assay for Transposase-Accessible Chromatin Sequencing (ATAC) Documentation
 
-## Reduced Representation Bisulfite Sequencing Pipeline (--workflow atac)
+## ATAC Sequencing Pipeline (--workflow atac)
 
     •	Step 1: Trim FASTQ reads   
     •	Step 2: FASTQC quality statistics    
