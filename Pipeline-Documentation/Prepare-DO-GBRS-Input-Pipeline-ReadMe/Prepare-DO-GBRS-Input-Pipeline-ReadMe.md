@@ -7,11 +7,10 @@
 
 ## Prepare DO GBRS Input Pipeline (--workflow prep_do_gbrs_inputs)  
 
-•	Step 1: Generate transition probabilities  
-•	Step 2: Parse transition probabilities to NPZ format  
-•	Step 3: Parse gene position file to NPZ format  
-•	Step 4: Generate pseudo-marker grid    
-
+    •	Step 1: Generate transition probabilities  
+    •	Step 2: Parse transition probabilities to NPZ format  
+    •	Step 3: Parse gene position file to NPZ format  
+    •	Step 4: Generate pseudo-marker grid    
 
 ## Parameters for Generate-Pseudoreference Pipeline
 
@@ -49,4 +48,4 @@
 
 # Pipeline Options Outputs
 
-There are no additional optional outputs for this workflow.  
+There are no optional outputs for this workflow.  

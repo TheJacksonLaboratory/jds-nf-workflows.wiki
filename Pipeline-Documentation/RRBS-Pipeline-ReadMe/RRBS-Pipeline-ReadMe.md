@@ -70,7 +70,7 @@
 
 * `--trimLength`         
 	* Default: `30`                                                                               
-	* Comment: Discard reads that became shorter than length 'INT' because of either quality or adapter trimming. A value of 0 effectively disables this behaviour.
+	* Comment: Discard reads that became shorter than length 'INT' because of either quality or adapter trimming. A value of 0 effectively disables this behavior.
 
 * `--qualThreshold`      
 	* Default: `30`                                                                               

@@ -177,9 +177,9 @@
 | `*/*SNP_INDEL_filtered_unannotated_final.vcf`  | Final VCF file, with filtered unannotated INDEL and SNP calls                                                             |
 | `*/*SNP_INDEL_filtered_annotated_final.vcf`    | Final VCF file, with filtered SNPeff annotated INDEL and SNP calls. See SNPEff notes below                                |
 | `*/*_snpsift_finalTable.txt`                   | Extracted fields from final VCF, in tabular format. From SNPSIFT_EXTRACTFIELDS                                            |
-| `*/stats/*.fastq.gz_stat`                      | Statistics output from quality trimming using JAX_TRIMMER process                                                       |
+| `*/stats/*.fastq.gz_stat`                      | Statistics output from quality trimming using JAX_TRIMMER process                                                         |
 | `*/stats/*_dup_metrics.txt`                    | Duplicate metrics from PICARD_MARKDUPLICATES                                                                              |
-| `*/stats/*_recal_data.table`                   | (human only) recalibrated table for BQSR from GATK_BASERECALIBRATOR                                                       |
+| `*/stats/*_recal_data.table`                   | Recalibrated table for BQSR from GATK_BASERECALIBRATOR                                                                    |
 | `*/stats/*_CoverageMetrics.txt`                | Coverage metrics from PICARD_COLLECTHSMETRICS                                                                             |
 | `*/stats/*_summary_stats.txt`                  | Concatenated stats from AGGREGATE_STATS. Includes stats from: JAX_TRIMMER, PICARD_COLLECTHSMETRICS, PICARD_MARKDUPLICATES |
 

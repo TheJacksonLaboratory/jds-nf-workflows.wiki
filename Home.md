@@ -11,6 +11,6 @@ JAX users are required to have access to the Sumner cluster, and to have Nextflo
 ## Documentation 
 
 1. [Pipeline Documentation](Pipeline-Documentation/Pipeline-Documentation)
-2. [Pipeline development and Release Documentation](Developer-Documentation/Developer-Documentation)
+2. [Basic Pipeline Troubleshooting](Troubleshooting-Documentation)
 3. [Benchmarking Documentation](Benchmarking-Documentation/Benchmarking-Documentation)
-4. [Troubleshooting](Troubleshooting/)
+4. [Pipeline Development Documentation](Developer-Documentation/Developer-Documentation)

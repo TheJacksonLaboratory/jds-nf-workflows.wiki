@@ -1,10 +1,9 @@
-# Prepare-EMASE Documentation  
+# Prepare-EMASE Input Files Documentation  
 
 ## Prepare-EMASE Pipeline (--workflow prepare_emase)  
 
-•	Step 1: Prepare EMASE Reference   
-•	Step 2: Clean Transcript Lists    
-
+    •	Step 1: Prepare EMASE reference   
+    •	Step 2: Prepare final transcript lists used in EMASE and also GBRS  
 
 ## Parameters for Prepare-EMASE Pipeline
 
@@ -41,4 +40,4 @@
 
 # Pipeline Options Outputs
 
-There are no additional optional outputs for this workflow.  
+There are no optional outputs for this workflow.  

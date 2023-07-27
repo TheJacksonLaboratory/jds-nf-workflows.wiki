@@ -4,9 +4,7 @@
 
 **[Troubleshooting](Troubleshooting-Documentation)**
 
-# Documentation 
-
-## [Pipeline Documentation](Pipeline-Documentation)
+<h2><a href="https://github.com/TheJacksonLaboratory/cs-nf-pipelines/wiki/Pipeline-Documentation">Pipeline Documentation</a></h2>
 
 * [Prepare EMASE Inputs](Prepare-EMASE-Pipeline-ReadMe)  
     * [Overview](Prepare-EMASE-Pipeline-ReadMe#prepare-emase-pipeline---workflow-prepare_emase) 

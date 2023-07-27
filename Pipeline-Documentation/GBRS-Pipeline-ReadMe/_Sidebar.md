@@ -4,9 +4,7 @@
 
 **[Troubleshooting](Troubleshooting-Documentation)**
 
-# Documentation 
-
-## [Pipeline Documentation](Pipeline-Documentation)
+<h2><a href="https://github.com/TheJacksonLaboratory/cs-nf-pipelines/wiki/Pipeline-Documentation">Pipeline Documentation</a></h2>
 
 * [GBRS](GBRS-Pipeline-ReadMe)  
     * [Overview](GBRS-Pipeline-ReadMe#gbrs-pipeline---workflow-gbrs) 

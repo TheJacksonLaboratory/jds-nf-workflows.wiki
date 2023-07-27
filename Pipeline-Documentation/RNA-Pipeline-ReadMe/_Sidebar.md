@@ -4,9 +4,7 @@
 
 **[Troubleshooting](Troubleshooting-Documentation)**
 
-# Documentation 
-
-## [Pipeline Documentation](Pipeline-Documentation)
+<h2><a href="https://github.com/TheJacksonLaboratory/cs-nf-pipelines/wiki/Pipeline-Documentation">Pipeline Documentation</a></h2>
 
 * [RNA sequencing](RNA-Pipeline-ReadMe) 
     * [Overview](RNA-Pipeline-ReadMe#rna-sequencing-pipeline---workflow-rnaseq) 

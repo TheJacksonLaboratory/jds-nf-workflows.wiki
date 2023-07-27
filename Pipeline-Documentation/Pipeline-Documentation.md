@@ -80,11 +80,11 @@ nextflow main.nf \
 
 1. By default the example `run.sh` script runs the rna workflow, using a provided set of 10,000 simulated paired end mouse RNA reads. To run a different pipeline, change the `--workflow` and `--sample_folder` parameters to the desired pipeline for testing.  
 
-   * Currently supported options for workflow are `wgs`, `wes`, and `rnaseq`.  
+   * Supported options for workflow are list at the top of this page.  
 
    The inputs and parameters for these pipelines are outlined below. For analyses with real data, we recommend that you do not run pipelines from within the cloned git directory. Place the run script in an appropriate working directory, and modify the Nextflow command to contain the complete path of `main.nf` (i.e., `~/nextflow /home/USERNAME/main.nf <... Additional Options ...>`)
 
-2. By default the example `run.sh` script uses `-profile sumner` this sets the pipeline to use HPC options related to `sumner`. If using `elion` specify `-profile elion`. 
+2. By default the example `run.sh` script uses `-profile sumner` this sets the pipeline to use HPC options related to `sumner`. If using non-Jax systems, a properly formatted profile for your particular HPC environment will be required.  
 
 3. Example run scripts with information on how to quickly start each pipeline and data type are provided in the [`run_scripts`](https://github.com/TheJacksonLaboratory/cs-nf-pipelines/tree/main/run_scripts) directory within the main repository. 
 

@@ -4,9 +4,7 @@
 
 **[Troubleshooting](Troubleshooting-Documentation)**
 
-# Documentation 
-
-## [Pipeline Documentation](Pipeline-Documentation)
+<h2><a href="https://github.com/TheJacksonLaboratory/cs-nf-pipelines/wiki/Pipeline-Documentation">Pipeline Documentation</a></h2>
 
 * [Prepare DO GBRS Inputs](Prepare-DO-GBRS-Input-Pipeline-ReadMe)  
     * [Overview](Prepare-DO-GBRS-Input-Pipeline-ReadMe#prepare-diversity-outbred-gbrs-input-files-documentation) 

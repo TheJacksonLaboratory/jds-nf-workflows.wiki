@@ -30,7 +30,7 @@ These benchmarking data come from the following paper: https://pubmed.ncbi.nlm.n
 
 Sim1 and Sim5 were excluded, as Squid did not sufficiently process these samples. This is due to a bug within the Squid algorithm, and is likely due to the simulated nature of the data. 
 
-Fusion calls with 2 or more callers supporting the call were used in the comparision below. 
+Fusion calls with 2 or more callers supporting the call were used in the comparison below. 
 
 # Truth Data
 

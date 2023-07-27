@@ -4,9 +4,7 @@
 
 **[Troubleshooting](Troubleshooting-Documentation)**
 
-# Documentation 
-
-## [Pipeline Documentation](Pipeline-Documentation)
+<h2><a href="https://github.com/TheJacksonLaboratory/cs-nf-pipelines/wiki/Pipeline-Documentation">Pipeline Documentation</a></h2>
 
 * [RRBS](RRBS-Pipeline-ReadMe)  
     * [Overview](RRBS-Pipeline-ReadMe#reduced-representation-bisulfite-sequencing-pipeline---workflow-rrbs) 

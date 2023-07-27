@@ -1,6 +1,5 @@
 # Developer Information
-The rest of this section is dedicated to the developer. If you look at the root directory of the repository you will see:
- 
+
 ## Repository Structure:
 
 [[images/dev_folders.jpg]]

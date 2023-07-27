@@ -50,7 +50,7 @@ reformat.sh in=Mus_musculus.GRCm38.cds.all.fa out=Mus_musculus.GRCm38.cds.all.LI
 
 ```
 
-BBMap is the source of reformat.sh. This script takes a single line fasta and turns it to 80 charecter line wrapped fasta.
+BBMap is the source of reformat.sh. This script takes a single line fasta and turns it to 80 character line wrapped fasta.
 `simReads` can't use single line FASTA. An error is thrown. 
 
 
@@ -192,7 +192,7 @@ gunzip Homo_sapiens.GRCh38.cds.all.fa.gz
 reformat.sh in=Homo_sapiens.GRCh38.cds.all.fa out=Homo_sapiens.GRCh38.cds.all.LINEWRAP.fa fastawrap=80
 ```
 
-BBMap is the source of reformat.sh. This script takes a single line fasta and turns it to 80 charecter line wrapped fasta.
+BBMap is the source of reformat.sh. This script takes a single line fasta and turns it to 80 character line wrapped fasta.
 `simReads` can't use single line FASTA. An error is thrown. 
 
 

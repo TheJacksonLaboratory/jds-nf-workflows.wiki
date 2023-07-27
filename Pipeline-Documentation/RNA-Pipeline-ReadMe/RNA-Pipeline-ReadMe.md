@@ -83,11 +83,11 @@ If PDX (`--pdx`):
 
 * `--strandedness_ref` 
 	* Default: `'/projects/compsci/omics_share/human/GRCh38/transcriptome/indices/ensembl/v104/kallisto/kallisto_index'`                                    
-	* Comment: Modfied kallisto index file used in strandedness determination. 
+	* Comment: Modified kallisto index file used _only_ in strandedness determination.
 
 * `--strandedness_gtf` 
 	* Default: `'/projects/compsci/omics_share/mouse/GRCm38/transcriptome/annotation/ensembl/v102/Mus_musculus.GRCm38.102.gtf'`                             
-	* Comment: GTF file used with kallisto index file used in strandedness determination. 
+	* Comment: GTF file used with kallisto index file used _only_ in strandedness determination. 
 
 * `--xenome_prefix`    
 	* Default:  /projects/compsci/omics_share/human/GRCh38/supporting_files/xenome/trans_human_GRCh38_84_NOD_based_on_mm10_k25`                             

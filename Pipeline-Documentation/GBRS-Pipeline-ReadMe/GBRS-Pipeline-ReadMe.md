@@ -1,17 +1,18 @@
 # GBRS Documentation 
 
-**NOTE:** EMASE and GBRS are part of the same software package, and share functions between them. Outputs from EMASE and GBRS come from the same software package. 
+**NOTE:** `EMASE` and `GBRS` are part of the same software package, and share functions between them. This workflow outputs from `EMASE` and `GBRS`, but they are derived from the same software package. 
 
 ## GBRS Pipeline (--workflow gbrs)  
-•	Step 1: Map each read with BOWTIE, and convert SAM to BAM  
-•	Step 2: Compress BAM to EMASE format (paired end and single end are compressed differently)
-            Single end data are compressed once. Paired end data are first compressed by read, and then read 1 and read 2 are compressed again as a pair.  
-•	Step 3: Quantify multiway expression with EMASE   
-•	Step 4: Genotype reconstruction   
-•	Step 5: Quantify diploid expression with GBRS   
-•	Step 6: Interpolate genotypes and genotype probabilities    
-•	Step 7: Plot inferred genotypes  
-•	Step 8: Export genotype probabilities      
+    •	Step 1: Map reads with BOWTIE, and convert SAM to BAM. Note, R1 and R2 are mapped separately for paired-end data.  
+    •   Step 2: Convert BAM to EMASE. Note: R1 and R2 are converted separately for paired-end data.  
+    •   Step 3: Paired-end data: Find common alignments and compress EMASE file.  
+    •	Step 3: Single-end data: Compress EMASE file.  
+    •	Step 4: Quantify multiway expression  
+    •	Step 5: Genotype reconstruction   
+    •	Step 6: Quantify diploid expression with GBRS   
+    •	Step 7: Interpolate genotypes and genotype probabilities    
+    •	Step 8: Plot inferred genotypes  
+    •	Step 9: Export genotype probabilities      
 
 ## Parameters for GBRS Pipeline
 
@@ -129,4 +130,4 @@
 
 # Pipeline Options Outputs
 
-There are no additional optional outputs for this workflow.  
+There are no optional outputs for this workflow.  

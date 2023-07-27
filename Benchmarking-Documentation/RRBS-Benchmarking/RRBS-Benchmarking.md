@@ -6,7 +6,7 @@ Two RRBS simulation tools were tested:
 2. [Sherman](https://www.bioinformatics.babraham.ac.uk/projects/sherman/)
 
 In testing these tools:  
-1. RRBSsim produced highly duplicated (~90%) libraries, and proved difficult to validate. This tool would be prefered if simulation is attempted again. 
+1. RRBSsim produced highly duplicated (~90%) libraries, and proved difficult to validate. This tool would be preferred if simulation is attempted again. 
 2. Sherman does not provide a 'truth set' output, and proved difficult to validate the resulting methylation calls. 
 
 Therefore, simulation tools were abandoned and the pipeline was tested against published results. These data were obtained from GEO and SRA. Accession numbers are noted below.
