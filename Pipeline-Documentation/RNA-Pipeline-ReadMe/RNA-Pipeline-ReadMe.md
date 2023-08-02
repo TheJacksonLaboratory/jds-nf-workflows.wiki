@@ -14,14 +14,15 @@ If PDX (`--pdx`):
     •	Step 1: Jax Trimmer  
     •	Step 2: Xenome human / mouse read disambiguation   
     •	Step 2: RSEM on human reads  
-    •	Step 3: Get Read Group Information for human reads  
-    •	Step 4: Picard Alignment Metrics for human reads  
-    •	Step 5: Summary Stats for human reads  
+	•   Step 3: EBV-associated lymphoma classifier 
+    •	Step 4: Get Read Group Information for human reads  
+    •	Step 5: Picard Alignment Metrics for human reads  
+    •	Step 6: Summary Stats for human reads  
     •	Step 2: RSEM on mouse reads  
     •	Step 3: Get Read Group Information for mouse reads  
     •	Step 4: Picard Alignment Metrics for mouse reads  
     •	Step 5: Summary Stats for mouse reads  
-    •	Step 6: MultiQC report generation 
+    •	Step 7: MultiQC report generation 
 
 ## Parameters for RNA-seq Pipeline
 
@@ -81,6 +82,10 @@ If PDX (`--pdx`):
 	* Default: `false`                                                                                                                                      
 	* Comment: Options: false, true. If specified, 'Xenome' is run on reads to deconvolute human and mouse reads. Human only reads are used in analysis. 
 
+* `--classifier_table`              
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/rna_ebv_classifier/EBVlym_classifier_table_48.txt'`  
+	* Comment: EBV expected gene signatures used in EBV classifier. Only used when '--pdx' is run.  
+
 * `--strandedness_ref` 
 	* Default: `'/projects/compsci/omics_share/human/GRCh38/transcriptome/indices/ensembl/v104/kallisto/kallisto_index'`                                    
 	* Comment: Modified kallisto index file used _only_ in strandedness determination.
@@ -88,6 +93,10 @@ If PDX (`--pdx`):
 * `--strandedness_gtf` 
 	* Default: `'/projects/compsci/omics_share/mouse/GRCm38/transcriptome/annotation/ensembl/v102/Mus_musculus.GRCm38.102.gtf'`                             
 	* Comment: GTF file used with kallisto index file used _only_ in strandedness determination. 
+
+* `--strandedness`  
+	* Default: `null`  
+	* Comment: Library strandedness override. Supported options are 'reverse_stranded' or 'forward_stranded' or 'non_stranded'. This override parameter is only used when the tool `check_strandedness` fails to classify the strandedness of a sample. If `check_strandedness` provides a strand determination, that setting is used.  
 
 * `--xenome_prefix`    
 	* Default:  /projects/compsci/omics_share/human/GRCh38/supporting_files/xenome/trans_human_GRCh38_84_NOD_based_on_mm10_k25`                             

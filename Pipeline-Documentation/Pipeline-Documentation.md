@@ -7,6 +7,7 @@ Currently Supported Workflows:
 
 <details open><summary>NGS-Ops Pipelines:</summary>
 
+1. [Amplicon Sequencing: `amplicon`](Amplicon-Pipeline-ReadMe)  
 1. [ATAC Sequencing: `atac`](ATAC-Pipeline-ReadMe)  
 1. [ChIP Sequencing: `chipseq`](ChIP-Pipeline-ReadMe)  
 1. [RNA sequencing: `rnaseq`](RNA-Pipeline-ReadMe)  

@@ -10,6 +10,8 @@
 
 <details open><summary>NGS-Ops Workflows</summary>
 
+* [Amplicon Sequencing: `amplicon`](Amplicon-Pipeline-ReadMe)  
+
 * [ATAC Sequencing: `atac`](ATAC-Pipeline-ReadMe)  
 
 * [ChIP Sequencing: `chipseq`](ChIP-Pipeline-ReadMe)  
