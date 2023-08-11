@@ -2,12 +2,12 @@
 
 ## Generate-Pseudoreference Pipeline (--workflow generate_pseudoreference)  
 
-    •	Step 1: Convert VCF to VCI (chain file equivalent)  
-    •	Step 2: Path SNPs into reference  
-    •	Step 3: Transform InDELs into patched reference  
-    •	Step 4: Convert the reference GTF to strain specific GTF  
-    •	Step 5: Convert strain specific GTF to database format  
-    •	Step 6a: Extract sequence from strain specific genes in fasta format
+    •   Step 1: Convert VCF to VCI (chain file equivalent)  
+    •   Step 2: Path SNPs into reference  
+    •   Step 3: Transform InDELs into patched reference  
+    •   Step 4: Convert the reference GTF to strain specific GTF  
+    •   Step 5: Convert strain specific GTF to database format  
+    •   Step 6a: Extract sequence from strain specific genes in fasta format
     •   Step 6b: Extract sequence from strain specific transcripts in fasta format
     •   Step 6c: Extract sequence from strain specific exons in fasta format   
 
