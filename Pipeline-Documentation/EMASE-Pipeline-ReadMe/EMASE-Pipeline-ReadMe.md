@@ -32,7 +32,7 @@
 
 * `--concat_lanes`  
     * Default: `false`  
-    * Comment: Options: `false` and `true`. If this boolean is specific, FASTQ files will be concatenated by sample. Used in cases where samples are divided across individual sequencing lanes.  
+    * Comment: Options: `false` and `true`. If this boolean is specified, FASTQ files will be concatenated by sample. Used in cases where samples are divided across individual sequencing lanes.  
 
 * `--concat_sampleID_delim`  
     * Default: `"_"`  

@@ -71,7 +71,7 @@ All runs:
 
 * `--concat_lanes`          
 	* Default: `false`                                                                            
-	* Comment: Options: `false` and `true`. Default: `false`. If this boolean is specific, FASTQ files will be concatenated by sample. Used in cases where samples are divided across individual sequencing lanes.
+	* Comment: Options: `false` and `true`. Default: `false`. If this boolean is specified, FASTQ files will be concatenated by sample. Used in cases where samples are divided across individual sequencing lanes.
 
 * `--csv_input`             
 	* Default: null                                                                               
