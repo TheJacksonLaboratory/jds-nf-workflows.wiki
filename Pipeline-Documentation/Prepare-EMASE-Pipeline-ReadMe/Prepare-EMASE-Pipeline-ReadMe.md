@@ -11,6 +11,10 @@
 	* Default: `/<PATH> `  
 	* Comment: The directory that the saved outputs will be stored.  
 
+* `-w`  
+	* Default: `/<PATH>`  
+	* Comment: The directory that all intermediary files and nextflow processes utilize. This directory can become quite large. This should be a location on /fastscratch or other directory with ample storage.  
+
 * `--genome_file_list`  
     * Default: `/<PATH> OR /<PATH>,/<PATH/,...`  
     * Comment: A comma separated list of FASTA genome file(s) for use hybrid genome construction (e.g., genome1.fa OR genome1.fa,genome2.fa,...). **NOTE: FASTA AND GTF MUST BE IN THE SAME ORDER.**  

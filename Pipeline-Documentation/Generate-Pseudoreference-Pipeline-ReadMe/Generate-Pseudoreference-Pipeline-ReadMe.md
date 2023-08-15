@@ -17,6 +17,10 @@
 	* Default: `/<PATH> `  
 	* Comment: The directory that the saved outputs will be stored.  
 
+* `-w`  
+	* Default: `/<PATH>`  
+	* Comment: The directory that all intermediary files and nextflow processes utilize. This directory can become quite large. This should be a location on /fastscratch or other directory with ample storage.  
+
 * `--snp_vcf`  
     * Default: `/projects/compsci/omics_share/mouse/GRCm39/genome/annotation/snps_indels/rel_2112_v8/mgp_REL2021_snps.vcf.gz`  
     * Comment: VCF containing only SNPs for patching into primary reference fasta.  

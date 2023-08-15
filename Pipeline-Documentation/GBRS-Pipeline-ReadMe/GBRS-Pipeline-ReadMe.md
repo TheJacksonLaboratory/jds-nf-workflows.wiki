@@ -20,6 +20,14 @@
 	* Default: `/<PATH> `  
 	* Comment: The directory that the saved outputs will be stored.  
 
+* `-w`  
+	* Default: `/<PATH>`  
+	* Comment: The directory that all intermediary files and nextflow processes utilize. This directory can become quite large. This should be a location on /fastscratch or other directory with ample storage.  
+
+* `--csv_input`  
+	* Default: `null`  
+	* Comment: Provide a CSV manifest file with the header: "sampleID,lane,fastq_1,fastq_2". See below for an example file. Fastq_2 is optional and used only in PE data. Fastq files can either be absolute paths to local files, or URLs to remote files. If remote URLs are provided, * `--download_data` can be specified.  
+
 * `--sample_folder`  
     * Default: `/<PATH>`  
     * Comment: The path to the folder that contains all the samples to be run by the pipeline. The files in this path can also be symbolic links.  
