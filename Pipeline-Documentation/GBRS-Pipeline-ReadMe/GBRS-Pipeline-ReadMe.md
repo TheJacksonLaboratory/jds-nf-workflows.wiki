@@ -26,7 +26,7 @@
 
 * `--csv_input`  
 	* Default: `null`  
-	* Comment: Provide a CSV manifest file with the header: "sampleID,lane,fastq_1,fastq_2". See below for an example file. Fastq_2 is optional and used only in PE data. Fastq files can either be absolute paths to local files, or URLs to remote files. If remote URLs are provided, * `--download_data` can be specified.  
+	* Comment: Provide a CSV manifest file with the header: "sampleID,sex,generation,lane,fastq_1,fastq_2". See below for an example file. Fastq_2 is optional and used only in PE data. Fastq files can either be absolute paths to local files, or URLs to remote files. If remote URLs are provided, `--download_data` can be specified.  
 
 * `--sample_folder`  
     * Default: `/<PATH>`  
@@ -139,3 +139,33 @@
 # Pipeline Options Outputs
 
 There are no optional outputs for this workflow.  
+
+## CSV Input Sample Sheet
+
+The required input header is: `sampleID,lane,fastq_1,fastq_2`. Samples can be provided either paired or un-paired. 
+
+* The `sampleID` column is a unique identifies for each individual sample, which is associated with other samples based on status and patient ID.  
+* The `lane` column contains lane information for individual samples. If a single sample ID is provided with multiple lanes, the sequences from each lane will be concatenated prior to analysis. 
+* The `fastq_1` and `fastq_2` columns must contain absolute paths or URLs to read 1 and read 2 from an Illumina paired-end sequencing run.   
+
+### Basic examples: 
+
+#### An example PE csv file:
+
+```
+sampleID,sex,generation,lane,fastq_1,fastq_2
+Sample_42,F,42,Lane_1,/path/to/sample_42_001_R1.fastq.gz,/path/to/sample_42_001_R2.fastq.gz
+Sample_42,F,42,Lane_2,/path/to/sample_42_002_R1.fastq.gz,/path/to/sample_42_002_R2.fastq.gz
+Sample_101,M,10,Lane_1,/path/to/sample_101_001_R1.fastq.gz,/path/to/sample_101_001_R2.fastq.gz
+Sample_10191,M,80,Lane_1,/path/to/sample_10191_001_R1.fastq.gz,/path/to/sample_10191_001_R2.fastq.gz
+```
+
+#### An example SE csv file:
+
+```
+sampleID,sex,generation,lane,fastq_1,fastq_2
+Sample_42,F,42,Lane_1,/path/to/sample_42_001_R1.fastq.gz
+Sample_42,F,42,Lane_2,/path/to/sample_42_002_R1.fastq.gz
+Sample_101,M,10,Lane_1,/path/to/sample_101_001_R1.fastq.gz
+Sample_10191,M,80,Lane_1,/path/to/sample_10191_001_R1.fastq.gz
+```

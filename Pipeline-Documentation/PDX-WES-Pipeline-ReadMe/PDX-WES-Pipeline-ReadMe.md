@@ -241,18 +241,18 @@ The required input header is: `sampleID,lane,fastq_1,fastq_2`. Samples can be pr
 
 ```
 sampleID,lane,fastq_1,fastq_2
-Sample_42,Lane_1,/path/to/sample_42_001_R1.fastq.gz,sample_42_001_R2.fastq.gz
-Sample_42,Lane_2,/path/to/sample_42_002_R1.fastq.gz,sample_42_002_R2.fastq.gz
-Sample_101,Lane_1,/path/to/sample_101_001_R1.fastq.gz,sample_101_001_R2.fastq.gz
-Sample_10191,Lane_1,/path/to/sample_10191_001_R1.fastq.gz,sample_10191_001_R2.fastq.gz
+Sample_42,Lane_1,/path/to/sample_42_001_R1.fastq.gz,/path/to/sample_42_001_R2.fastq.gz
+Sample_42,Lane_2,/path/to/sample_42_002_R1.fastq.gz,/path/to/sample_42_002_R2.fastq.gz
+Sample_101,Lane_1,/path/to/sample_101_001_R1.fastq.gz,/path/to/sample_101_001_R2.fastq.gz
+Sample_10191,Lane_1,/path/to/sample_10191_001_R1.fastq.gz,/path/to/sample_10191_001_R2.fastq.gz
 ```
 
 #### An example SE csv file:
 
 ```
 sampleID,lane,fastq_1,fastq_2
-Sample_42,Lane_1,/path/to/sample_42_001_R1.fastq.gz,
-Sample_42,Lane_2,/path/to/sample_42_002_R1.fastq.gz,
-Sample_101,Lane_1,/path/to/sample_101_001_R1.fastq.gz,
-Sample_10191,Lane_1,/path/to/sample_10191_001_R1.fastq.gz,
+Sample_42,Lane_1,/path/to/sample_42_001_R1.fastq.gz
+Sample_42,Lane_2,/path/to/sample_42_002_R1.fastq.gz
+Sample_101,Lane_1,/path/to/sample_101_001_R1.fastq.gz
+Sample_10191,Lane_1,/path/to/sample_10191_001_R1.fastq.gz
 ```
