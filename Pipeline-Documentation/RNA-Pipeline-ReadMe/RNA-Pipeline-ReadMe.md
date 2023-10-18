@@ -13,8 +13,8 @@ If PDX (`--pdx`):
 
     •	Step 1: Jax Trimmer  
     •	Step 2: Xenome human / mouse read disambiguation   
-    •	Step 2: RSEM on human reads  
-	•   Step 3: EBV-associated lymphoma classifier 
+    •	Step 2: RSEM on human reads   
+	•	Step 3: EBV-associated lymphoma classifier 
     •	Step 4: Get Read Group Information for human reads  
     •	Step 5: Picard Alignment Metrics for human reads  
     •	Step 6: Summary Stats for human reads  
@@ -76,7 +76,7 @@ If PDX (`--pdx`):
 
 * `--genome_build`     
 	* Default: `GRCm38`                                                                                                                                     
-	* Comment: Mouse specific. Options: GRCm38 or GRCm39. If gen_org == human, build defaults to GRCm38.
+	* Comment: Mouse specific. Options: GRCm38 or GRCm39. If gen_org == human, build defaults to GRCh38.
 
 * `--pdx`              
 	* Default: `false`                                                                                                                                      
@@ -87,7 +87,7 @@ If PDX (`--pdx`):
 	* Comment: EBV expected gene signatures used in EBV classifier. Only used when '--pdx' is run.  
 
 * `--strandedness_ref` 
-	* Default: `'/projects/compsci/omics_share/human/GRCh38/transcriptome/indices/ensembl/v104/kallisto/kallisto_index'`                                    
+	* Default: `'/projects/compsci/omics_share/mouse/GRCm38/transcriptome/indices/ensembl/v102/kallisto/kallisto_index'`                                    
 	* Comment: Modified kallisto index file used _only_ in strandedness determination.
 
 * `--strandedness_gtf` 

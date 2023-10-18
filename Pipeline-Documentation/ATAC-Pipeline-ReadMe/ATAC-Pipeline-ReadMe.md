@@ -83,7 +83,7 @@ Both:
 
 * `--genome_build`          
 	* Default: `GRCm38`                                                                           
-	* Comment: Mouse specific. Options: GRCm38 or GRCm39. If gen_org == human, build defaults to GRCm38.
+	* Comment: Mouse specific. Options: GRCm38 or GRCm39. If gen_org == human, build defaults to GRCh38.
 
 * `--effective_genome_size` 
 	* Default: `2652783500`                                                                       

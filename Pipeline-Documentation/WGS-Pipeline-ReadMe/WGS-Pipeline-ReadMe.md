@@ -96,7 +96,7 @@ Both Mouse and Human:
 
 * `--genome_build`     
 	* Default: `GRCm38`                                                                                                                      
-	* Comment: Mouse specific. Options: GRCm38 or GRCm39. If gen_org == human, build defaults to GRCm38.
+	* Comment: Mouse specific. Options: GRCm38 or GRCm39. If gen_org == human, build defaults to GRCh38.
 
 * `--ref_fa`           
 	* Default: `'/projects/omics_share/mouse/GRCm38/genome/sequence/ensembl/v102/Mus_musculus.GRCm38.dna.toplevel.fa'`                       
