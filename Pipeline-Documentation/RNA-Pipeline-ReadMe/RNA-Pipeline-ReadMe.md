@@ -2,7 +2,7 @@
 
 ## RNA-Sequencing Pipeline (`--workflow rnaseq`)  
 
-    •	Step 1: Jax Trimmer  
+    •	Step 1: Fastp read quality and adapter trimming   
     •	Step 2: RSEM  
     •	Step 3: Get Read Group Information  
     •	Step 4: Picard Alignment Metrics  
@@ -11,7 +11,7 @@
 
 If PDX (`--pdx`):  
 
-    •	Step 1: Jax Trimmer  
+    •	Step 1: Fastp read quality and adapter trimming   
     •	Step 2: Xenome human / mouse read disambiguation   
     •	Step 2: RSEM on human reads   
 	•	Step 3: EBV-associated lymphoma classifier 
@@ -102,13 +102,13 @@ If PDX (`--pdx`):
 	* Default:  /projects/compsci/omics_share/human/GRCh38/supporting_files/xenome/trans_human_GRCh38_84_NOD_based_on_mm10_k25`                             
 	* Comment: Required when * `--pdx` is specified. Xenome index for deconvolution of human and mouse reads. 
 
-* `--min_pct_hq_reads` 
-	* Default: `'0.0'                                                                                                                                       
-	* Comment: The minimum percent of high-quality reads passing when trimming the fastq files.                                                                                                                    
+* `--quality_phred` 
+	* Default: `15`  
+	* Comment:  The quality value that is required for a base to pass. Default: 15 which is a phred quality score of >=Q15.                                                                                                                      
 
-* `--hq_pct`           
-	* Default: `70`                                                                                                                                         
-	* Comment: Percent of bases in a read that must be of high quality for the read to pass filter 
+* `--unqualified_perc`           
+	* Default: `40`                                                                                                                                         
+	* Comment: Percent of bases that are allowed to be unqualified (0~100). Default: 40 which is 40%. 
 
 * `--rsem_ref_files`   
 	* Default: `/projects/omics_share/mouse/GRCm38/transcriptome/indices/ensembl/v102/bowtie2`                                                              

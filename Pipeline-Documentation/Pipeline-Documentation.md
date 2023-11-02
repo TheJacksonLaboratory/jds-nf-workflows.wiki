@@ -38,7 +38,7 @@ Currently Supported Workflows:
 `ssh login.sumner.jax.org`
 
 2) Connect to a compute node:  
-`srun -p compute -q batch -N 1 -n 1 --mem 2G -t 01:00:00 --pty bash` 
+`srun -p compute -q batch -N 1 -n 1 --mem 2G -t 08:00:00 --pty bash` 
 Note: This instance is only to obtain the pipelines and launch Slurm pipeline jobs. It is not for running pipelines, therefore the request time reservation is only 1 hour.
 
 2)	Clone Repo (or Pull Updated Repo):   
@@ -57,7 +57,7 @@ Where `run.sh` contains:
 #SBATCH --job-name=CS_nextflow_example
 #SBATCH -p compute
 #SBATCH -q batch
-#SBATCH -t 01:00:00
+#SBATCH -t 72:00:00
 #SBATCH --mem=2G
 #SBATCH --ntasks=1
 
@@ -73,8 +73,8 @@ nextflow main.nf \
 --workflow rnaseq \
 --gen_org mouse \
 --sample_folder 'test/rna/mouse' \
---pubdir '/fastscratch/${USER}/outputDir' \
--w '/fastscratch/${USER}/outputDir/work'
+--pubdir '/flashscratch/${USER}/outputDir' \
+-w '/flashscratch/${USER}/outputDir/work'
 ```
 
 **Notes:** 
