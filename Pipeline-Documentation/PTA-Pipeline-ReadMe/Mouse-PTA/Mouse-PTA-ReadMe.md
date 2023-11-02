@@ -42,7 +42,7 @@ For all samples (C57L_J used if unpaired):
 
 (right click and open image in new tab to see larger version)
 
-![](Mouse_PTA-2023-11-02-191711.png)
+[[Mouse_PTA-2023-11-02-191711.png]]
 *right click and open image in new tab to see larger version*
 
 ## Parameters for PTA Pipeline  
