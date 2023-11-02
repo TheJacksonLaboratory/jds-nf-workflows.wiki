@@ -6,10 +6,15 @@
 
 <h2><a href="https://github.com/TheJacksonLaboratory/cs-nf-pipelines/wiki/Pipeline-Documentation">Pipeline Documentation</a></h2>
 
-* [Paired Tumor Analysis](PTA-Pipeline-ReadMe)  
-    * [Overview](PTA-Pipeline-ReadMe#paired-tumor-analysis-pipeline---workflow-pta) 
-    * [Parameters](PTA-Pipeline-ReadMe#parameters-for-pta-pipeline) 
-    * [Default Outputs](PTA-Pipeline-ReadMe#pipeline-default-outputs) 
+* [Paired Tumor Analysis - Human](Human-PTA-ReadMe)  
+    * [Overview](Human-PTA-ReadMe#paired-tumor-analysis-pipeline---workflow-pta) 
+    * [Parameters](Human-PTA-ReadMe#parameters-for-pta-pipeline) 
+    * [Default Outputs](Human-PTA-ReadMe#pipeline-default-outputs) 
+
+* [Paired Tumor Analysis - Mouse](Mouse-PTA-ReadMe)  
+    * [Overview](Mouse-PTA-ReadMe#paired-tumor-analysis-pipeline---workflow-pta) 
+    * [Parameters](Mouse-PTA-ReadMe#parameters-for-pta-pipeline) 
+    * [Default Outputs](Mouse-PTA-ReadMe#pipeline-default-outputs) 
 
 * [Global Pipeline Configurations](Pipeline-Documentation#global-pipeline-configs-nextflowconfig)
 

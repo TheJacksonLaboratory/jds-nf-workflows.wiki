@@ -1,6 +1,6 @@
 # Paired Tumor Analysis (PTA) Documentation
 
-## Paired Tumor Analysis Pipeline (--workflow pta, --gen_org human)
+## Paired Tumor Analysis Pipeline (--workflow pta, --gen_org mouse)
 
 For all input samples: 
 
@@ -37,10 +37,6 @@ For all samples (C57L_J used if unpaired):
     •	SV calls are annotated with CNV regions  
     •	A final filter is applied to CNV annotated SV calls  
     •	MultiQC report generation 
-
-[[Mouse PTA-2023-11-02-191711.png]]
-
-(right click and open image in new tab to see larger version)
 
 [[Mouse_PTA-2023-11-02-191711.png]]
 *right click and open image in new tab to see larger version*
