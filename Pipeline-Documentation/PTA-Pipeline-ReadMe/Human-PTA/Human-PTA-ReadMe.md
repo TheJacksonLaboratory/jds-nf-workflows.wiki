@@ -43,10 +43,8 @@ For all samples (NA12878 used if unpaired):
     •	A final filter is applied to CNV annotated SV calls  
     •	MultiQC report generation 
 
-[[Mouse PTA-2023-11-02-193914.png]]
+[[mermaid-diagram-2023-11-02-155515.png]]
 *right click and open image in new tab to see larger version*
-
-## Parameters for PTA Pipeline  
 
 * `--pubdir` 
 	* Default: `/<PATH>` 

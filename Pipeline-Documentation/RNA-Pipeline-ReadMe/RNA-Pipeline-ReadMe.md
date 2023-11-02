@@ -24,6 +24,11 @@ If PDX (`--pdx`):
     •	Step 5: Summary Stats for mouse reads  
     •	Step 7: MultiQC report generation 
 
+## RNA - PDX Flowchart
+
+[[mermaid-diagram-2023-11-02-155724.png]]
+*right click and open image in new tab to see larger version*
+
 ## Parameters for RNA-seq Pipeline
 
 * `--pubdir`           

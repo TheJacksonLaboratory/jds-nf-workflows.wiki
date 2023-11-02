@@ -38,7 +38,7 @@ For all samples (C57L_J used if unpaired):
     •	A final filter is applied to CNV annotated SV calls  
     •	MultiQC report generation 
 
-[[Mouse_PTA-2023-11-02-191711.png]]
+[[mermaid-diagram-2023-11-02-155607.png]]
 *right click and open image in new tab to see larger version*
 
 ## Parameters for PTA Pipeline  

@@ -13,6 +13,9 @@
     •	Step 10: Picard Collect HS Metrics  
     •	Step 11: MultiQC report generation  
 
+[[mermaid-diagram-2023-11-02-155847.png]]
+*right click and open image in new tab to see larger version*
+
 ## Parameters for PDX WES Pipeline  
 
 * `--pubdir`           

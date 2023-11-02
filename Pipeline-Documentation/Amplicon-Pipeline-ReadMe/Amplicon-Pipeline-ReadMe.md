@@ -15,8 +15,11 @@
 	•	Step 9: Generate fingerprint report
 	•	Step 10: MultiQC
 
-## Parameters for Amplicon Pipeline  
+[[mermaid-diagram-2023-11-02-155226.png]]
+*right click and open image in new tab to see larger version*
 
+
+## Parameters for Amplicon Pipeline  
 
 * `--pubdir`  
 	* Default: `/<PATH> `  
