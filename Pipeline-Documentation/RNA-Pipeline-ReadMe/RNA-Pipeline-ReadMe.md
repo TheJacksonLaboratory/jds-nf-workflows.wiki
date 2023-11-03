@@ -109,7 +109,7 @@ flowchart TD
     p19 --> o10
     end
 
-classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px
+classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
 
 style top stroke:#333,stroke-width:2px
 style human stroke:#333,stroke-width:2px

@@ -113,7 +113,7 @@ flowchart TD
     p33 --> o7
     end
 
-classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px
+classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
 style alignment stroke:#333,stroke-width:2px
 style calling stroke:#333,stroke-width:2px
 style qc stroke:#333,stroke-width:2px

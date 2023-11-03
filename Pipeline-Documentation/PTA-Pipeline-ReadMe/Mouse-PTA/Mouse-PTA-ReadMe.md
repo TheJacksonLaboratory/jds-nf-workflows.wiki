@@ -350,7 +350,7 @@ flowchart TD
     end
 
 
-classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px
+classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
 
 style tumor stroke:#333,stroke-width:2px
 style normal stroke:#333,stroke-width:2px
