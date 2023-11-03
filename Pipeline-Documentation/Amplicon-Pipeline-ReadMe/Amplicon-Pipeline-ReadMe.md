@@ -18,8 +18,6 @@
 [[mermaid-diagram.png]]
 *right click and open image in new tab to see larger version*
 
-Confused
-
 ## Parameters for Amplicon Pipeline  
 
 * `--pubdir`  
@@ -202,7 +200,7 @@ Sample_10191,Lane_1,/path/to/sample_10191_001_R1.fastq.gz
 ```
 
 
-
+```mermaid
 flowchart TD
     p0((Sample))
     p1[CUTADAPT]
@@ -268,3 +266,4 @@ classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px
 style alignment stroke:#333,stroke-width:2px
 style calling stroke:#333,stroke-width:2px
 style qc stroke:#333,stroke-width:2px
+```
