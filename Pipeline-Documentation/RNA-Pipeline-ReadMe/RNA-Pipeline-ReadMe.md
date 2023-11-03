@@ -26,7 +26,7 @@ If PDX (`--pdx`):
 
 ## RNA - PDX Flowchart
 
-[[mermaid-diagram-2023-11-02-155724.png]]
+[[mermaid-diagram-pdx.png]]
 *right click and open image in new tab to see larger version*
 
 ## Parameters for RNA-seq Pipeline

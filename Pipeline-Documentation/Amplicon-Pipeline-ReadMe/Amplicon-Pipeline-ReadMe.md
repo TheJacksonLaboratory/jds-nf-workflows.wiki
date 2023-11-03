@@ -15,7 +15,7 @@
 	•	Step 9: Generate fingerprint report
 	•	Step 10: MultiQC
 
-[[mermaid-diagram-2023-11-02-155226.png]]
+[[mermaid-diagram.png]]
 *right click and open image in new tab to see larger version*
 
 

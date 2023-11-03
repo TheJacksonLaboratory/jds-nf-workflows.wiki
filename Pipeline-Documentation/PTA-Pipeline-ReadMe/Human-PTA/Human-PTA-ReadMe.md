@@ -43,7 +43,7 @@ For all samples (NA12878 used if unpaired):
     •	A final filter is applied to CNV annotated SV calls  
     •	MultiQC report generation 
 
-[[mermaid-diagram-2023-11-02-155515.png]]
+[[mermaid-diagram.png]]
 *right click and open image in new tab to see larger version*
 
 * `--pubdir` 
