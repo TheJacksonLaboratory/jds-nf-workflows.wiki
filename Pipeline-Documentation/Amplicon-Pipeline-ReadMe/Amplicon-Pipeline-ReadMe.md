@@ -10,14 +10,15 @@
 	•	Step 4: Calculate target coverage   
 	•	Step 5: Base recalibration  
 	•	Step 6: Apply base recalibration  
-	•	Step 7: Call variants with GATK Haplotypecaller
+	•	Step 7: Call variants with GATK Haplotypecaller  
 	•	Step 8: Annotate with dbSNP information  
-	•	Step 9: Generate fingerprint report
-	•	Step 10: MultiQC
+	•	Step 9: Generate fingerprint report  
+	•	Step 10: MultiQC  
 
 [[mermaid-diagram.png]]
 *right click and open image in new tab to see larger version*
 
+Confused
 
 ## Parameters for Amplicon Pipeline  
 
