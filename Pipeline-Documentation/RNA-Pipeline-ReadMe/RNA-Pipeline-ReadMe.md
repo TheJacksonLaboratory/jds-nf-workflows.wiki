@@ -24,12 +24,74 @@ If PDX (`--pdx`):
     •	Step 5: Summary Stats for mouse reads  
     •	Step 7: MultiQC report generation 
 
+## RNA - Flowchart
+
+```mermaid
+flowchart TD
+    p0((Sample))
+    p1[FASTP]
+    p2[GET_READ_LENGTH]
+    p3[FASTQC]
+    p4[CHECK_STRANDEDNESS]
+    j1((Library\nInformation))
+    p6[RSEM_ALIGNMENT_EXPRESSION]
+    o1([Gene Counts]):::output
+    o2([Isoform Counts]):::output
+    o3([Genome BAM]):::output
+    o4([Isoform BAM]):::output
+    p8[READ_GROUPS]
+    p9[PICARD_ADDORREPLACEREADGROUPS]
+    p10[PICARD_REORDERSAM]
+    p11[PICARD_SORTSAM]
+    p12[PICARD_COLLECTRNASEQMETRICS]
+
+    p19[MULTIQC]
+    o10([MultiQC Report]):::output
+    p0 -->|Raw Reads| p1
+    subgraph top [  ]
+    p1 --> p2
+    p1 --> p4
+    p2 --> j1
+    p4 --> j1
+    end
+    j1 --> p6
+
+    subgraph human [  ]
+
+    p6 --> o1
+    p6 --> o2
+    p6 --> o3
+    p6 --> o4
+    o3 --> p8
+    p8 --> p9
+    p9 --> p10
+    p10 --> p11
+    end
+    
+    
+    subgraph qc [   ]
+    p1 --> p3
+    p11 --> p12
+    p3 --> p19
+    p6 --> p19
+    p12 --> p19
+    p19 --> o10
+    end
+
+classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px
+
+style top stroke:#333,stroke-width:2px
+style human stroke:#333,stroke-width:2px
+style qc stroke:#333,stroke-width:2px
+```
+
+
 ## RNA - PDX Flowchart
 
 ```mermaid
 flowchart TD
     p0((Sample))
-    p1[JAX_TRIMMER]
+    p1[FASTP]
     p2[GET_READ_LENGTH]
     p3[FASTQC]
     p4[CHECK_STRANDEDNESS]
@@ -103,6 +165,7 @@ flowchart TD
     p5 --> p19
     p3 --> p19
     p6 --> p19
+	p11 --> p12
     p12 --> p19
     p13 --> p19
     p18 --> p19

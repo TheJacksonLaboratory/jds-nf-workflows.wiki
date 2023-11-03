@@ -56,7 +56,7 @@ flowchart TD
 
     subgraph tumor [  ]
 
-        t02[JAX_TRIMMER]
+        t02[FASTP]
         opt1[XENOME_CLASSIFY]
 
         %% p04[READ_GROUPS]

@@ -50,7 +50,7 @@ flowchart TD
 
 
     subgraph tumor [  ]
-        t02[JAX_TRIMMER]
+        t02[FASTP]
         t03[BWA_MEM]
         t04[PICARD_SORTSAM]
         t05[PICARD_MARKDUPLICATES]
