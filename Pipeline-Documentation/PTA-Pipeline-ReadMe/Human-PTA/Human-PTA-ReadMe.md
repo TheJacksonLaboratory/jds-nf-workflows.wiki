@@ -43,8 +43,378 @@ For all samples (NA12878 used if unpaired):
     •	A final filter is applied to CNV annotated SV calls  
     •	MultiQC report generation 
 
-[[mermaid-diagram.png]]
-*right click and open image in new tab to see larger version*
+```mermaid
+flowchart TD
+    p00((CSV Sample Sheet))
+    p01[PARSE_SAMPLE_SHEET:CONCATENATE_READS]
+    p00 --> p01
+    p01 --> |Tumor Sample| t02
+    p01 --> |"`Normal Sample:
+               **If Normal Sample 
+               Provided**`"| n02
+
+
+    subgraph tumor [  ]
+
+        t02[JAX_TRIMMER]
+        opt1[XENOME_CLASSIFY]
+
+        %% p04[READ_GROUPS]
+        t05[BWA_MEM]
+        t06[PICARD_SORTSAM]
+        t07[SHORT_ALIGNMENT_MARKING]
+        t08[PICARD_CLEANSAM]
+        t09[PICARD_FIX_MATE_INFORMATION]
+        t10[PICARD_MARKDUPLICATES]
+        t11[GATK_BASERECALIBRATOR]
+        t12[GATK_APPLYBQSR]
+        %% t16[GATK_GETSAMPLENAME_TUMOR]
+        t01([Tumor Genomic Bam]):::output
+
+        t02 -..-> |PDX Sample| opt1
+
+        t02 --> |Human Sample| t05
+        opt1 -..-> |Human Reads| t05
+        t05 --> t06
+        t06 --> t07
+        t07 --> t08
+        t08 --> t09
+        t09 --> t10
+        t10 --> t11
+        t11 --> t12
+        t12 --> t01
+        
+    end
+
+    subgraph normal [  ]
+        n02[JAX_TRIMMER]
+        %% p04[READ_GROUPS]
+        n05[BWA_MEM]
+        n06[PICARD_SORTSAM]
+        n07[SHORT_ALIGNMENT_MARKING]
+        n08[PICARD_CLEANSAM]
+        n09[PICARD_FIX_MATE_INFORMATION]
+        n10[PICARD_MARKDUPLICATES]
+        n11[GATK_BASERECALIBRATOR]
+        n12[GATK_APPLYBQSR]
+        %% n15[GATK_GETSAMPLENAME_NORMAL]
+        n01([Normal Genomic Bam]):::output
+
+        n02 --> n05
+        n05 --> n06
+        n06 --> n07
+        n07 --> n08
+        n08 --> n09
+        n09 --> n10
+        n10 --> n11
+        n11 --> n12
+        n12 --> n01
+    end
+
+    subgraph germline [  ]
+        n01 -..-> |If Normal\nSample Provided|p20
+        p20[GATK_HAPLOTYPECALLER_SV_GERMLINE]
+        p21[GATK_SORTVCF_GERMLINE]
+        p22[GATK_GENOTYPE_GVCF]
+        p23[GATK_CNNSCORE_VARIANTS]
+        p24[GATK_SORTVCF_GENOTYPE]
+        p25[GATK_FILTER_VARIANT_TRANCHES]
+
+        p26[GATK_VARIANTFILTRATION_AF]
+        p27[BCFTOOLS_GERMLINE_FILTER]
+        %% p28[BCFTOOLS_SPLITMULTIALLELIC_REGIONS]
+        %% p29[VEP_GERMLINE]
+        %% p30[BCFTOOLS_REMOVESPANNING]
+        %% p31[COSMIC_ANNOTATION]
+        %% p32[COSMIC_CANCER_RESISTANCE_MUTATION_GERMLINE]
+        %% p33[SNPSIFT_ANNOTATE_DBSNP_GERMLINE]
+        %% p34[GERMLINE_VCF_FINALIZATION]
+        annot_summary1{{Germline Annotation via VEP and COSMIC\nSteps truncated for figure clarity}}
+
+        o3([Germline Variants]):::output
+        o4([Annotated Germline Variants]):::output
+
+        p20 --> p21
+        p21 --> p22
+        p22 --> p23
+        p23 --> p24
+        p24 --> p25
+        p25 --> p26
+        p26 --> p27
+        p27 --> o3
+        o3 --> annot_summary1
+        subgraph germline_annot [  ]
+            %% p27 --> p28
+            %% p28 --> p29
+            %% p29 --> p30
+            %% p30 --> p31
+            %% p31 --> p32 
+            %% p32 --> p33 
+            %% p33 --> p34
+            %% p34 --> o4
+            annot_summary1 --> o4
+        end
+    end
+
+
+
+    n01 -..-> |If Normal\nSample Provided| m1
+    altBAM -..-> |If No Normal\nSample Provided| m1
+    t01 --> m1
+    altBAM[(NA12878\nBAM)]
+    m1 --> p35
+    m1 --> p39
+    m1 --> p41 
+    m1 --> p42
+    m1 --> p43 
+    %% m1 --> p52 
+    %% m1 --> p53 
+    m1 --> summary1
+    m1((Join:\nTumor & Normal))
+    %% m1 -..-> |If Normal\nSample Provided| p17
+    %% m1 -..-> |If Normal\nSample Provided| p18
+    m1 -..-> |If Normal\nSample Provided| summary2
+
+    subgraph conpair [  ]
+
+        %% p17[CONPAIR_NORMAL_PILEUP]
+        %% p18[CONPAIR_TUMOR_PILEUP]
+        summary2{{CONPAIR: Tumore and Normal Pileups}}
+        p19[CONPAIR]
+        o2([Conpair sample contam. results]):::output
+
+        %% p17 --> p19
+        %% p18 --> p19
+        summary2 --> p19
+        p19 --> o2
+    end
+
+
+    subgraph somatic_variant [  ]
+
+        p35[GATK_MUTECT2]
+        p36[GATK_SORTVCF_MUTECT]
+        p37[GATK_MERGEMUTECTSTATS]
+        p38[GATK_FILTERMUECTCALLS]
+        o5([Mutect2 SNV Calls]):::output
+
+        p39[LANCET]
+        p40[GATK_SORTVCF_LANCET]
+        o6([Lancet SNV Calls]):::output
+
+        p41[MANTA]
+        o7([Manta SV and SNV Calls]):::output
+
+        p42[STRELKA2]
+        o8([Strelka2 SNV Calls]):::output
+
+        p43[GRIDSS_PREPROCESS]
+        p44[GRIDSS_ASSEMBLE]
+        p45[GRIDSS_CALLING]
+        p46[GRIDSS_CHROM_FILTER]
+        p47[GRIPSS_SOMATIC_FILTER]
+        o9([Gridss SNV Calls]):::output
+
+        %% p48[SAMTOOLS_STATS_INSERTSIZE_NORMAL]
+        %% p49[SAMTOOLS_STATS_INSERTSIZE_TUMOR]
+        %% p50[SAMTOOLS_FILTER_UNIQUE_NORMAL]
+        %% p51[SAMTOOLS_FILTER_UNIQUE_TUMOR]
+        %% p52[BICSEQ2_NORMALIZE_NORMAL]
+        %% p53[BICSEQ2_NORMALIZE_TUMOR]
+        summary1{{BICSEQ2\nPreprocessing Steps Truncated for Clarity}}
+        p54[BICSEQ2_SEG]
+        p55[BICSEQ2_SEG_UNPAIRED]
+        o10([BICSEQ2 CNV Calls]):::output
+
+        p35 --> p36
+        p36 --> p37 
+        p37 --> p38
+        p38 --> o5
+        
+        p39 --> p40 
+        p40 --> o6
+
+        p41 --> o7
+
+        o7 --> p42
+        p42 --> o8
+
+        p43 --> p44
+        p44 --> p45 
+        p45 --> p46 
+        p46 --> p47
+        p47 --> o9
+
+        summary1 --> p54 
+        summary1 -..-> |If No Normal\nSample Provided| p55
+
+        p54 --> o10
+        p55 --> o10
+
+        note1{{Merge prep.\nSteps truncated}}
+        note2{{Merge prep.\nSteps truncated}}
+        note3{{Merge prep.\nSteps truncated}}
+        notea4{{Merge prep.\nSteps truncated}}
+        %% p57[RENAME_METADATA]
+        %% p58[MERGE_PREP]
+        %% p59[RENAME_VCF]
+        %% p60[COMPRESS_INDEX_VCF]
+        %% p61[BCFTOOLS_SPLITMULTIALLELIC]
+        %% p62[SPLIT_MNV]
+        %% p63[GATK_SORTVCF_TOOLS]
+
+        o5 --> note1
+        o6 --> note2
+        o7 --> notea4
+        o8 --> note3
+
+    end
+    
+
+    note1 --> p64
+    note2 --> p64
+    note3 --> p64
+    notea4 --> p64
+    p64[BCFTOOLS_MERGECALLERS]
+    %% p65[COMPRESS_INDEX_VCF_ALL_CALLERS]
+    p64 --> note4
+    subgraph lancet_confirm [  ]
+
+        %% NOTE: There are many lancet confirm steps. First prep, then confirm, then re-merge.  
+        %% p66[BEDTOOLS_STARTCANDIDATES]
+        %% p67[GET_CANDIDATES]
+        %% p68[COMPRESS_INDEX_VCF_REGION]
+        %% p69[VCF_TO_BED]
+        %% p70[LANCET_CONFIRM]
+        %% p71[COMPRESS_INDEX_VCF_REGION_LANCET]
+        %% p72[BCFTOOLS_INTERSECTVCFS]
+        %% p73[RENAME_METADATA_LANCET]
+        %% p74[MERGE_PREP_LANCET]
+        %% p75[RENAME_VCF_LANCET]
+        %% p76[COMPRESS_INDEX_VCF_LANCET]
+        %% p77[BCFTOOLS_SPLITMULTIALLELIC_LANCET]
+        %% p78[SPLIT_MNV_LANCET]
+        %% p79[REMOVE_CONTIG]
+        %% p80[GATK_SORTVCF_TOOLS_LANCET]
+        %% p81[BCFTOOLS_MERGECALLERS_FINAL]
+        %% p82[COMPRESS_INDEX_VCF_MERGED]
+        %% p83[MERGE_COLUMNS]
+        %% p84[ADD_NYGC_ALLELE_COUNTS]
+        %% p85[ADD_FINAL_ALLELE_COUNTS]
+        %% p86[FILTER_PON]
+        %% p87[FILTER_VCF]
+        %% p88[SNV_TO_MNV_FINAL_FILTER]
+        %% p89[GATK_SORTVCF_SOMATIC]
+        %% p90[REORDER_VCF_COLUMNS]
+        %% p91[COMPRESS_INDEX_MERGED_VCF]
+        note0[[The steps in this subgraph are truncated for clarity]]
+        note4{{Extract non exonic variant calls}}
+        note5{{Confirm non exonic variant calls with Lancet}}
+        note6{{Merge Lancet confirmed to exonic calls}}
+       
+        note4 --> note5
+        note5 --> note6
+        %% note6 --> note7
+    end
+
+    subgraph snv_annotate [  ]
+        p92[VEP_SOMATIC]
+        p93[COSMIC_ANNOTATION_SOMATIC]
+        p94[COSMIC_CANCER_RESISTANCE_MUTATION_SOMATIC]
+        p95[SNPSIFT_ANNOTATE_DBSNP_SOMATIC]
+        p96[SOMATIC_VCF_FINALIZATION]
+        o11([Annotated filtered\nSomatic SNV and InDELs Calls]):::output
+
+        %% p105[:FILTER_BEDPE]
+        %% p106[:FILTER_BEDPE_SUPPLEMENTAL]
+        note6 --> p92
+        p92 --> p93 
+        p93 --> p94 
+        p94 --> p95 
+        p95 --> p96
+        p96 --> o11
+        %% note2{{}}
+        
+    end
+
+    subgraph cnv_sv_annotate [  ]
+        o10 --> p97
+        p97[ANNOTATE_BICSEQ2_CNV]
+        o12([Annotated CNV Regions])
+        o7 --> p98 
+        o9 --> p98 
+        p98[MERGE_SV]
+        p99[ANNOTATE_SV]
+        p100[ANNOTATE_SV_SUPPLEMENTAL]
+        p101[ANNOTATE_GENES_SV]
+        p102[ANNOTATE_GENES_SV_SUPPLEMENTAL]
+
+        p103[ANNOTATE_SV_WITH_CNV]
+        p104[ANNOTATE_SV_WITH_CNV_SUPPLEMENTAL]
+        o13([Annotated SV Calls])
+        o14([Annotated SV])
+
+        p97 --> o12
+
+        p98 --> p99
+        p99 --> p100
+        p100 --> p101
+        p101 --> p102
+        p102 --> o13
+
+        p102 --> p103
+        p97 --> p103
+        p103 --> p104
+        p104 --> o14
+    end
+
+    o11 ~~~ note42
+
+    subgraph qc [  ]
+        temp0((Fastq Files\nFrom Above))
+        temp1((Genomic BAMs\nFrom Above))
+        temp2((Logs from:\nBWA\nTrimming\nMark Duplicates))
+        p03[FASTQC]
+        p13[PICARD_COLLECTALIGNMENTSUMMARYMETRICS]
+        p14[PICARD_COLLECTWGSMETRICS]
+        p142[MULTIQC]
+        o15([MultQC Report]):::output
+        note42[[For clarity\nQC steps not connected to main graph]]
+        temp0 --> p03
+        temp1 --> p13
+        temp1 --> p14
+        temp2 --> p142
+        p03 --> p142
+        p13 --> p142
+        p14 --> p142
+        p142 --> o15
+        %% n02 --> p03
+        %% t02 --> p03
+        %% to1 --> p13
+        %% to1 --> p14
+        %% no1 --> p13
+        %% no1 --> p14
+    end
+
+subgraph msi [  ]
+    t01 -->  p56[MSISENSOR2_MSI] -->  msi_output([MSI Status])
+end
+
+
+classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px
+
+style tumor stroke:#333,stroke-width:2px
+style normal stroke:#333,stroke-width:2px
+style germline stroke:#333,stroke-width:2px
+style conpair stroke:#333,stroke-width:2px
+style somatic_variant stroke:#333,stroke-width:2px
+style lancet_confirm stroke:#333,stroke-width:2px
+style snv_annotate stroke:#333,stroke-width:2px
+style cnv_sv_annotate stroke:#333,stroke-width:2px
+style msi stroke:#333,stroke-width:2px
+style qc stroke:#333,stroke-width:2px
+```
+
 
 * `--pubdir` 
 	* Default: `/<PATH>` 

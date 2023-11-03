@@ -26,8 +26,97 @@ If PDX (`--pdx`):
 
 ## RNA - PDX Flowchart
 
-[[mermaid-diagram-pdx.png]]
-*right click and open image in new tab to see larger version*
+```mermaid
+flowchart TD
+    p0((Sample))
+    p1[JAX_TRIMMER]
+    p2[GET_READ_LENGTH]
+    p3[FASTQC]
+    p4[CHECK_STRANDEDNESS]
+    j1((Library\nInformation))
+    p5[XENOME_CLASSIFY]
+    p6[RSEM_ALIGNMENT_EXPRESSION_HUMAN]
+    o1([Human Gene Counts]):::output
+    o2([Human Isoform Counts]):::output
+    o3([Human Genome BAM]):::output
+    o4([Human Isoform BAM]):::output
+    p7[LYMPHOMA_CLASSIFIER]
+    o5([EBV Classifier Score]):::output
+    p8[READ_GROUPS_HUMAN]
+    p9[PICARD_ADDORREPLACEREADGROUPS_HUMAN]
+    p10[PICARD_REORDERSAM_HUMAN]
+    p11[PICARD_SORTSAM_HUMAN]
+    p12[PICARD_COLLECTRNASEQMETRICS_HUMAN]
+    p13[RSEM_ALIGNMENT_EXPRESSION_MOUSE]
+    o6([Mouse Gene Counts]):::output
+    o7([Mouse Isoform Counts]):::output
+    o8([Mouse Genome BAM]):::output
+    o9([Mouse Isoform BAM]):::output
+    p14[READ_GROUPS_MOUSE]
+    p15[PICARD_ADDORREPLACEREADGROUPS_MOUSE]
+    p16[PICARD_REORDERSAM_MOUSE]
+    p17[PICARD_SORTSAM_MOUSE]
+    p18[PICARD_COLLECTRNASEQMETRICS_MOUSE]
+
+    p19[MULTIQC]
+    o10([MultiQC Report]):::output
+    p0 -->|Raw Reads| p1
+    subgraph top [  ]
+    p1 --> p2
+    p1 --> p4
+    p1 --> p5
+    p2 --> j1
+    p4 --> j1
+    end
+    j1 --> p6
+
+    subgraph human [  ]
+    p5 -- "Xenome:\nHuman Reads" --> p6
+    p6 --> o1
+    p6 --> o2
+    p6 --> o3
+    p6 --> o4
+    o1 --> p7
+    p7 --> o5
+    o3 --> p8
+    p8 --> p9
+    p9 --> p10
+    p10 --> p11
+
+    end
+    p5 -- "Xenome:\nMouse Reads" --> p13
+    subgraph mouse [  ]
+    j1 --> p13
+    p13 --> o6
+    p13 --> o7
+    p13 --> o8
+    p13 --> o9
+    o8 --> p14
+    p14 --> p15
+    p15 --> p16
+    p16 --> p17
+
+    end
+    subgraph qc [   ]
+    p17 --> p18
+    p1 --> p3
+    p5 --> p19
+    p3 --> p19
+    p6 --> p19
+    p12 --> p19
+    p13 --> p19
+    p18 --> p19
+    p19 --> o10
+    end
+
+classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px
+
+style top stroke:#333,stroke-width:2px
+style human stroke:#333,stroke-width:2px
+style mouse stroke:#333,stroke-width:2px
+style qc stroke:#333,stroke-width:2px
+```
+
 
 ## Parameters for RNA-seq Pipeline
 
