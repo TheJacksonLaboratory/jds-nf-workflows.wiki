@@ -199,3 +199,71 @@ Sample_42,Lane_2,/path/to/sample_42_002_R1.fastq.gz
 Sample_101,Lane_1,/path/to/sample_101_001_R1.fastq.gz
 Sample_10191,Lane_1,/path/to/sample_10191_001_R1.fastq.gz
 ```
+
+
+
+flowchart TD
+    p0((Sample))
+    p1[CUTADAPT]
+    p2[FASTQC]
+    %% p3[READ_GROUPS]
+    p4[BWA_MEM]
+    p5[SAMTOOLS_SORT_PRIMERCLIP]
+    p6[PRIMERCLIP]
+    p7[SAMTOOLS_SORT_CALLING]
+    o1([Genomic BAM]):::output
+    p8[PICARD_COLLECTTARGETPCRMETRICS]
+    p9[TARGET_COVERAGE_METRICS]
+    p10[GATK_BASERECALIBRATOR]
+    p11[GATK_APPLYBQSR]
+    p12[GATK_HAPLOTYPECALLER]
+    o2([Raw Variant Calls]):::output
+    p13[SNPSIFT_ANNOTATE]
+    o3([Annotated Variant Calls]):::output
+    p14[GENERATE_FINGERPRINT_REPORT]
+    o4([Fingerprint Genotype Report]):::output
+    o5([Off Panel Variant Calls]):::output
+    p15[MULTIQC]
+    o6([MutliQC Report]):::output
+    p0 --> |Raw Reads| p1
+    subgraph alignment [  ]
+
+    %% p1 --> p3
+    p1 --> p4
+    %% p3 --> p4
+    p4 --> p5
+    p5 --> p6
+    p6 --> p7
+ 
+
+    p7 --> p10
+    p10 --> p11
+    p11 --> o1
+    end
+    subgraph calling [  ]
+    o1 --> p12
+    p12 --> o2
+    o2 --> p13
+    p13 --> o3
+    o3 --> p14
+    p14 --> o4
+    p14 --> o5
+    end
+    subgraph qc [  ]
+    p1 --> p2
+    o1 --> p8
+    o1 --> p9
+    p1 --> p15
+    p2 --> p15
+    p6 --> p15
+    p8 --> p15
+    p9 --> p15
+    p10 --> p15
+    p15 --> o6
+    end
+
+classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px
+
+style alignment stroke:#333,stroke-width:2px
+style calling stroke:#333,stroke-width:2px
+style qc stroke:#333,stroke-width:2px
