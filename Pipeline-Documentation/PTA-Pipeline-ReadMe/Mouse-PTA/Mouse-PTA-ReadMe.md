@@ -65,7 +65,7 @@ flowchart TD
     end
 
     subgraph normal [  ]
-        n02[JAX_TRIMMER]
+        n02[FASTP]
         n03[BWA_MEM]
         n04[PICARD_SORTSAM]
         n05[PICARD_MARKDUPLICATES]
