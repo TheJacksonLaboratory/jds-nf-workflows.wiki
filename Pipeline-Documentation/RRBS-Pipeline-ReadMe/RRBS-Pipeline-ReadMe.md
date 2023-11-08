@@ -10,6 +10,53 @@
     •	Step 6: Bismark methylation extraction   
     •	Step 7: MultiQC report generation   
 
+## RRBS Flowchart 
+
+```mermaid
+flowchart TD
+	p1((Sample))
+    p2[FASTQC]
+    p3[TRIM_GALORE]
+    p4[BISMARK_ALIGNMENT]
+    p5[SAMTOOLS_SORT]
+    p6[SAMTOOLS_INDEX]
+    p7[BISMARK_DEDUPLICATION]
+    p8[BISMARK_METHYLATION_EXTRACTION]
+    p9[MULTIQC]
+    o1([Genomic BAM]):::output
+    o2([Bismark Output]):::output
+    o3([MultiQC Report]):::output
+
+    p1 --> |Raw Reads| p2
+    p1 --> |Raw Reads| p3
+    subgraph calling [  ]
+
+        p3 --> p4
+        p4 --> p5
+        p5 --> p6
+        p6 --> o1
+        o1 -..-> |Deduplication used | p7
+        p7 -..->  |Deduplication used | p8
+        o1 --> |No deduplication used: Default| p8
+        p8 --> o2
+    end
+
+    subgraph qc [  ]
+    p2 --> p9
+    p3 --> p9
+    p4 --> p9
+    p7 -..-> p9
+    p8 --> p9
+    p9 --> o3
+    end
+
+style qc stroke:#333,stroke-width:2px
+style calling stroke:#333,stroke-width:2px
+
+classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
+```
+
+
 ## Parameters for RRBS Pipeline  
 
 * `--pubdir`             

@@ -30,8 +30,238 @@ Both:
     •	Step 12: Calculate fraction of reads in peak, peak depths, and final QC metrics.
     •	Step 13: MultiQC report generation    
 
-## Parameters for ATAC Pipeline  
+## ATAC - Mouse Flowchart
 
+```mermaid
+flowchart TD
+	p1((Sample))
+
+    p2[CUTADAPT]
+    p3[FASTQC]
+    p4[ALIGN_TRIMMED_FASTQ]
+
+    p5[SORT_ALIGN_TRIM]
+    p6[PICARD_MARKDUPLICATES]
+
+    p7[REMOVE_DUPLICATE_READS]
+
+    p8[CALC_MTDNA_FILTER_CHRM]
+
+    p9[FILTER_REMOVE_MULTI_SHIFT]
+    p10[FILTER_REMOVE_MULTI_SIEVE]
+
+    p11[SORT_SHIFTED_BAM]
+    p12[CHAIN_CONVERT]
+
+    p13[SORT_LIFTOVER_BAM]
+    p14[CHAIN_EXTRACT_BADREADS]
+
+    p15[CHAIN_BAD2UNIQ_READS]
+
+    p16[CHAIN_FILTER_READS]
+
+    p17[CHAIN_SORT_FIXMATE_BAM]
+    p18[NON_CHAIN_REINDEX]
+
+    p19[PEAK_CALLING]
+
+    p20[BAM_COVERAGE_BIGWIG]
+
+    p21[FRIP_READS_IN_PEAKS]
+
+    p22[FINAL_CALC_FRIP]
+    p23[PEAK_COVERAGE]
+
+    p24[FEATURE_COUNTS]
+    p25[FEATURE_COUNT2BED]
+
+    p26[PARSE_FRAGMENT_LENGTH]
+    o27([Fragment Length Plot]):::output
+
+    p28[SORT_MARK_DUP_BAM]
+    p29[CALC_PBC_METRICS]
+
+    p30[MULTIQC]
+ 
+    o1([Genomic BAM]):::output
+    o2([Peak Coverage in BigWig]):::output
+    o3([Peak Files]):::output
+    o4([Count Matrix]):::output
+    o5([Count Matrix in Bed format]):::output
+    o6([MultiQC Report]):::output
+
+    p1 --> p2
+
+    subgraph alignment [  ]
+    p2 --> p4
+    p4 --> p5
+    p5 --> p6
+    p6 --> p7 
+    p7 --> p9
+    p9 --> p10
+    p10 --> p11
+
+    end
+
+    subgraph chain_convert [  ]
+    p11 -..-> |Non-B6 sample| p12
+    p12 --> p13
+    p13 --> p14
+    p14 --> p15
+    p15 --> p16
+    p16 --> p17
+    end
+
+    p11 --> |B6 Samples| p18
+
+    p17 -..-> o1
+    p18 --> o1
+    o1 --> p19
+    o1 --> p20
+    o1 --> p21
+
+
+    subgraph bigwig [  ]
+    p20 --> o2
+    end
+
+    subgraph calling [   ]
+    p19 --> o3
+    p19 --> p23
+    p23 --> p24
+    p24 --> o4
+    p24 --> p25
+    p25 --> o5
+    end
+
+
+    subgraph qc [  ]
+    p2 --> p3
+    p7 --> p8
+    p21 --> p22
+    p9 --> p26
+    p26 --> o27
+    p6 --> p28
+    p28 --> p29
+    p3 --> p30
+    p8 --> p30
+    p22 --> p30
+    p26 --> p30
+    p29 --> p30
+    o27 --> p30
+    p30 --> o6
+    end
+
+
+classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
+
+style alignment stroke:#333,stroke-width:2px
+style calling stroke:#333,stroke-width:2px
+style chain_convert stroke:#333,stroke-width:2px
+style qc stroke:#333,stroke-width:2px
+style bigwig stroke:#333,stroke-width:2px
+```
+
+## ATAC - Human Flowchart
+
+```mermaid
+flowchart TD
+	p1((Sample))
+
+    p2[CUTADAPT]
+    p3[FASTQC]
+    p4[ALIGN_TRIMMED_FASTQ]
+
+    p5[SORT_ALIGN_TRIM]
+    p6[PICARD_MARKDUPLICATES]
+
+    p7[REMOVE_DUPLICATE_READS]
+
+    p8[CALC_MTDNA_FILTER_CHRM]
+
+    p9[FILTER_REMOVE_MULTI_SHIFT]
+    p10[FILTER_REMOVE_MULTI_SIEVE]
+
+    p11[SORT_SHIFTED_BAM]
+   
+    p19[PEAK_CALLING]
+
+    p21[FRIP_READS_IN_PEAKS]
+
+    p22[FINAL_CALC_FRIP]
+    p23[PEAK_COVERAGE]
+
+    p24[FEATURE_COUNTS]
+
+    p26[PARSE_FRAGMENT_LENGTH]
+    o27([Fragment Length Plot]):::output
+
+    p28[SORT_MARK_DUP_BAM]
+    p29[CALC_PBC_METRICS]
+
+    p30[MULTIQC]
+ 
+    o1([Genomic BAM]):::output
+    o3([Peak Files]):::output
+    o4([Count Matrix]):::output
+    o6([MultiQC Report]):::output
+
+    p1 --> p2
+
+    subgraph alignment [  ]
+    p2 --> p4
+    p4 --> p5
+    p5 --> p6
+    p6 --> p7 
+    p7 --> p9
+    p9 --> p10
+    p10 --> p11
+
+    end
+
+
+
+    p11 --> o1
+    o1 --> p19
+    o1 --> p21
+
+
+
+    subgraph calling [   ]
+    p19 --> o3
+    p19 --> p23
+    p23 --> p24
+    p24 --> o4
+    end
+
+
+    subgraph qc [  ]
+    p2 --> p3
+    p7 --> p8
+    p21 --> p22
+    p9 --> p26
+    p26 --> o27
+    p6 --> p28
+    p28 --> p29
+    p3 --> p30
+    p8 --> p30
+    p22 --> p30
+    p26 --> p30
+    p29 --> p30
+    o27 --> p30
+    p30 --> o6
+    end
+
+
+classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
+
+style alignment stroke:#333,stroke-width:2px
+style calling stroke:#333,stroke-width:2px
+style qc stroke:#333,stroke-width:2px
+```
+
+
+## Parameters for ATAC Pipeline  
 
 * `--pubdir`                
 	* Default: `/<PATH> `                                                                         

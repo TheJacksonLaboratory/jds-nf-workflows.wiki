@@ -14,6 +14,118 @@
     •   Step 8: Plot inferred genotypes  
     •   Step 9: Export genotype probabilities      
 
+## GBRS Flowchart
+
+```mermaid
+flowchart TD
+    p0((Sample))
+    p3[BOWTIE_R1]
+    p3.5[BOWTIE_R1]
+    p4[BOWTIE_R2]
+    p5[GBRS_BAM2EMASE_R1]
+    p5.5[GBRS_BAM2EMASE_R1]
+    p6[GBRS_BAM2EMASE_R2]
+    p7[EMASE_GET_COMMON_ALIGNMENT]
+    p8[GBRS_COMPRESS_PE]
+    p8.5[GBRS_COMPRESS_SE]
+
+    p9[GBRS_QUANTIFY]
+
+    note1{Paired\nEnd\nData}
+    note2{Single\nEnd\nData}
+
+    o1([Compressed EMASE h5 File]):::output
+
+    o2([EMASE Isoform\nTPM Counts]):::output
+    o3([EMASE Isoform\nExpected Counts]):::output
+    o4([EMASE Isoform\nAlignment Counts]):::output
+    o5([EMASE Gene\nTPM Counts]):::output
+    o6([EMASE Gene\nExpected Counts]):::output
+    o7([EMASE Gene\nAlignment Counts]):::output
+
+    p10[GBRS_RECONSTRUCT]
+
+    p11[GBRS_QUANTIFY_GENOTYPES]
+
+    p12[GBRS_INTERPOLATE]
+    p13[GBRS_PLOT]
+    p14[GBRS_EXPORT]
+    
+    o8([GBRS Isoform\nTPM Counts]):::output
+    o9([GBRS Isoform\nExpected Counts]):::output
+    o10([GBRS Isoform\nAlignment Counts]):::output
+    o11([GBRS Gene\nTPM Counts]):::output
+    o12([GBRS Gene\nExpected Counts]):::output
+    o13([GBRS Gene\nAlignment Counts]):::output
+
+    o14([Infered Genotypes\nby Gene]):::output
+    o15([Plotted Genome]):::output
+    o16([Interpolated Genoprobs]):::output
+
+    p0 -..-> |If Paired End Data| note1
+    p0 -..-> |If Single End Data| note2
+
+    subgraph paired_end [  ]
+        note1 --> p3
+        note1 --> p4
+        subgraph read_1 [  ]
+
+        p3 --> p5
+        end
+
+        subgraph read_2 [  ]
+
+        p4 --> p6
+        end
+
+        p5 --> p7
+        p6 --> p7
+        p7 --> p8
+
+    end
+
+    subgraph single_end [  ]
+        note2 --> p3.5
+        p3.5 --> p5.5
+        p5.5 --> p8.5
+
+    end
+    p8 --> o1
+    p8.5 --> o1
+    o1 --> p9
+
+    p9 --> o2
+    p9 --> o3
+    p9 --> o4
+    p9 --> o5
+    p9 --> o6
+    p9 --> o7
+    
+
+    o5 --> p10
+    p10 --> o14
+    p10 --> p11
+    p10 --> p12
+    o1 --> p11
+    p12 --> p13
+    p12 --> p14
+
+    p11 --> o8
+    p11 --> o9
+    p11 --> o10
+    p11 --> o11
+    p11 --> o12
+    p11 --> o13
+
+    p13 --> o15
+    p14 --> o16
+
+classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
+
+style single_end stroke:#333,stroke-width:2px
+style paired_end stroke:#333,stroke-width:2px
+```
+
 ## Parameters for GBRS Pipeline
 
 * `--pubdir`  

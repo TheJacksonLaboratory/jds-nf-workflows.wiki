@@ -34,6 +34,218 @@ All runs:
 
     •	Step 25: MultiQC report generation    
 
+## ChIP-Seq Flowchart
+
+```mermaid
+flowchart TB
+
+    subgraph CHIPSEQ
+    v0((Sample))
+    v1([CHECK_DESIGN])
+    v4((  ))
+    v7([SAMTOOLS_FAIDX])
+    v9([MAKE_GENOME_FILTER])
+    v10([FASTQC])
+    v11([TRIM_GALORE])
+    v15([BWA_MEM])
+    v17([SAMTOOLS_FILTER])
+    v20([SAMTOOLS_SORT])
+    v21([SAMTOOLS_STATS])
+    v25([PICARD_MERGESAMFILES])
+    v26([PICARD_MARKDUPLICATES])
+    v28([SAMTOOLS_STATS_MD])
+    v29([SAMTOOLS_MERGEBAM_FILTER])
+    v31([BAMTOOLS_FILTER])
+    v32([SAMTOOLS_STATS_BF])
+    v36([SAMTOOLS_STATS_FILTERED])
+    v37([PRESEQ])
+    v39([SAMTOOLS_INDEX])
+    v40([PICARD_COLLECTMULTIPLEMETRICS])
+    v43([BEDTOOLS_GENOMECOV])
+    v45([UCSC_BEDGRAPHTOBIGWIG])
+    v47([DEEPTOOLS_COMPUTEMATRIX])
+    v49([DEEPTOOLS_PLOTPROFILE])
+    v51([DEEPTOOLS_PLOTHEATMAP])
+    v54([PHANTOMPEAKQUALTOOLS])
+    v60([MULTIQC_CUSTOM_PHANTOMPEAKQUALTOOLS])
+    v68([DEEPTOOLS_PLOTFINGERPRINT])
+    v73([PEAK_CALLING_CHIPSEQ])
+    v83([FRIP_SCORE])
+    v86([HOMER_ANNOTATEPEAKS])
+    v88([PLOT_MACS2_QC])
+    v94([PLOT_HOMER_ANNOTATEPEAKS])
+    v100([MACS2_CONSENSUS])
+    v107([CONSENSUS_PEAKS_ANNOTATE])
+    v109([ANNOTATE_BOOLEAN_PEAKS])
+    v117([SUBREAD_FEATURECOUNTS])
+    v120([DESEQ2_QC])
+    v205([MULTIQC])
+    v100(( ))
+    v108(( ))
+    end
+    subgraph " "
+    v27[" "]
+    v33[" "]
+    v34[" "]
+    v35[" "]
+    v38[" "]
+    v41[" "]
+    v44[" "]
+    v48[" "]
+    v50[" "]
+    v52[" "]
+    v53[" "]
+    v55[" "]
+    v69[" "]
+    v70[" "]
+    v74[" "]
+    v75[" "]
+    v76[" "]
+    v77[" "]
+    v89[" "]
+    v90[" "]
+    v95[" "]
+    v96[" "]
+    v101[" "]
+    v102[" "]
+    v103[" "]
+    v104[" "]
+    v110[" "]
+    v121[" "]
+    v122[" "]
+    v123[" "]
+    v124[" "]
+    v125[" "]
+    v126[" "]
+    v127[" "]
+    v206[" "]
+    v207[" "]
+    v208[" "]
+    end
+    v0 --> v1
+    v1 --> v11
+    v1 --> v10
+    v1 --> v4
+
+    v7 --> v9
+
+    v9 --> v29
+    v9 --> v45
+
+    v10 --> v205
+    %% v2 --> v11
+    v11 --> v15
+    v11 --> v205
+
+    %% v14 --> v15
+    v15 --> v17
+
+    v17 --> v20
+
+    v20 --> v21
+    v20 --> v25
+    v21 --> v205
+
+    v25 --> v26
+    v26 --> v28
+    v26 --> v27
+    v26 --> v29
+    v26 --> v37
+    v26 --> v205
+    v28 --> v205
+    v29 --> v31
+
+    v31 --> v32
+    v31 --> v36
+    v31 --> v39
+    v31 --> v40
+    v31 --> v54
+    v31 --> v4
+    v31 --> v43
+    v32 --> v35
+    v32 --> v34
+    v32 --> v33
+    v36 --> v4
+    v36 --> v43
+    v36 --> v205
+    v37 --> v38
+    v37 --> v205
+    v39 --> v4
+    v40 --> v41
+    v40 --> v205
+    v43 --> v45
+    v43 --> v44
+    v45 --> v47
+
+    v47 --> v49
+    v47 --> v48
+    v47 --> v51
+    v49 --> v50
+    v49 --> v205
+    v51 --> v53
+    v51 --> v52
+    v54 --> v55
+    v54 --> v60
+    v54 --> v205
+
+
+    v60 --> v205
+    v4 --> v68
+    v68 --> v70
+    v68 --> v69
+    v68 --> v205
+
+
+    v4 --> v73
+    v73 --> v77
+    v73 --> v86
+    v73 --> v76
+    v73 --> v75
+    v73 --> v74
+    v73 --> v4
+    v73 --> v88
+    v73 --> v100
+
+    v4 --> v83
+    v83 --> v205
+
+
+    v86 --> v94
+    v88 --> v90
+    v88 --> v89
+
+    v94 --> v96
+    v94 --> v95
+    v94 --> v205
+    v100 --> v104
+    v100 --> v107
+    v100 --> v103
+    v100 --> v102
+    v100 --> v101
+    v100 --> v4
+    v100 --> v108
+
+
+    v107 --> v108
+    v108 --> v109
+    v109 --> v110
+    v4 --> v117
+    v117 --> v120
+    v117 --> v205
+
+
+    v120 --> v127
+    v120 --> v126
+    v120 --> v125
+    v120 --> v124
+    v120 --> v123
+    v120 --> v122
+    v120 --> v121
+    v120 --> v205
+    v205 --> v208
+    v205 --> v207
+    v205 --> v206
+```
 
 ## Parameters for ChIP-seq Pipeline  
 

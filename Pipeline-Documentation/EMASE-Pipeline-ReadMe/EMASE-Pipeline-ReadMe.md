@@ -5,8 +5,84 @@
     •   Step 2: Convert BAM to EMASE. Note: R1 and R2 are converted separately for paired-end data.  
     •   Step 3: Paired-end data: Find common alignments and compress EMASE file.  
     •   Step 3: Single-end data: Compress EMASE file.  
-    •   Step 4: Quantify multiway expression.  
+    •   Step 4: Quantify multiway expression. Note that this step while called 'GBRS Quantify' uses the EMASE algorithm. EMASE and GBRS share a common code base.   
 
+## EMASE Flowchart
+
+```mermaid
+flowchart TD
+    p0((Sample))
+    p3[BOWTIE_R1]
+    p3.5[BOWTIE_R1]
+    p4[BOWTIE_R2]
+    p5[GBRS_BAM2EMASE_R1]
+    p5.5[GBRS_BAM2EMASE_R1]
+    p6[GBRS_BAM2EMASE_R2]
+    p7[EMASE_GET_COMMON_ALIGNMENT]
+    p8[GBRS_COMPRESS_PE]
+    p8.5[GBRS_COMPRESS_SE]
+        
+
+    p9[GBRS_QUANTIFY]
+
+    note1{Paired\nEnd\nData}
+    note2{Single\nEnd\nData}
+
+    o1([Compressed EMASE h5 File]):::output
+
+    o2([EMASE Isoform\nTPM Counts]):::output
+    o3([EMASE Isoform\nExpected Counts]):::output
+    o4([EMASE Isoform\nAlignment Counts]):::output
+    o5([EMASE Gene\nTPM Counts]):::output
+    o6([EMASE Gene\nExpected Counts]):::output
+    o7([EMASE Gene\nAlignment Counts]):::output
+
+    p0 -..-> |If Paired End Data| note1
+    p0 -..-> |If Single End Data| note2
+
+    subgraph paired_end [  ]
+        note1 --> p3
+        note1 --> p4
+        subgraph read_1 [  ]
+
+        p3 --> p5
+        end
+
+        subgraph read_2 [  ]
+
+        p4 --> p6
+        end
+        p5 --> p7
+        p6 --> p7
+        p7 --> p8
+
+    end
+
+    subgraph single_end [  ]
+        note2 --> p3.5
+        p3.5 --> p5.5
+        p5.5 --> p8.5
+
+    end
+    p8 --> o1
+    p8.5 --> o1
+    o1 --> p9
+
+    p9 --> o2
+
+    p9 --> o3
+    p9 --> o4
+    p9 --> o5
+    p9 --> o6
+    p9 --> o7
+    
+
+classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
+
+style single_end stroke:#333,stroke-width:2px
+style paired_end stroke:#333,stroke-width:2px
+
+```
 
 ## Parameters for EMASE Pipeline
 

@@ -5,6 +5,28 @@
     •   Step 1: Prepare EMASE reference   
     •   Step 2: Prepare final transcript lists used in EMASE and also GBRS  
 
+## Prepare-EMASE Flowchart
+
+```mermaid
+flowchart TD
+    p0[EMASE_PREPARE_EMASE]
+    p1[BOWTIE_BUILD]
+    p2[CLEAN_TRANSCRIPT_LISTS]
+
+    o1([EMASE Input Files]):::output
+    o2([Multiway Bowtie Reference]):::output
+    o3([Transcript List for EMASE Input]):::output
+
+    p0 --> p1
+    p0 --> p2
+    p0 --> o1
+    p1 --> o2
+    p2 --> o3
+
+
+classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
+```
+
 ## Parameters for Prepare-EMASE Pipeline
 
 * `--pubdir`  

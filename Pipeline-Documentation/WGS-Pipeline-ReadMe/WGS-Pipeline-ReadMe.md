@@ -44,6 +44,179 @@ Both Mouse and Human:
     •	Step 14: Aggregate Stats  
     •	Step 15: MultiQC report generation 
 
+
+## WGS Mouse Flowchart
+
+```mermaid
+flowchart TD
+	p1((Sample))
+	p2[JAX_TRIMMER]
+	p3[FASTQC]
+	%% p5[READ_GROUPS]
+	p6[BWA_MEM]
+    o1([Genomic BAM]):::output
+    p7[PICARD_SORTSAM]
+	p8[PICARD_MARKDUPLICATES]
+	p11[PICARD_COLLECTWGSMETRICS]
+	p12[PICARD_COLLECTALIGNMENTSUMMARYMETRICS]
+	p14[GATK_HAPLOTYPECALLER]
+    o3([Raw Variant Calls]):::output
+    p18[GATK_SELECTVARIANTS_SNP]
+    p18.5[GATK_VARIANTFILTRATION_SNP]
+    p18.6[SNPSIFT_ANNOTATE_DBSNP_SNP]
+	p19[GATK_SELECTVARIANTS_INDEL]
+    p19.5[GATK_VARIANTFILTRATION_INDEL]
+    p19.6[SNPSIFT_ANNOTATE_DBSNP_INDEL]
+    p19.7[GATK_MERGEVCF]
+	p20[SNPEFF]
+	p21[SNPEFF_ONEPERLINE]
+	p22[SNPSIFT_EXTRACTFIELDS]
+    o4([Filtered SNPs]):::output
+    o5([Filtered InDELs]):::output
+    o6([Filtered Annotated VCF]):::output
+    o7([Variant Table]):::output
+	p33[MULTIQC]
+    o8([MultiQC Report]):::output
+    p1 --> |Raw Reads| p2
+    subgraph alignment [  ]
+    p2 --> p6
+    p6 --> p7
+    p7 --> p8
+    p8 --> o1
+    end
+
+    subgraph calling [  ]
+    o1 --> p14
+    p14 --> o3
+    o3 --> p18
+    o3 --> p19
+    p18 --> p18.5
+    p18.5 --> p18.6
+    p18.6 --> o4
+    p19 --> p19.5
+    p19.5 --> p19.6
+    p19.6 --> o5
+    o4 --> p19.7
+    o5 --> p19.7
+    p19.7 --> p20
+    p20 --> p21
+    p21 --> p22
+    p20 --> o6
+    p22 --> o7
+
+    end
+    subgraph qc [  ]
+    p2 --> p3
+    o1 --> p11
+    o1 --> p12
+    p2 --> p33
+    p3 --> p33
+    p8 --> p33
+    p11 --> p33
+    p12 --> p33
+    p33 --> o8
+    end
+
+classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
+style alignment stroke:#333,stroke-width:2px
+style calling stroke:#333,stroke-width:2px
+style qc stroke:#333,stroke-width:2px
+```
+
+## WGS Human Flowchart
+
+```mermaid
+flowchart TD
+	p1((Sample))
+	p2[JAX_TRIMMER]
+	p3[FASTQC]
+	%% p5[READ_GROUPS]
+	p6[BWA_MEM]
+    o1([Genomic BAM]):::output
+    p7[PICARD_SORTSAM]
+	p8[PICARD_MARKDUPLICATES]
+	p11[PICARD_COLLECTWGSMETRICS]
+	p12[PICARD_COLLECTALIGNMENTSUMMARYMETRICS]
+	p14[GATK_HAPLOTYPECALLER]
+    o3([Raw Variant Calls]):::output
+    p18[GATK_SELECTVARIANTS_SNP]
+    p18.5[GATK_VARIANTFILTRATION_SNP]
+    p18.6[SNPSIFT_ANNOTATE_DBSNP_SNP]
+    p18.65[SNPSIFT_ANNOTATE_COSMIC_INDEL]
+	p19[GATK_SELECTVARIANTS_INDEL]
+    p19.5[GATK_VARIANTFILTRATION_INDEL]
+    p19.6[SNPSIFT_ANNOTATE_DBSNP_INDEL]
+    p19.65[SNPSIFT_ANNOTATE_COSMIC_INDEL]
+    p19.8[GATK_MERGEVCF]
+	p20[SNPEFF_SNP]
+	p21[SNPEFF_ONEPERLINE_SNP]
+    p20.5[SNPEFF_INDEL]
+	p21.5[SNPEFF_ONEPERLINE_INDEL]
+    p19.7[GATK_MERGEVCF]
+	p22[SNPSIFT_EXTRACTFIELDS]
+    
+    o4([Filtered SNV VCF]):::output
+    o5([Filtered InDELs]):::output
+    o6([Filtered Annotated VCF]):::output
+    o7([Variant Table]):::output
+	p33[MULTIQC]
+    o8([MultiQC Report]):::output
+    p1 --> |Raw Reads| p2
+    subgraph alignment [  ]
+    p2 --> p6
+    p6 --> p7
+    p7 --> p8
+    p8 --> o1
+    end
+
+    subgraph calling [  ]
+    o1 --> p14
+    p14 --> o3
+    o3 --> p18
+    o3 --> p19
+    p18 --> p18.5
+    p18.5 --> p18.6
+    p18.6 --> p18.65
+    p18.65 --> p19.8
+    p19 --> p19.5
+    p19.5 --> p19.6
+    p19.6 --> p19.65
+    p19.65 --> p19.8
+    p19.8 --> o4
+    p18.65 --> p20
+    p20 --> p21
+    p19.65 --> p20.5
+    p20.5 --> p21.5
+    p21 --> p19.7
+    p21.5 --> p19.7
+    %% o4 --> p19.7
+    %% o5 --> p19.7
+
+    p19.7 --> p22
+    p19.7 --> o6
+    p22 --> o7
+
+    end
+    subgraph qc [  ]
+    p2 --> p3
+    o1 --> p11
+    o1 --> p12
+    p2 --> p33
+    p3 --> p33
+    p8 --> p33
+    p11 --> p33
+    p12 --> p33
+    p33 --> o8
+    end
+
+classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
+style alignment stroke:#333,stroke-width:2px
+style calling stroke:#333,stroke-width:2px
+style qc stroke:#333,stroke-width:2px
+```
+
+
+
 ## Parameters for WGS Pipeline
 
 * `--pubdir`           

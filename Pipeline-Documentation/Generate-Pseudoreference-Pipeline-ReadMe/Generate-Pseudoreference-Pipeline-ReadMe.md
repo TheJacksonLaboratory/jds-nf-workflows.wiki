@@ -11,6 +11,74 @@
     •   Step 6b: Extract sequence from strain specific transcripts in fasta format
     •   Step 6c: Extract sequence from strain specific exons in fasta format   
 
+## Generate Pseduoreference Flowchart 
+
+```mermaid
+flowchart TD
+    p00((Base\nGenome\nGTF))
+    p000((Base\nGenome))
+    p0000((Strain Specific\nSNPs\nand InDELs))
+    p0[FILTER_GTF]
+
+    p1[G2GTOOLS_VCF2VCI]
+
+    p2[G2GTOOLS_PATCH]
+
+    p3[G2GTOOLS_TRANSFORM]
+    p4[SAMTOOLS_FAIDX_G2GTOOLS]
+
+    p5[G2GTOOLS_CONVERT]
+
+    p6[APPEND_DROPPED_CHROMS]
+    p7[G2GTOOLS_GTF2DB]
+
+    p8[G2GTOOLS_EXTRACT_GENES]
+
+    p9[G2GTOOLS_EXTRACT_TRANSCRIPTS]
+
+    p10[G2GTOOLS_EXTRACT_EXONS]
+
+    p11[SAMTOOLS_FAIDX]
+
+    o1([Filtered GTF]):::output
+    o2([SNP/InDEL Patched and Transformed FASTA]):::output
+    o3([FASTA index]):::output
+    o4([Strain Specific GTF]):::output
+    o5([Strain Specific Exons]):::output
+    o6([Strain Specific Transcripts]):::output
+    o7([Strain Specific Genes]):::output
+    o8([Base Genome Index]):::output
+
+    p00 --> p0
+    p0 --> o1
+    p0 --> p1
+    p000 --> p2
+    p0000 --> p1
+    p1 --> p2
+    p2 --> p3
+    p3 --> o2
+    p3 --> p4
+    p4 --> o3
+    p3 --> p5
+    p5 --> |Default:\nThough Optional| p6
+    p6 --> o4
+    p5 -..-> |If Append Not Used| o4
+    o4 --> p7
+    p7 --> p8
+    p7 --> p9
+    p7 --> p10
+
+    p8 --> o7
+    p9 --> o6
+    p10 --> o5
+
+    p11 --> o8
+
+    
+    classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
+```
+
+
 ## Parameters for Generate-Pseudoreference Pipeline
 
 * `--pubdir`  

@@ -19,6 +19,121 @@
     •	Step 15: MultiQC report generation  
 
 
+## RNA Fusion Flowchart
+
+```mermaid
+flowchart TD
+
+	p1((Sample))
+	p2[GUNZIP]
+	p3[FASTQC]
+
+	p4[XENOME_CLASSIFY]
+
+	p5[STAR_ARRIBA]
+
+	p6[SORT_ARRIBA]
+	p7[INDEX_ARRIBA]
+
+	p8[ARRIBA]
+
+	p9[FUSIONCATCHER]
+
+	p10[JAFFA]
+
+	p11[KALLISTO_QUANT]
+	p12[KALLISTO_INSERT_SIZE]
+
+	p13[PIZZLY]
+
+	p14[STAR_SQUID]
+
+	p15[SAMTOOLS_VIEW_SQUID]
+
+	p16[SORT_SQUID]
+
+	p17[SQUID]
+
+	p18[SQUID_ANNOTATE]
+	p19[STAR_FUSION]
+
+	p20[FUSION_REPORT]
+
+	p21[MULTIQC]
+
+	o1([Arriba Fusion Calls]):::output
+	o2([Fusioncatcher Fusion Calls]):::output
+	o3([Jaffa Fusion Calls]):::output
+	o4([Pizzly Fusion Calls]):::output
+	o5([Squid Fusion Calls]):::output
+	o6([STAR_Fusion Fusion Calls]):::output
+	o7([Merged Fusion\nReport]):::output
+	o8([MultiQC Report]):::output
+
+	note1((Human\nReads))
+	note2((Total\nReads))
+
+	p1 --> p2
+	p2 -->  |Default| note2
+	p2 --> p3
+	p2 -..-> |PDX Samples| p4
+	p4 -..-> note1
+	p4 -..-> p21
+	note1 -..-> p5
+	note1 -..-> p9
+	note1 -..-> p10
+	note1 -..-> p11
+	note1 -..-> p14
+	note1 -..-> p19
+
+	note2 --> p5
+	p5 --> p6
+	p6 --> p7
+	p7 --> p8
+	p8 --> o1
+
+
+	note2 --> p9
+	p9 --> o2
+
+	note2 --> p10
+	p10 --> o3
+
+	note2 --> p11
+	p11 --> p12
+	p12 --> p13
+	p13 --> o4
+
+	note2 --> p14
+	p14 --> p15
+	p15 --> p16
+	p16 --> p17
+	p17 --> p18
+	p18 --> o5
+
+	note2 --> p19
+	p19 --> o6
+
+	o1 --> p20
+	o2 --> p20
+	o3 --> p20
+	o4 --> p20
+	o5 --> p20
+	o6 --> p20
+
+	p20 --> o7
+	o7 --> p21
+
+	subgraph qc [  ]
+		p3 --> p21
+		p21 --> o8
+	end
+
+classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
+
+ ```
+
+
 ## Parameters for RNA Fusion Pipeline
 
 

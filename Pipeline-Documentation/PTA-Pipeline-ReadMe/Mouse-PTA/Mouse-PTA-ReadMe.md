@@ -33,7 +33,7 @@ For all samples (C57L_J used if unpaired):
     •	VEP annotation of merged SNVs  
     •	Bicseq2 CNV calls are annotated   
     •	SV calls are merged across callers  
-    •	SV calls are annotated   
+    •	SV calls are annotated with known insertion, deletion, transversions and exclusion regions. Annotation is done at 80% overlap between called SV event and known event size.       
     •	SV calls are annotated with CNV regions  
     •	A final filter is applied to CNV annotated SV calls  
     •	MultiQC report generation 
@@ -393,6 +393,10 @@ style qc stroke:#333,stroke-width:2px
 	* Default: `40`                                                                                                                                         
 	* Comment: Percent of bases that are allowed to be unqualified (0~100). Default: 40 which is 40%. 
 
+* `--detect_adapter_for_pe`           
+	* Default: `false`                                                                                                                                         
+	* Comment: If true, adapter auto-detection is used for paired end data. By default, paired-end data adapter sequence auto-detection is disabled as the adapters can be trimmed by overlap analysis. However, --detect_adapter_for_pe will enable it. Fastp will run a little slower if you specify the sequence adapters or enable adapter auto-detection, but usually result in a slightly cleaner output, since the overlap analysis may fail due to sequencing errors or adapter dimers.
+
 * `--ref_fa` 
 	* Default: `'/projects/compsci/omics_share/mouse/GRCm39/genome/sequence/ensembl/GRCm39.p0/Mus_musculus.GRCm39.dna.primary_assembly.fa'` 
 	* Comment: The reference fasta to be used throughout the process for alignment as well as any downstream analysis, points to human reference when --gen_org human. JAX users should not change this parameter.
@@ -449,13 +453,25 @@ style qc stroke:#333,stroke-width:2px
 	* Default: `'/projects/compsci/omics_share/mouse/GRCm39/genome/annotation/intervals/lancet_chr_beds/'` 
 	* Comment: Lancet interval bed files used in calling by that tool. 
 
+* `--delly_exclusion`  
+	* Default: `'/projects/compsci/omics_share/mouse/GRCm39/genome/annotation/intervals/GRCm39_gap_delly_exclusion.txt'`  
+	* Comment: Delly CNV calling exclusion list.  
 
---delly_exclusion | '/projects/compsci/omics_share/mouse/GRCm39/genome/annotation/intervals/GRCm39_gap_delly_exclusion.txt' | Delly CNV calling exclusion list. 
---delly_mappability | '/projects/compsci/omics_share/mouse/GRCm39/genome/annotation/intervals/mappability/GRCm39.p0.map.gz' | Delly CNV calling mappability file. 
---cnv_window | 10000 | Delly CNV calling read depth window size. Default value is tool default. This parameter is included for testing purposes only.
---cnv_min_size | 10000 | Delly CNV classification minimum CNV size. Default value is tool default. This parameter is included for testing purposes only.
---cnv_germline_prob | 0.00100000005 | Delly CNV classification germline probability. Default value is tool default. This parameter is included for testing purposes only. 
+* `--delly_mappability`  
+	* Default: `'/projects/compsci/omics_share/mouse/GRCm39/genome/annotation/intervals/mappability/GRCm39.p0.map.gz'`  
+	* Comment: Delly CNV calling mappability file.  
 
+* `--cnv_window`  
+	* Default: `10000`  
+	* Comment: Delly CNV calling read depth window size. Default value is tool default. This parameter is included for testing purposes only.  
+
+* `--cnv_min_size`  
+	* Default: `10000`  
+	* Comment: Delly CNV classification minimum CNV size. Default value is tool default. This parameter is included for testing purposes only.
+
+* `--cnv_germline_prob`  
+	* Default: `0.00100000005`  
+	* Comment: Delly CNV classification germline probability. Default value is tool default. This parameter is included for testing purposes only.  
 
 * `--callRegions` 
 	* Default: `'/projects/compsci/omics_share/mouse/GRCm39/genome/annotation/intervals/GRCm39.callregions.bed.gz'` 

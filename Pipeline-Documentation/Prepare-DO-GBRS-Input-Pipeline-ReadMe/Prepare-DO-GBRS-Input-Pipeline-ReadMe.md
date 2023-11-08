@@ -12,6 +12,41 @@
     •   Step 3: Parse gene position file to NPZ format  
     •   Step 4: Generate pseudo-marker grid    
 
+## Prepare DO GBRS Input Flowchart 
+
+```mermaid
+flowchart TD
+    i1((Generation\nCount))
+
+    p0[DO_TRANSITION_PROBABILITIES]
+
+    p1[PARSE_TRANSITION_PROBABILITIES_FEMALE]
+
+    p2[PARSE_TRANSITION_PROBABILITIES_MALE]
+
+    p3[PARSE_GENE_POSITONS]
+
+    p4[GENERATE_GRID_FILE]
+
+    o1([Female Transition Probabilities\By Generation]):::output
+    o2([Female Transition Probabilities\By Generation]):::output
+    o3([Gene Position NPZ File]):::output
+    o4([Pseudo Genotype Grid Reference]):::output
+
+    i1 --> p0
+    p0 --> p1
+    p0 --> p2
+    p0 --> p3
+
+    p1 --> o1
+    p2 --> o2
+    p3 --> o3
+    
+    p4 --> o4
+
+    classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
+```
+
 ## Parameters for Generate-Pseudoreference Pipeline
 
 * `--pubdir`  

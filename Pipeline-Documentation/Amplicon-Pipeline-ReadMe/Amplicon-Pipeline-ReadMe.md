@@ -21,7 +21,6 @@ flowchart TD
     p0((Sample))
     p1[CUTADAPT]
     p2[FASTQC]
-    %% p3[READ_GROUPS]
     p4[BWA_MEM]
     p5[SAMTOOLS_SORT_PRIMERCLIP]
     p6[PRIMERCLIP]
@@ -43,9 +42,7 @@ flowchart TD
     p0 --> |Raw Reads| p1
     subgraph alignment [  ]
 
-    %% p1 --> p3
     p1 --> p4
-    %% p3 --> p4
     p4 --> p5
     p5 --> p6
     p6 --> p7
@@ -55,6 +52,7 @@ flowchart TD
     p10 --> p11
     p11 --> o1
     end
+
     subgraph calling [  ]
     o1 --> p12
     p12 --> o2
@@ -64,6 +62,7 @@ flowchart TD
     p14 --> o4
     p14 --> o5
     end
+
     subgraph qc [  ]
     p1 --> p2
     o1 --> p8
