@@ -122,8 +122,6 @@ flowchart TD
 
 classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
 
-style single_end stroke:#333,stroke-width:2px
-style paired_end stroke:#333,stroke-width:2px
 ```
 
 ## Parameters for GBRS Pipeline

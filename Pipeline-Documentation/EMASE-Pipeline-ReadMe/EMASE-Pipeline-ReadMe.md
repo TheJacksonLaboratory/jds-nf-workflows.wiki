@@ -75,13 +75,8 @@ flowchart TD
     p9 --> o5
     p9 --> o6
     p9 --> o7
-    
 
 classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
-
-style single_end stroke:#333,stroke-width:2px
-style paired_end stroke:#333,stroke-width:2px
-
 ```
 
 ## Parameters for EMASE Pipeline
