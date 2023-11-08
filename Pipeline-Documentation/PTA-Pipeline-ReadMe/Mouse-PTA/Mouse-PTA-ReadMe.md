@@ -106,11 +106,9 @@ flowchart TD
         %% p28[BCFTOOLS_SPLITMULTIALLELIC_REGIONS]
         %% p29[VEP_GERMLINE]
         %% p30[BCFTOOLS_REMOVESPANNING]
-        %% p31[COSMIC_ANNOTATION]
-        %% p32[COSMIC_CANCER_RESISTANCE_MUTATION_GERMLINE]
         %% p33[SNPSIFT_ANNOTATE_DBSNP_GERMLINE]
         %% p34[GERMLINE_VCF_FINALIZATION]
-        annot_summary1{{Germline Annotation via VEP and COSMIC\nSteps truncated for figure clarity}}
+        annot_summary1{{Germline Annotation via VEP\nSteps truncated for figure clarity}}
 
         o3([Germline Variants]):::output
         o4([Annotated Germline Variants]):::output
@@ -270,8 +268,6 @@ flowchart TD
 
     subgraph snv_annotate [  ]
         p92[VEP_SOMATIC]
-        p93[COSMIC_ANNOTATION_SOMATIC]
-        p94[COSMIC_CANCER_RESISTANCE_MUTATION_SOMATIC]
         p95[SNPSIFT_ANNOTATE_DBSNP_SOMATIC]
         p96[SOMATIC_VCF_FINALIZATION]
         o11([Annotated filtered\nSomatic SNV and InDELs Calls]):::output
@@ -279,9 +275,7 @@ flowchart TD
         %% p105[:FILTER_BEDPE]
         %% p106[:FILTER_BEDPE_SUPPLEMENTAL]
         note6 --> p92
-        p92 --> p93 
-        p93 --> p94 
-        p94 --> p95 
+        p92 --> p95
         p95 --> p96
         p96 --> o11
         %% note2{{}}
