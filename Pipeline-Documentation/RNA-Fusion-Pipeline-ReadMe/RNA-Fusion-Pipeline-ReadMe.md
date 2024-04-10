@@ -159,7 +159,7 @@ classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
 
 * `--extension`                      
 	* Default: `.fastq.gz`                                                                                                                                  
-	* Comment: The expected extension for the input read files.                                                                                                                                                    
+	* Comment: The expected extension for the input read files.       
 
 * `--pattern`                        
 	* Default: `"*_R{1,2}*"`                                                                                                                                
@@ -183,7 +183,7 @@ classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
 
 * `--gen_org`                        
 	* Default: `human`                                                                                                                                      
-	* Comment: Options: `mouse` and `human`.                                                                                                                                                                       
+	* Comment: Options: `mouse` and `human`.                          
 
 * `--xenome_prefix`                    
 	* Default: `/projects/compsci/omics_share/human/GRCh38/supporting_files/xenome/trans_human_GRCh38_84_NOD_based_on_mm10_k25`                             

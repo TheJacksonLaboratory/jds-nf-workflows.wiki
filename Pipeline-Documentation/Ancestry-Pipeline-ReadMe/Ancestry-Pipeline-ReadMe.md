@@ -2,9 +2,12 @@
 
 ## Ancestry Pipeline (--workflow ancestry)
     •	Step 1: BAM Index  
-    •	Step 1: SNP Region Pileup  
-    •	Step 1: SNP Calling  
-
+    •	Step 2: SNP Region Pileup  
+    •	Step 3: SNP Calling  
+    •	Step 4: SNP Filtering  
+    •	Step 5: SNP Annotation  
+    •	Step 6: VCF to Eigenstrat format  
+    •	Step 7: SNPweights Infer Ancestry    
 
 ```mermaid
 flowchart TD
@@ -34,58 +37,58 @@ classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
 ## Parameters for Ancestry Pipeline  
 
 * `--pubdir`           
-	* Default: `/<PATH> `                                                                                                                                               
-	* Comment: The directory that the saved outputs will be stored.
+	* Default: `/<PATH>`  
+	* Comment: The directory that the saved outputs will be stored.  
 
 * `--organize_by`      
-	* Default: `sample`                                                                                                                                                 
-	* Comment: How to organize the output folder structure. Options: sample or analysis.
+	* Default: `sample`    
+	* Comment: How to organize the output folder structure. Options: sample or analysis.  
 
 * `-w`                 
-	* Default: `/<PATH>`                                                                                                                                                
+	* Default: `/<PATH>`   
 	* Comment: The directory that all intermediary files and nextflow processes utilize. This directory can become quite large. This should be a location on /fastscratch or other directory with ample storage.
 
 * `--sample_folder`    
-	* Default: `/<PATH>`                                                                                                                                                
+	* Default: `/<PATH>`   
 	* Comment: The path to the folder that contains all the samples to be run by the pipeline. The files in this path can also be symbolic links.                                                                                    
 
 * `--csv_input`        
-	* Default: null                                                                                                                                                     
+	* Default: null        
 	* Comment: Provide a CSV manifest file with the header: "sampleID,lane,fastq_1,fastq_2". See below for an example file. Fastq_2 is optional and used only in PE data. Fastq files can either be absolute paths to local files, or URLs to remote files. If remote URLs are provided, * `--download_data` can be specified.
 
-* `--gen_org`          
-	* Default: `human`                                                                                                                                                  
-	* Comment: Options: `human`.                                                                                                                                                                                         
+* `--gen_org`  
+	* Default: `human`  
+	* Comment: Options: `human`.  
 
 * `--ref_fa`           
-	* Default: `'/projects/omics_share/human/GRCh38/genome/sequence/gatk/Homo_sapiens_assembly38.fasta'`                                                                
+	* Default: `'/projects/omics_share/human/GRCh38/genome/sequence/gatk/Homo_sapiens_assembly38.fasta'`  
 	* Comment: The reference fasta to be used throughout the process for alignment as well as any downstream analysis. JAX users should not change this parameter.                 
 
 * `--genotype_targets`           
-	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/ancestry_panel/snp_panel_v2_targets_annotations.snpwt.bed.gz'`                                                                 
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/ancestry_panel/snp_panel_v2_targets_annotations.snpwt.bed.gz'`  
 	* Comment: Target SNP bed file for the ancestry panel. Can contain annotation information.                   
 
 * `--snpID_list`           
-	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/ancestry_panel/snp_panel_v2.list'`                                                                
-	* Comment: Target SNPs in list used in BCFtools filtering step.                 
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/ancestry_panel/snp_panel_v2.list'`  
+	* Comment: Target SNPs in list used in BCFtools filtering step.  
 
 * `--snp_annotations`           
-	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/ancestry_panel/snp_panel_v2_targets_annotations.snpwt.bed.gz'`                                                                
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/ancestry_panel/snp_panel_v2_targets_annotations.snpwt.bed.gz'`  
 	* Comment: Target SNP bed file with annotations for the ancestry panel.                 
 
-* `--snpweights_panel`           
-	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/ancestry_panel/ancestry_panel_v2.snpwt'`                                                                
-	* Comment: SNP weights panel in the appropriate format.                 
+* `--snpweights_panel`  
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/ancestry_panel/ancestry_panel_v2.snpwt'`  
+	* Comment: SNP weights panel in the appropriate format.  
 
 # Pipeline Default Outputs  
 
 **NOTE:** `*` Represents a wild card that is a placeholder for values that will be filled by input file names and/or parameters when the pipeline is run. 
 
-| Naming Convention                              | Description                                                                                                               |
-| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------|
-| `ancestry_report.html`                         | Nextflow autogenerated report                                                                                             |
-| `trace.txt`                                    | Nextflow trace of processes                                                                                               |
-| `*.ancestry.tsv`                               | Genetic ancestry report |
+| Naming Convention                              | Description                                                                                                                |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `ancestry_report.html`                         | Nextflow autogenerated report                                                                                              |
+| `trace.txt`                                    | Nextflow trace of processes                                                                                                |
+| `*.ancestry.tsv`                               | Genetic ancestry report. See https://www.biorxiv.org/content/10.1101/2022.10.24.513591v1 for details on report and methods |
 
 ## CSV Input Sample Sheet
 

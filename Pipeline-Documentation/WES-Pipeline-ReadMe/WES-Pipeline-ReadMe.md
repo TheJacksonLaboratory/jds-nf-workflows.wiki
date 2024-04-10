@@ -219,7 +219,7 @@ style qc stroke:#333,stroke-width:2px
 
 * `--extension`        
 	* Default: `.fastq.gz`                                                                                                                   
-	* Comment: The expected extension for the input read files.                                                                                                                                                                      
+	* Comment: The expected extension for the input read files.                         
 
 * `--pattern`          
 	* Default: `"*_R{1,2}*"`                                                                                                                 
@@ -243,7 +243,7 @@ style qc stroke:#333,stroke-width:2px
 
 * `--gen_org`          
 	* Default: `mouse`                                                                                                                       
-	* Comment: Options: `mouse` and `human`.                                                                                                                                                                                         
+	* Comment: Options: `mouse` and `human`.                                            
 
 * `--genome_build`     
 	* Default: `GRCm38`                                                                                                                      
@@ -283,7 +283,7 @@ style qc stroke:#333,stroke-width:2px
 
 * `--mismatch_penalty` 
 	* Default: `-B 8`                                                                                                                        
-	* Comment: The BWA penalty for a mismatch.                                                                                                                                                                                       
+	* Comment: The BWA penalty for a mismatch.                                          
 
 * `--call_val`         
 	* Default: `50`                                                                                                                          
@@ -291,7 +291,7 @@ style qc stroke:#333,stroke-width:2px
 
 * `--ploidy_val`       
 	* Default: `"-ploidy 2"`                                                                                                                 
-	* Comment: Sample ploidy                                                                                                                                                                                                         
+	* Comment: Sample ploidy                                                            
 
 * `--dbSNP`            
 	* Default: `'/projects/omics_share/mouse/GRCm38/genome/annotation/snps_indels/GCA_000001635.6_current_ids.vcf.gz'`                       
@@ -299,7 +299,7 @@ style qc stroke:#333,stroke-width:2px
 
 * `--gen_ver`          
 	* Default: `"GRCm38.99"`                                                                                                                 
-	* Comment: snpEff genome version. Sets to 'hg38' when * `--gen_org human`                                                                                                                                                          
+	* Comment: snpEff genome version. Sets to 'hg38' when * `--gen_org human`             
 
 * `--snpEff_config`    
 	* Default: `"/projects/omics_share/mouse/GRCm38/genome/indices/snpEff_5_1/snpEff.config"`                                                
@@ -315,7 +315,7 @@ style qc stroke:#333,stroke-width:2px
 
 * `--dbNSFP`           
 	* Default: `'/projects/omics_share/mouse/GRCm38/genome/annotation/snps_indels/GCA_000001635.6_current_ids.vcf.gz'`                            
-	* Comment: Used in variant annotation.                                                                                                                                                                              
+	* Comment: Used in variant annotation.                                 
 
 * `--dbSNP_index`
 	* Default: '/projects/omics_share/mouse/GRCm38/genome/annotation/snps_indels/GCA_000001635.6_current_ids.vcf.gz.tbi'

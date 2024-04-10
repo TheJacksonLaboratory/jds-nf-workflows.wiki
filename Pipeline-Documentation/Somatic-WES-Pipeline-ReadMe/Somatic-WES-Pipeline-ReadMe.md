@@ -151,11 +151,11 @@ style msi stroke:#333,stroke-width:2px
 ## Parameters for Somatic WES Pipeline  
 
 * `--pubdir`           
-	* Default: `/<PATH> `                                                                                                                                               
+	* Default: `/<PATH> `  
 	* Comment: The directory that the saved outputs will be stored.
 
 * `--organize_by`      
-	* Default: `sample`                                                                                                                                                 
+	* Default: `sample`    
 	* Comment: How to organize the output folder structure. Options: sample or analysis.
 
 * `--cacheDir`         
@@ -163,40 +163,40 @@ style msi stroke:#333,stroke-width:2px
 	* Comment: This is directory that contains cached Singularity containers. JAX users should not change this parameter.
 
 * `-w`                 
-	* Default: `/<PATH>`                                                                                                                                                
+	* Default: `/<PATH>`   
 	* Comment: The directory that all intermediary files and nextflow processes utilize. This directory can become quite large. This should be a location on /fastscratch or other directory with ample storage.
 
 * `--sample_folder`    
-	* Default: `/<PATH>`                                                                                                                                                
+	* Default: `/<PATH>`   
 	* Comment: The path to the folder that contains all the samples to be run by the pipeline. The files in this path can also be symbolic links.                                                                                    
 
 * `--extension`        
 	* Default: `.fastq.gz`                                                                                                                                              
-	* Comment: The expected extension for the input read files.                                                                                                                                                                      
+	* Comment: The expected extension for the input read files.                         
 
 * `--pattern`          
 	* Default: `"*_R{1,2}*"`                                                                                                                                            
 	* Comment: The expected R1 / R2 matching pattern. The default value will match reads with names like this `READ_NAME_R1_MoreText.fastq.gz` or `READ_NAME_R1.fastq.gz`                                                            
 
 * `--read_type`        
-	* Default: `PE`                                                                                                                                                     
+	* Default: `PE`        
 	* Comment: Options: `PE` and `SE`. Default: `PE`. Type of reads: paired end (PE) or single end (SE).                                                                                                                             
 
 * `--concat_lanes`     
-	* Default: `false`                                                                                                                                                  
+	* Default: `false`     
 	* Comment: Options: `false` and `true`. Default: `false`. If this boolean is specified, FASTQ files will be concatenated by sample. Used in cases where samples are divided across individual sequencing lanes.                   
 
 * `--csv_input`        
-	* Default: null                                                                                                                                                     
+	* Default: null        
 	* Comment: Provide a CSV manifest file with the header: "sampleID,lane,fastq_1,fastq_2". See below for an example file. Fastq_2 is optional and used only in PE data. Fastq files can either be absolute paths to local files, or URLs to remote files. If remote URLs are provided, * `--download_data` can be specified.
 
 * `--download_data`    
-	* Default: null                                                                                                                                                     
+	* Default: null        
 	* Comment: Requires * `--csv_input`. When specified, read data in the CSV manifest will be downloaded from provided URLs with Aria2.
 
 * `--gen_org`          
-	* Default: `human`                                                                                                                                                  
-	* Comment: Options: `human`.                                                                                                                                                                                         
+	* Default: `human`     
+	* Comment: Options: `human`.                                            
 
 * `--ref_fa`           
 	* Default: `'/projects/omics_share/human/GRCh38/genome/sequence/gatk/Homo_sapiens_assembly38.fasta'`                                                                
@@ -207,11 +207,11 @@ style msi stroke:#333,stroke-width:2px
 	* Comment: Pre-compiled BWA index files. JAX users should not change this parameter.                                                                                           
 
 * `--min_pct_hq_reads` 
-	* Default: `0.0`                                                                                                                                                    
+	* Default: `0.0`       
 	* Comment: The minimum percent of high-quality reads passing when trimming the fastq files.                                                                                                                                      
 
 * `--hq_pct`           
-	* Default: `70`                                                                                                                                                     
+	* Default: `70`        
 	* Comment: Percent of bases in a read that must be of high quality for the read to pass filter 
 
 * `--xenome_prefix`    
@@ -247,16 +247,16 @@ style msi stroke:#333,stroke-width:2px
 	* Comment: A GATK interval file covering WES target intervals. Used in calculating coverage metrics. This file can be the same as the interval file,  NOTE: This file MUST reflect the capture array used to generate your data. 
 
 * `--mismatch_penalty` 
-	* Default: `-B 8`                                                                                                                                                   
-	* Comment: The BWA penalty for a mismatch.                                                                                                                                                                                       
+	* Default: `-B 8`      
+	* Comment: The BWA penalty for a mismatch.                                          
 
 * `--call_val`         
-	* Default: `50`                                                                                                                                                     
+	* Default: `50`        
 	* Comment: The minimum phred-scaled confidence threshold at which variants should be called.                                                                                                                                     
 
 * `--ploidy_val`       
 	* Default: `"-ploidy 2"`                                                                                                                                            
-	* Comment: Sample ploidy                                                                                                                                                                                                         
+	* Comment: Sample ploidy                                                            
 
 * `--gnomad_ref`       
 	* Default: `'/projects/compsci/omics_share/human/GRCh38/genome/annotation/snps_indels/af-only-gnomad.hg38.vcf.gz'`                                                  
@@ -275,8 +275,8 @@ style msi stroke:#333,stroke-width:2px
 	* Comment: dbDNP index file.
 
 * `--gen_ver`          
-	* Default: `"hg38"`                                                                                                                                                 
-	* Comment: snpEff genome version.                                                                                                                                                      
+	* Default: `"hg38"`    
+	* Comment: snpEff genome version.         
 
 * `--snpEff_config`    
 	* Default: `'/projects/omics_share/human/GRCh38/genome/indices/snpEff_5_1/snpEff.config'`                                                                           
@@ -292,11 +292,11 @@ style msi stroke:#333,stroke-width:2px
 
 * `--dbNSFP`           
 	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/function/dbNSFP4.2a.gatk_formatted.txt.gz'`                                                       
-	* Comment: Used in variant annotation.                                                                                                                                                                              
+	* Comment: Used in variant annotation.                                 
 
 * `--cosmic`           
 	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/function/COSMICv95_Coding_Noncoding.gatk_formatted.vcf'`                                          
-	* Comment: COSMIC annotations.                                                                                                                                                                           
+	* Comment: COSMIC annotations.                              
 
 * `--cosmic_index`     
 	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/function/COSMICv95_Coding_Noncoding.gatk_formatted.vcf.gz.tbi'`                                   

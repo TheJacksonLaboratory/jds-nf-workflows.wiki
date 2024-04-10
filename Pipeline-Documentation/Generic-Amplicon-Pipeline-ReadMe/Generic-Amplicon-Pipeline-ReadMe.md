@@ -257,7 +257,7 @@ style qc stroke:#333,stroke-width:2px
 
 * `--gen_ver`          
 	* Default: `"hg38"`                                                                                                                 
-	* Comment: snpEff genome version. Sets to 'hg38' when * `--gen_org human`                                                                                                                                                
+	* Comment: snpEff genome version. Sets to 'hg38' when * `--gen_org human`   
 
 * `--snpEff_config`    
 	* Default: `"/projects/omics_share//human/GRCh38/genome/indices/snpEff_5_1/snpEff.config"`                                                

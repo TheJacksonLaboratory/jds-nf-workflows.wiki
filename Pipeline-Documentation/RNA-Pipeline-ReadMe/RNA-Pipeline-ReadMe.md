@@ -205,7 +205,7 @@ style qc stroke:#333,stroke-width:2px
 
 * `--extension`        
 	* Default: `.fastq.gz`                                                                                                                                  
-	* Comment: The expected extension for the input read files.                                                                                                                                                    
+	* Comment: The expected extension for the input read files.       
 
 * `--pattern`          
 	* Default: `"*_R{1,2}*"`                                                                                                                                
@@ -229,7 +229,7 @@ style qc stroke:#333,stroke-width:2px
 
 * `--gen_org`          
 	* Default: `mouse`                                                                                                                                      
-	* Comment: Options: `mouse` and `human`.                                                                                                                                                                       
+	* Comment: Options: `mouse` and `human`.                          
 
 * `--genome_build`     
 	* Default: `GRCm38`                                                                                                                                     
