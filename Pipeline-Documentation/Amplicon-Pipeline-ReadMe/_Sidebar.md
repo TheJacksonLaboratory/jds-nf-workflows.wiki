@@ -8,10 +8,10 @@
 
 ## [Pipeline Documentation](Pipeline-Documentation)
 
-* [Amplicon Sequencing](Amplicon-Pipeline-ReadMe)  
-    * [Overview](Amplicon-Pipeline-ReadMe#amplicon-sequencing-amplicon-documentation) 
-    * [Parameters](Amplicon-Pipeline-ReadMe#parameters-for-amplicon-pipeline) 
-    * [Default Outputs](Amplicon-Pipeline-ReadMe#pipeline-default-outputs) 
+* [Amplicon Sequencing](Fingerprint-Amplicon-Pipeline-ReadMe)  
+    * [Overview](Fingerprint-Amplicon-Pipeline-ReadMe#amplicon-sequencing-amplicon-documentation) 
+    * [Parameters](Fingerprint-Amplicon-Pipeline-ReadMe#parameters-for-amplicon-pipeline) 
+    * [Default Outputs](Fingerprint-Amplicon-Pipeline-ReadMe#pipeline-default-outputs) 
 
 * [Global Pipeline Configurations](Pipeline-Documentation#global-pipeline-configs-nextflowconfig)
 

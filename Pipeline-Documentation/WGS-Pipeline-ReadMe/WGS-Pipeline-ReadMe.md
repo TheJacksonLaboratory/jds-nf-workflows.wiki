@@ -2,7 +2,7 @@
 
 ## Whole Genome Sequencing Pipeline (--workflow wgs)   
 
-    •	Step 1: Jax Trimmer  
+    •	Step 1: FastP read and adapter trimming  
     •	Step 2: Get Read Group Information  
     •	Step 3: BWA-MEM Alignment  
     •	Step 4: Picard SortSam and Mark Duplicates  
@@ -50,7 +50,7 @@ Both Mouse and Human:
 ```mermaid
 flowchart TD
 	p1((Sample))
-	p2[JAX_TRIMMER]
+	p2[FASTP]
 	p3[FASTQC]
 	%% p5[READ_GROUPS]
 	p6[BWA_MEM]
@@ -128,7 +128,7 @@ style qc stroke:#333,stroke-width:2px
 ```mermaid
 flowchart TD
 	p1((Sample))
-	p2[JAX_TRIMMER]
+	p2[FASTP]
 	p3[FASTQC]
 	%% p5[READ_GROUPS]
 	p6[BWA_MEM]
@@ -219,126 +219,142 @@ style qc stroke:#333,stroke-width:2px
 
 ## Parameters for WGS Pipeline
 
-* `--pubdir`           
-	* Default: `/<PATH> `                                                                                                                    
-	* Comment: The directory that the saved outputs will be stored.
+* `--pubdir`  
+	* Default: `/<PATH>`  
+	* Comment: The directory that the saved outputs will be stored.  
 
-* `--organize_by`      
-	* Default: `sample`                                                                                                                      
-	* Comment: How to organize the output folder structure. Options: sample or analysis.
+* `--organize_by`  
+	* Default: `sample`  
+	* Comment: How to organize the output folder structure. Options: sample or analysis.  
 
-* `--cacheDir`         
-	* Default: `/projects/omics_share/meta/containers`                                                                                       
-	* Comment: This is directory that contains cached Singularity containers. JAX users should not change this parameter.
+* `--cacheDir`  
+	* Default: `/projects/omics_share/meta/containers`  
+	* Comment: This is directory that contains cached Singularity containers. JAX users should not change this parameter.  
 
-* `-w`                 
-	* Default: `/<PATH>`                                                                                                                     
-	* Comment: The directory that all intermediary files and nextflow processes utilize. This directory can become quite large. This should be a location on /fastscratch or other directory with ample storage.
+* `-w`  
+	* Default: `/<PATH>`  
+	* Comment: The directory that all intermediary files and nextflow processes utilize. This directory can become quite large. This should be a location on /fastscratch or other directory with ample storage.  
 
-* `--sample_folder`    
-	* Default: `/<PATH>`                                                                                                                     
-	* Comment: The path to the folder that contains all the samples to be run by the pipeline. The files in this path can also be symbolic links.                                                                          
+* `--sample_folder`  
+	* Default: `/<PATH>`  
+	* Comment: The path to the folder that contains all the samples to be run by the pipeline. The files in this path can also be symbolic links.  
 
-* `--extension`        
-	* Default: `.fastq.gz`                                                                                                                   
-	* Comment: The expected extension for the input read files.                                                                                                                                                            
+* `--extension`  
+	* Default: `.fastq.gz`  
+	* Comment: The expected extension for the input read files.  
 
-* `--pattern`          
-	* Default: `"*_R{1,2}*"`                                                                                                                 
-	* Comment: The expected R1 / R2 matching pattern. The default value will match reads with names like this `READ_NAME_R1_MoreText.fastq.gz` or `READ_NAME_R1.fastq.gz`                                                  
+* `--pattern`  
+	* Default: `"*_R{1,2}*"`  
+	* Comment: The expected R1 / R2 matching pattern. The default value will match reads with names like this `READ_NAME_R1_MoreText.fastq.gz` or `READ_NAME_R1.fastq.gz`  
 
-* `--read_type`        
-	* Default: `PE`                                                                                                                          
-	* Comment: Options: `PE` and `SE`. Default: `PE`. Type of reads: paired end (PE) or single end (SE).                                                                                                                   
+* `--read_type`  
+	* Default: `PE`  
+	* Comment: Options: `PE` and `SE`. Default: `PE`. Type of reads: paired end (PE) or single end (SE).  
 
-* `--concat_lanes`     
-	* Default: `false`                                                                                                                       
-	* Comment: Options: `false` and `true`. Default: `false`. If this boolean is specified, FASTQ files will be concatenated by sample. Used in cases where samples are divided across individual sequencing lanes.         
+* `--concat_lanes`  
+	* Default: `false`  
+	* Comment: Options: `false` and `true`. Default: `false`. If this boolean is specified, FASTQ files will be concatenated by sample. Used in cases where samples are divided across individual sequencing lanes.  
 
-* `--csv_input`        
-	* Default: null                                                                                                                          
-	* Comment: Provide a CSV manifest file with the header: "sampleID,lane,fastq_1,fastq_2". See below for an example file. Fastq_2 is optional and used only in PE data. Fastq files can either be absolute paths to local files, or URLs to remote files. If remote URLs are provided, * `--download_data` can be specified.
+* `--csv_input`  
+	* Default: null  
+	* Comment: Provide a CSV manifest file with the header: "sampleID,lane,fastq_1,fastq_2". See below for an example file. Fastq_2 is optional and used only in PE data. Fastq files can either be absolute paths to local files, or URLs to remote files. If remote URLs are provided, * `--download_data` can be specified.  
 
-* `--download_data`    
-	* Default: null                                                                                                                          
-	* Comment: Requires * `--csv_input`. When specified, read data in the CSV manifest will be downloaded from provided URLs with Aria2.
+* `--download_data`  
+	* Default: null  
+	* Comment: Requires * `--csv_input`. When specified, read data in the CSV manifest will be downloaded from provided URLs with Aria2.  
 
 * `--gen_org`          
-	* Default: `mouse`                                                                                                                       
-	* Comment: Options: `mouse` and `human`.                                                                                                                                                                               
+	* Default: `mouse`  
+	* Comment: Options: `mouse` and `human`.  
 
-* `--genome_build`     
-	* Default: `GRCm38`                                                                                                                      
-	* Comment: Mouse specific. Options: GRCm38 or GRCm39. If gen_org == human, build defaults to GRCh38.
+* `--genome_build`  
+	* Default: `GRCm38`  
+	* Comment: Mouse specific. Options: GRCm38 or GRCm39. If gen_org == human, build defaults to GRCh38.  
 
-* `--ref_fa`           
-	* Default: `'/projects/omics_share/mouse/GRCm38/genome/sequence/ensembl/v102/Mus_musculus.GRCm38.dna.toplevel.fa'`                       
-	* Comment: The reference fasta to be used throughout the process for alignment as well as any downstream analysis, points to human reference when * `--gen_org human`. JAX users should not change this parameter.       
+* `--deduplicate_reads`  
+	* Default: `false`  
+	* Comment: Options: false, true. If specified, run bbmap clumpify on input reads. Clumpify will deduplicate reads prior to trimming. This can help with mapping and downstream steps when analyzing high coverage WGS data.  
 
-* `--ref_fa_indices`   
-	* Default: `'/projects/omics_share/mouse/GRCm38/genome/indices/ensembl/v102/bwa/Mus_musculus.GRCm38.dna.toplevel.fa'`                    
-	* Comment: Pre-compiled BWA index files, points to human reference when * `--gen_org human`. JAX users should not change this parameter.                                                                                 
+* `--coverage_cap` 
+	* Default: `null` 
+	* Comment: If an integer value is specified, jvarkit 'Biostar154220' is used to cap coverage at the that value. See: http://lindenb.github.io/jvarkit/Biostar154220.html  
+
+* `--primary_chrom_bed`  
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/genome/annotation/intervals/Homo_sapiens_assembly38.primary_chrom.bed'`  
+	* Comment: A bed file containing the primary chromsomes with positions. Used in limiting jvarkit 'Biostar154220' to those regions with expected coverage.  
+
+* `--quality_phred`  
+	* Default: `15`  
+	* Comment:  The quality value that is required for a base to pass. Default: 15 which is a phred quality score of >=Q15.  
+
+* `--unqualified_perc`  
+	* Default: `40`  
+	* Comment: Percent of bases that are allowed to be unqualified (0~100). Default: 40 which is 40%.  
+
+* `--detect_adapter_for_pe`  
+	* Default: `false`  
+	* Comment: If true, adapter auto-detection is used for paired end data. By default, paired-end data adapter sequence auto-detection is disabled as the adapters can be trimmed by overlap analysis. However, --detect_adapter_for_pe will enable it. Fastp will run a little slower if you specify the sequence adapters or enable adapter auto-detection, but usually result in a slightly cleaner output, since the overlap analysis may fail due to sequencing errors or adapter dimers.  
+
+* `--ref_fa`  
+	* Default: `'/projects/omics_share/mouse/GRCm38/genome/sequence/ensembl/v102/Mus_musculus.GRCm38.dna.toplevel.fa'`  
+	* Comment: The reference fasta to be used throughout the process for alignment as well as any downstream analysis, points to human reference when * `--gen_org human`. JAX users should not change this parameter.  
+
+* `--ref_fa_indices`  
+	* Default: `'/projects/omics_share/mouse/GRCm38/genome/indices/ensembl/v102/bwa/Mus_musculus.GRCm38.dna.toplevel.fa'`  
+	* Comment: Pre-compiled BWA index files, points to human reference when * `--gen_org human`. JAX users should not change this parameter.  
 
 * `--chrom_contigs`    
 	* Default: `'/projects/omics_share/mouse/GRCm38/genome/sequence/ensembl/v102/Mus_musculus.GRCm38.dna.toplevel.primaryChr.contig_list'`   
 	* Comment: A list of primary chromosomes, present in the reference file, points to human reference when * `--gen_org human`. Used to scatter variant calling by chromosome. JAX users should not change this parameter.  
 
-* `--min_pct_hq_reads` 
-	* Default: `0.0`                                                                                                                         
-	* Comment: The minimum percent of high-quality reads passing when trimming the fastq files.                                                                                                                            
+* `--mismatch_penalty`  
+	* Default: `-B 8`  
+	* Comment: The BWA penalty for a mismatch.  
 
-* `--hq_pct `          
-	* Default: `70`                                                                                                                          
-	* Comment: Percent of bases in a read that must be of high quality for the read to pass filter 
+* `--call_val`  
+	* Default: `50`  
+	* Comment: The minimum phred-scaled confidence threshold at which variants should be called.  
 
-* `--mismatch_penalty` 
-	* Default: `-B 8`                                                                                                                        
-	* Comment: The BWA penalty for a mismatch.                                                                                                                                                                             
+* `--ploidy_val`  
+	* Default: `"-ploidy 2"`  
+	* Comment: Sample ploidy  
 
-* `--call_val`         
-	* Default: `50`                                                                                                                          
-	* Comment: The minimum phred-scaled confidence threshold at which variants should be called.                                                                                                                           
+* `--dbSNP`  
+	* Default: `'/projects/omics_share/mouse/GRCm38/genome/annotation/snps_indels/GCA_000001635.6_current_ids.vcf.gz'`  
+	* Comment: The dbSNP database contains known single nucleotide polymorphisms, and is used in the annotation of known variants. Points to human dbSNP when * `--gen_org human`.  
 
-* `--ploidy_val`       
-	* Default: `"-ploidy 2"`                                                                                                                 
-	* Comment: Sample ploidy                                                                                                                                                                                               
-
-* `--dbSNP`            
-	* Default: `'/projects/omics_share/mouse/GRCm38/genome/annotation/snps_indels/GCA_000001635.6_current_ids.vcf.gz'`                       
-	* Comment: The dbSNP database contains known single nucleotide polymorphisms, and is used in the annotation of known variants. Points to human dbSNP when * `--gen_org human`.                                           
-
-* `--gen_ver`          
-	* Default: `"GRCm38.99"`                                                                                                                 
-	* Comment: snpEff genome version. Sets to 'hg38' when * `--gen_org human`                                                                                                                                                
+* `--gen_ver`  
+	* Default: `"GRCm38.99"`  
+	* Comment: snpEff genome version. Sets to 'hg38' when * `--gen_org human`  
 
 * `--snpEff_config`    
-	* Default: `"/projects/omics_share/mouse/GRCm38/genome/indices/snpEff_5_1/snpEff.config"`                                                
-	* Comment: The configuration file used while running snpEff, points to human snpEff file when * `--gen_org human`. JAX users should not change this parameter.                                                           
-
+	* Default: `"/projects/omics_share/mouse/GRCm38/genome/indices/snpEff_5_1/snpEff.config"`  
+	* Comment: The configuration file used while running snpEff, points to human snpEff file when * `--gen_org human`. JAX users should not change this parameter.  
 
 * `--gold_std_indels`  
-	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/snps_indels/Mills_and_1000G_gold_standard.indels.hg38.vcf.gz’`         
-	* Comment: Human Only - Used in GATK BaseRecalibrator. JAX users should not change this parameter.                                                                                                                     
+	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/snps_indels/Mills_and_1000G_gold_standard.indels.hg38.vcf.gz’`  
+	* Comment: Human Only - Used in GATK BaseRecalibrator. JAX users should not change this parameter.  
 
-* `--phase1_1000G`     
-	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/snps_indels/1000G_phase1.snps.high_confidence.hg38.vcf.gz'`            
-	* Comment: Human Only - Used in GATK BaseRecalibrator. JAX users should not change this parameter.                                                                                                                     
+* `--phase1_1000G`  
+	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/snps_indels/1000G_phase1.snps.high_confidence.hg38.vcf.gz'`  
+	* Comment: Human Only - Used in GATK BaseRecalibrator. JAX users should not change this parameter.  
 
-* `--dbNSFP`           
-	* Default: `'/projects/omics_share/mouse/GRCm38/genome/annotation/snps_indels/GCA_000001635.6_current_ids.vcf.gz'`                            
-	* Comment: Used in variant annotation.                                                                                                                                                                              
+* `--dbNSFP`  
+	* Default: `'/projects/omics_share/mouse/GRCm38/genome/annotation/snps_indels/GCA_000001635.6_current_ids.vcf.gz'`  
+	* Comment: Used in variant annotation.  
 
 * `--dbSNP_index`
-	* Default: '/projects/omics_share/mouse/GRCm38/genome/annotation/snps_indels/GCA_000001635.6_current_ids.vcf.gz.tbi'
-	* Comment: Index file for dbSNP
+	* Default: '/projects/omics_share/mouse/GRCm38/genome/annotation/snps_indels/GCA_000001635.6_current_ids.vcf.gz.tbi'  
+	* Comment: Index file for dbSNP  
 
-* `--cosmic`           
-	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/function/COSMICv95_Coding_Noncoding.gatk_formatted.vcf'`               
-	* Comment: Human Only - Used in variant annotation.     
+* `--cosmic`  
+	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/function/COSMICv95_Coding_Noncoding.gatk_formatted.vcf'`  
+	* Comment: Human Only - Used in variant annotation.  
 
-* `--cosmic_index` 
-	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/function/COSMICv95_Coding_Noncoding.gatk_formatted.vcf.gz.tbi'`
-	* Comment: Human Only - Index file for cosmic annotation file.    
+* `--cosmic_index`  
+	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/function/COSMICv95_Coding_Noncoding.gatk_formatted.vcf.gz.tbi'`  
+	* Comment: Human Only - Index file for cosmic annotation file.  
+
 # Pipeline Default Outputs 
 
 **NOTE:** `*` Represents a wild card that is a placeholder for values that will be filled by input file names and/or parameters when the pipeline is run. 
@@ -356,11 +372,10 @@ style qc stroke:#333,stroke-width:2px
 | `*/*SNP_INDEL_filtered_unannotated_final.vcf`  | Final VCF file, with filtered unannotated INDEL and SNP calls                                                                                  |
 | `*/*SNP_INDEL_filtered_annotated_final.vcf`    | Final VCF file, with filtered SNPeff annotated INDEL and SNP calls. See SNPEff notes below                                                     |
 | `*/*_snpsift_finalTable.txt`                   | Extracted fields from final VCF, in tabular format. From SNPSIFT_EXTRACTFIELDS                                                                 |
-| `*/stats/*.fastq.gz_stat`                      | Statistics output from quality trimming using JAX_TRIMMER process                                                                            |
+| `*/stats/*fastp_report.html`                   | FastP trimming metrics                                                                                                                         |
 | `*/stats/*_dup_metrics.txt`                    | Duplicate metrics from PICARD_MARKDUPLICATES                                                                                                   |
 | `*/stats/*_recal_data.table`                   | (human only) recalibrated table for BQSR from GATK_BASERECALIBRATOR                                                                            |
 | `*/stats/*_AlignmentMetrics.txt`               | Alignment metrics from PICARD_COLLECTALIGNMENTSUMARYMETRICS                                                                                    |
-| `*/stats/*_summary_stats.txt`                  | Concatenated summary stats from AGGREGATE_STATS. Includes stats from: JAX_TRIMMER, PICARD_MARKDUPLICATES, PICARD_COLLECTALIGNMENTSUMARYMETRICS |
 
 **NOTE:** In the final VCF file `*/*_GATKcombined.vcf`, the number of variants, will not match un-annotated variant counts (e.g., `*/*_variants_raw.vcf`). This difference in variant count is a function of SNPeff annotation. 
 

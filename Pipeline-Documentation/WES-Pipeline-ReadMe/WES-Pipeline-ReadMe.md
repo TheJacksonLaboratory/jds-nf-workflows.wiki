@@ -2,7 +2,7 @@
 
 ## Whole Exome Sequencing Pipeline (--workflow wes)  
 
-    •	Step 1: Jax Trimmer  
+    •	Step 1: FastP read and adapter trimming   
     •	Step 2: Get Read Group Information  
     •	Step 3: BWA-MEM Alignment  
     •	Step 4: Variant Preprocessing (Picard sortsam/mark duplicates)  
@@ -32,7 +32,7 @@ Both Mouse and Human:
 ```mermaid
 flowchart TD
 	p1((Sample))
-	p2[JAX_TRIMMER]
+	p2[FASTP]
 	p3[FASTQC]
 	p6[BWA_MEM]
     o1([Genomic BAM]):::output
@@ -101,7 +101,7 @@ style qc stroke:#333,stroke-width:2px
 ```mermaid
 flowchart TD
 	p1((Sample))
-	p2[JAX_TRIMMER]
+	p2[FASTP]
 	p3[FASTQC]
 	%% p5[READ_GROUPS]
 	p6[BWA_MEM]
@@ -257,13 +257,17 @@ style qc stroke:#333,stroke-width:2px
 	* Default: `'/projects/omics_share/mouse/GRCm38/genome/indices/ensembl/v102/bwa/Mus_musculus.GRCm38.dna.toplevel.fa'`                    
 	* Comment: Pre-compiled BWA index files, points to human reference when * `--gen_org human`. JAX users should not change this parameter.                                                                                           
 
-* `--min_pct_hq_reads` 
-	* Default: `0.0`                                                                                                                         
-	* Comment: The minimum percent of high-quality reads passing when trimming the fastq files.                                                                                                                                      
+* `--quality_phred`  
+	* Default: `15`  
+	* Comment:  The quality value that is required for a base to pass. Default: 15 which is a phred quality score of >=Q15.  
 
-* `--hq_pct`           
-	* Default: `70`                                                                                                                          
-	* Comment: Percent of bases in a read that must be of high quality for the read to pass filter 
+* `--unqualified_perc`           
+	* Default: `40`                                                                                                                                         
+	* Comment: Percent of bases that are allowed to be unqualified (0~100). Default: 40 which is 40%.  
+
+* `--detect_adapter_for_pe`           
+	* Default: `false`                                                                                                                                         
+	* Comment: If true, adapter auto-detection is used for paired end data. By default, paired-end data adapter sequence auto-detection is disabled as the adapters can be trimmed by overlap analysis. However, --detect_adapter_for_pe will enable it. Fastp will run a little slower if you specify the sequence adapters or enable adapter auto-detection, but usually result in a slightly cleaner output, since the overlap analysis may fail due to sequencing errors or adapter dimers.  
 
 * `--target_gatk`      
 	* Default: `'/projects/omics_share/mouse/GRCm38/supporting_files/mm10Exome_v4_12-19.1.mm10.baits_and_targets.bare.bed'`                  
@@ -344,11 +348,10 @@ style qc stroke:#333,stroke-width:2px
 | `*/*SNP_INDEL_filtered_unannotated_final.vcf`  | Final VCF file, with filtered unannotated INDEL and SNP calls                                                             |
 | `*/*SNP_INDEL_filtered_annotated_final.vcf`    | Final VCF file, with filtered SNPeff annotated INDEL and SNP calls. See SNPEff notes below                                |
 | `*/*_snpsift_finalTable.txt`                   | Extracted fields from final VCF, in tabular format. From SNPSIFT_EXTRACTFIELDS                                            |
-| `*/stats/*.fastq.gz_stat`                      | Statistics output from quality trimming using JAX_TRIMMER process                                                       |
+| `*/stats/*fastp_report.html`                   | FastP trimming metrics                                                                                                    |
 | `*/stats/*_dup_metrics.txt`                    | Duplicate metrics from PICARD_MARKDUPLICATES                                                                              |
 | `*/stats/*_recal_data.table`                   | (human only) recalibrated table for BQSR from GATK_BASERECALIBRATOR                                                       |
 | `*/stats/*_CoverageMetrics.txt`                | Coverage metrics from PICARD_COLLECTHSMETRICS                                                                             |
-| `*/stats/*_summary_stats.txt`                  | Concatenated stats from AGGREGATE_STATS. Includes stats from: JAX_TRIMMER, PICARD_COLLECTHSMETRICS, PICARD_MARKDUPLICATES |
 
 **NOTE:** In the final VCF file `*/*_GATKcombined.vcf`, the number of variants, will not match un-annotated variant counts (e.g., `*/*_variants_raw.vcf`). This difference in variant count is a function of SNPeff annotation. 
 

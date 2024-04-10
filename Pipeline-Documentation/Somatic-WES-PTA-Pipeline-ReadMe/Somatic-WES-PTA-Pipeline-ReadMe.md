@@ -1,35 +1,38 @@
-# PDX Whole Exome Sequencing (WES) Documentation
+# Somatic Whole Exome Sequencing (WES) Documentation
 
-## PDX WES Pipeline (--workflow pdx_wes)
-    •	Step 1: Jax Trimmer  
-    •	Step 2: Get Read Group Information  
-    •	Step 3: Xenome human / mouse read disambiguation   
-    •	Step 4: BWA-MEM Alignment  
+## Somatic WES Pipeline (--workflow somatic_wes)  
+    •	Step 1: FastP read and adapter trimming    
+    •	Step 2: Get Read Group Information   
+    •	Step 3 (optional, run for PDX): Xenome human / mouse read disambiguation    
+    •	Step 4: BWA-MEM Alignment   
     •	Step 5: Variant Preprocessing - Part 1 (Picard sortsam/mark duplicates)  
     •	Step 6: Variant Pre-Processing – Part 2 (GATK Base Recalibrator Apply BQSR)  
-    •	Step 7: Variant Calling (GATK Mutect2)  
-    •	Step 8: Variant Filtration (GATK FilterMutectCalls)   
-    •	Step 9: Post Variant Calling Annotation - Part 1 (Cosmic, SnpEff, SnpSift)    
-    •	Step 10: Picard Collect HS Metrics  
-    •	Step 11: MultiQC report generation  
+    •	Step 7: Sample contamination analysis & if FFPE: read orientation modeling
+	•	Step 7: Variant Pre-Processing – Part 2 (GATK Base Recalibrator Apply BQSR)  	 
+	•	Step : Variant Calling (GATK Mutect2)  
+    •	Step : Variant Filtration (GATK FilterMutectCalls)   
+    •	Step : Post Variant Calling Annotation - Part 1 (Cosmic, SnpEff, SnpSift)    
+    •	Step : Picard Collect HS Metrics  
+    •	Step : MultiQC report generation  
 
 ```mermaid
 flowchart TD
 	p1((Sample))
-	p2[JAX_TRIMMER]
+	p2[FASTP]
 	p3[FASTQC]
 	p4[XENOME_CLASSIFY]
-	%% p5[READ_GROUPS]
 	p6[BWA_MEM]
     o1([Genomic BAM]):::output
     p7[PICARD_SORTSAM]
 	p8[PICARD_MARKDUPLICATES]
 	p9[GATK_BASERECALIBRATOR]
 	p10[GATK_APPLYBQSR]
+    pn1[GATK_GETPILEUPSUMMARIES]
+    pn2[GATK_CALCULATECONTAMINATION]
+    pn3[GATK_LEARNREADORIENTATIONMODEL]
 	p11[PICARD_COLLECTHSMETRICS]
 	p12[MSISENSOR2_MSI]
     o2([MSI Status]):::output
-	%% p13[GATK_GETSAMPLENAME]
 	p14[GATK_MUTECT2]
     p15[GATK_FILTERMUECTCALLS]
     o3([Raw Variant Calls]):::output
@@ -57,9 +60,10 @@ flowchart TD
     o7([MultiQC Report]):::output
     p1 --> |Raw Reads| p2
     subgraph alignment [  ]
-    p2 --> p4
+    p2 -.PDX.-> p4
+    p2 --Non PDX--> p6
     %% p2 --> p5
-    p4 --> |Human Reads| p6
+    p4 -..-> |PDX:\nHuman Reads| p6
     %% p5 --> p6
     p6 --> p7
     p7 --> p8
@@ -67,15 +71,19 @@ flowchart TD
     p9 --> p10
     p10 --> o1
     end
-    subgraph calling [  ]
+    subgraph msi [  ]
     o1 --> p12
     p12 --> o2
     end
-    subgraph msi [  ]
-    %% o1 --> p13
+
+    subgraph calling [  ]
     o1 --> p14
-    %% p13 --> p14
+    o1 --> pn1
+    pn1 --> pn2
+    o1 -.FFPE.-> pn3
     p14 --> p15
+    pn2 --> p15
+    pn3 -.FFPE.-> p15
     p15 --> o3
     o3 --> p16
     o3 --> p18
@@ -105,7 +113,7 @@ flowchart TD
     o1 --> p11
     p2 --> p33
     p3 --> p33
-    p4 --> p33
+    p4 -.PDX.-> p33
     p8 --> p33
     p9 --> p33
     p11 --> p33
@@ -113,14 +121,34 @@ flowchart TD
     p33 --> o7
     end
 
+	an3[BCFTOOLS_MPILEUP]
+	an4[BCFTOOLS_CALL]
+	an5[BCFTOOLS_FILTER]
+    an6[BCFTOOLS_ANNOTATE]
+    an7[VCF2EIGENSTRAT]
+    an8[SNPWEIGHTS_INFERANC]
+    
+    ano1([Genetic Ancestry Estimation]):::output
+ 
+    subgraph ancestry [  ]
+    o1 --> an3
+    an3 --> an4
+    an4 --> an5
+    an5 --> an6
+    an6 --> an7
+    an7 --> an8
+    an8 --> ano1
+    end
+
 classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
 style alignment stroke:#333,stroke-width:2px
 style calling stroke:#333,stroke-width:2px
+style ancestry stroke:#333,stroke-width:2px
 style qc stroke:#333,stroke-width:2px
 style msi stroke:#333,stroke-width:2px
 ```
 
-## Parameters for PDX WES Pipeline  
+## Parameters for Somatic WES Pipeline  
 
 * `--pubdir`           
 	* Default: `/<PATH> `                                                                                                                                               
@@ -189,6 +217,22 @@ style msi stroke:#333,stroke-width:2px
 * `--xenome_prefix`    
 	* Default: `/projects/compsci/omics_share/human/GRCh38/supporting_files/xenome/trans_human_GRCh38_84_NOD_based_on_mm10_k25`                                         
 	* Comment: Xenome index for deconvolution of human and mouse reads. 
+
+* `--genotype_targets`           
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/ancestry_panel/snp_panel_v2_targets_annotations.snpwt.bed.gz'`                                                                 
+	* Comment: Target SNP bed file for the ancestry panel. Can contain annotation information.                   
+
+* `--snpID_list`           
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/ancestry_panel/snp_panel_v2.list'`                                                                
+	* Comment: Target SNPs in list used in BCFtools filtering step.                 
+
+* `--snp_annotations`           
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/ancestry_panel/snp_panel_v2_targets_annotations.snpwt.bed.gz'`                                                                
+	* Comment: Target SNP bed file with annotations for the ancestry panel.                 
+
+* `--snpweights_panel`           
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/ancestry_panel/ancestry_panel_v2.snpwt'`                                                                
+	* Comment: SNP weights panel in the appropriate format.                 
 
 * `--target_gatk`      
 	* Default: `'/projects/omics_share/human/GRCh38/supporting_files/capture_kit_files/agilent/v7/S31285117_MergedProbes_no_gene_names.bed'`                            
@@ -284,11 +328,10 @@ style msi stroke:#333,stroke-width:2px
 | `*/*SNP_INDEL_filtered_unannotated_final.vcf`  | Final VCF file, with filtered unannotated INDEL and SNP calls                                                             |
 | `*/*SNP_INDEL_filtered_annotated_final.vcf`    | Final VCF file, with filtered SNPeff annotated INDEL and SNP calls. See SNPEff notes below                                |
 | `*/*_snpsift_finalTable.txt`                   | Extracted fields from final VCF, in tabular format. From SNPSIFT_EXTRACTFIELDS                                            |
-| `*/stats/*.fastq.gz_stat`                      | Statistics output from quality trimming using JAX_TRIMMER process                                                         |
+| `*/stats/*fastp_report.html`                   | FastP trimming metrics                                                                                                    |
 | `*/stats/*_dup_metrics.txt`                    | Duplicate metrics from PICARD_MARKDUPLICATES                                                                              |
 | `*/stats/*_recal_data.table`                   | Recalibrated table for BQSR from GATK_BASERECALIBRATOR                                                                    |
 | `*/stats/*_CoverageMetrics.txt`                | Coverage metrics from PICARD_COLLECTHSMETRICS                                                                             |
-| `*/stats/*_summary_stats.txt`                  | Concatenated stats from AGGREGATE_STATS. Includes stats from: JAX_TRIMMER, PICARD_COLLECTHSMETRICS, PICARD_MARKDUPLICATES |
 
 **NOTE:** In the final VCF file `*/*_GATKcombined.vcf`, the number of variants, will not match un-annotated variant counts (e.g., `*/*_variants_raw.vcf`). This difference in variant count is a function of SNPeff annotation. 
 
@@ -363,3 +406,8 @@ Sample_42,Lane_2,/path/to/sample_42_002_R1.fastq.gz
 Sample_101,Lane_1,/path/to/sample_101_001_R1.fastq.gz
 Sample_10191,Lane_1,/path/to/sample_10191_001_R1.fastq.gz
 ```
+
+
+
+
+#### NOTE THAT FOR PTA SOMATIC WES, THE SEX FIELD IS USED FOR CNV ANALYSIS. 

@@ -6,10 +6,10 @@
 
 <h2><a href="https://github.com/TheJacksonLaboratory/cs-nf-pipelines/wiki/Pipeline-Documentation">Pipeline Documentation</a></h2>
 
-* [PDX Whole Exome Sequencing](PDX-WES-Pipeline-ReadMe)  
-    * [Overview](PDX-WES-Pipeline-ReadMe#pdx-wes-pipeline---workflow-pdx_wes) 
-    * [Parameters](PDX-WES-Pipeline-ReadMe#parameters-for-pdx-wes-pipeline) 
-    * [Default Outputs](PDX-WES-Pipeline-ReadMe#pipeline-default-outputs) 
+* [Somatic Whole Exome Sequencing](Somatic-WES-Pipeline-ReadMe)  
+    * [Overview](Somatic-WES-Pipeline-ReadMe#somatic-wes-pipeline---workflow-somatic_wes) 
+    * [Parameters](Somatic-WES-Pipeline-ReadMe#parameters-for-somatic-wes-pipeline) 
+    * [Default Outputs](Somatic-WES-Pipeline-ReadMe#pipeline-default-outputs) 
 
 * [Global Pipeline Configurations](Pipeline-Documentation#global-pipeline-configs-nextflowconfig)
 

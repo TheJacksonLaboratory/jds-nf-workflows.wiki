@@ -7,7 +7,8 @@ Currently Supported Workflows:
 
 <details open><summary>NGS-Ops Pipelines:</summary>
 
-1. [Amplicon Sequencing: `amplicon`](Amplicon-Pipeline-ReadMe)  
+1. [Amplicon Sequencing - xGen Sample Identification: `amplicon`](Fingerprint-Amplicon-Pipeline-ReadMe)  
+1. [Amplicon Sequencing - General PCR / Target Panel](Generic-Amplicon-Pipeline-ReadMe)  
 1. [ATAC Sequencing: `atac`](ATAC-Pipeline-ReadMe)  
 1. [ChIP Sequencing: `chipseq`](ChIP-Pipeline-ReadMe)  
 1. [RNA sequencing: `rnaseq`](RNA-Pipeline-ReadMe)  
@@ -34,8 +35,8 @@ Currently Supported Workflows:
 
 # Quick Start for JAX Users
 
-1)	Secure shell login to Sumner:    
-`ssh login.sumner.jax.org`
+1)	Secure shell login to Sumner2:    
+`ssh login.sumner2.jax.org`
 
 2) Connect to a compute node:  
 `srun -p compute -q batch -N 1 -n 1 --mem 2G -t 08:00:00 --pty bash` 
@@ -69,7 +70,7 @@ module load nextflow
 
 # RUN TEST PIPELINE
 nextflow main.nf \
--profile sumner \
+-profile sumner2 \
 --workflow rnaseq \
 --gen_org mouse \
 --sample_folder 'test/rna/mouse' \
@@ -114,7 +115,7 @@ Alternative method for local Nextflow install: See [Nextflow Installation](Nextf
 3) The pipeline can be run as follows: 
 
 ```
-nextflow run TheJacksonLaboratory/cs-nf-pipelines -r v0.3.1 --workflow rnaseq --gen_org mouse --sample_folder '/home/${USER}/.nextflow/assets/TheJacksonLaboratory/cs-nf-pipelines/test/rna/mouse' --pubdir '/fastscratch/outputDir' -w '/fastscratch/outputDir/work'
+nextflow run TheJacksonLaboratory/cs-nf-pipelines -r v0.6.0 --workflow rnaseq --gen_org mouse --sample_folder '/home/${USER}/.nextflow/assets/TheJacksonLaboratory/cs-nf-pipelines/test/rna/mouse' --pubdir '/fastscratch/outputDir' -w '/fastscratch/outputDir/work'
 ```
 
 4) Pipelines are by default pulled to: `/home/<USERNAME>/.nextflow/assets/TheJacksonLaboratory/cs-nf-pipelines` and to run the test data, you must add your user change this to reflect your user name. 
@@ -127,9 +128,10 @@ nextflow run TheJacksonLaboratory/cs-nf-pipelines -r v0.3.1 --workflow rnaseq --
 
 These parameters are utilized by all pipelines
 
-| Parameter       | Default                                 | Description                                                                                                                                                                                        |
-| --------------- | --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--profile`     | `sumner`                                | This is the main parameter that will set runtime options relating to the HPC environment being used.                                      |
-| `--workflow`    | `rnaseq`                                | This is the main parameter that will set the pipeline in motion.                                                                                                 |
-| `--help`        | NA                                      | When this flag is used, pipeline will print help information and quit.                                                                                                                             |
+| Parameter       | Default   | Description  |
+| --------------- | --------- | ------------ |
+| `--profile`         | `sumner2`   | This is the main parameter that will set runtime options relating to the HPC environment being used.   |
+| `--workflow`        | `Not_Specified`   | This specifies the workflow to be run. See wiki sidebard for available workflows. |
+| `--reference_cache` | `/projects/omics_share` | This is the location of all reference files specified in workflow configs. | 
+| `--help`            | NA | When this flag is used, pipeline will print help information and quit.   |
 
