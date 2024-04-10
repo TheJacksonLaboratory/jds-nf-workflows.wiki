@@ -17,7 +17,8 @@ Currently Supported Workflows:
 1. [Whole Exome Sequencing: `wes`](WES-Pipeline-ReadMe)  
 1. [PDX Whole Exome Sequencing: `pdx_wes`](PDX-WES-Pipeline-ReadMe)  
 1. [Whole Genome Sequencing: `wgs`](WGS-Pipeline-ReadMe)  
-1. [Paired Tumor Analysis: `pta`](PTA-Pipeline-ReadMe)  
+1. [Paired Tumor Analysis: `pta`](PTA-Pipeline-ReadMe)
+1. [MMRSVD Germline SV: `germline_sv`](MMRSVD-GERMLINE-SV-Pipeline-ReadMe)  
 
 </details>
 

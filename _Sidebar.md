@@ -30,6 +30,8 @@
 
 * [Paired Tumor Analysis: `pta`](PTA-Pipeline-ReadMe)  
 
+* [MMRSVD Germline SV: `germline_sv`](MMRSVD-GERMLINE-SV-Pipeline-ReadMe)  
+
 </details>
 
 <details open><summary>Genetic Diversity Analysis Suite</summary>
