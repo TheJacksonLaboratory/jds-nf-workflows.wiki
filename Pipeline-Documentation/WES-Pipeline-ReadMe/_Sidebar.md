@@ -6,7 +6,7 @@
 
 <h2><a href="https://github.com/TheJacksonLaboratory/cs-nf-pipelines/wiki/Pipeline-Documentation">Pipeline Documentation</a></h2>
 
-* [Whole Exome Sequencing ](WES-Pipeline-ReadMe)  
+* [Whole Exome Sequencing](WES-Pipeline-ReadMe)  
     * [Overview](WES-Pipeline-ReadMe#whole-exome-sequencing-pipeline---workflow-wes) 
     * [Parameters](WES-Pipeline-ReadMe#parameters-for-wes-pipeline) 
     * [Default Outputs](WES-Pipeline-ReadMe#pipeline-default-outputs)

@@ -6,10 +6,10 @@
 
 <h2><a href="https://github.com/TheJacksonLaboratory/cs-nf-pipelines/wiki/Pipeline-Documentation">Pipeline Documentation</a></h2>
 
-* [Somatic Whole Exome Sequencing](Somatic-WES-Pipeline-ReadMe)  
-    * [Overview](Somatic-WES-Pipeline-ReadMe#somatic-wes-pipeline---workflow-somatic_wes) 
-    * [Parameters](Somatic-WES-Pipeline-ReadMe#parameters-for-somatic-wes-pipeline) 
-    * [Default Outputs](Somatic-WES-Pipeline-ReadMe#pipeline-default-outputs) 
+* [Somatic Whole Exome Sequencing: Paired Tumor Sample](Somatic-WES-PTA-Pipeline-ReadMe)  
+    * [Overview](Somatic-WES-PTA-Pipeline-ReadMe#somatic-wes-pta-pipeline---workflow-somatic_wes_pta) 
+    * [Parameters](Somatic-WES-PTA-Pipeline-ReadMe#parameters-for-somatic-wes-pta-pipeline) 
+    * [Default Outputs](Somatic-WES-PTA-Pipeline-ReadMe#pipeline-default-outputs) 
 
 * [Global Pipeline Configurations](Pipeline-Documentation#global-pipeline-configs-nextflowconfig)
 

@@ -1,19 +1,21 @@
 # Somatic Whole Exome Sequencing (WES) Documentation
 
 ## Somatic WES Pipeline (--workflow somatic_wes)  
-    •	Step 1: FastP read and adapter trimming  
+    •	Step 1: FastP read and adapter trimming    
     •	Step 2: Get Read Group Information   
     •	Step 3 (optional, run for PDX): Xenome human / mouse read disambiguation    
     •	Step 4: BWA-MEM Alignment   
     •	Step 5: Variant Preprocessing - Part 1 (Picard sortsam/mark duplicates)  
     •	Step 6: Variant Pre-Processing – Part 2 (GATK Base Recalibrator Apply BQSR)  
     •	Step 7: Sample contamination analysis & if FFPE: read orientation modeling
-	•	Step 7: Variant Pre-Processing – Part 2 (GATK Base Recalibrator Apply BQSR)  	 
-	•	Step : Variant Calling (GATK Mutect2)  
-    •	Step : Variant Filtration (GATK FilterMutectCalls)   
-    •	Step : Post Variant Calling Annotation - Part 1 (Cosmic, SnpEff, SnpSift)    
-    •	Step : Picard Collect HS Metrics  
-    •	Step : MultiQC report generation  
+	•	Step 8: Variant Pre-Processing – Part 2 (GATK Base Recalibrator Apply BQSR)  	
+	•	Step 9: Microsatellite Instability analysis with MSIsensor2   	
+	•	Step 10: Variant Calling (GATK Mutect2)  
+    •	Step 11: Variant Filtration (GATK FilterMutectCalls)   
+    •	Step 12: Post Variant Calling Annotation - Part 1 (Cosmic, SnpEff, SnpSift)    
+	•	Step 13: Tumor mutation burden calling   	
+    •	Step 14: Picard Collect HS Metrics  
+    •	Step 15: MultiQC report generation  
 
 ```mermaid
 flowchart TD
