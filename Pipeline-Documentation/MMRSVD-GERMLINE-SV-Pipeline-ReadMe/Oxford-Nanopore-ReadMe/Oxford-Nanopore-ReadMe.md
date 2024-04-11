@@ -1,6 +1,7 @@
-# MMRSVD Germline SV (ONT) Documentation
+# MMRSVD Germline Structural Variant (SV): Oxford Nanopore (ONT) Documentation
 
-## MMRSVD Germline SV Oxford Nanopore Data Pipeline (--workflow germline_sv, --data_type ont)
+## SV Analysis Pipeline: Oxford Nanopore Data  
+## (--workflow germline_sv, --data_type ont)  
 
 For input sample: 
 

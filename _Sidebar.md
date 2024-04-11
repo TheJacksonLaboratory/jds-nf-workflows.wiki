@@ -10,7 +10,9 @@
 
 <details open><summary>NGS-Ops Workflows</summary>
 
-* [Amplicon Sequencing: `amplicon`](Amplicon-Pipeline-ReadMe)  
+* [Amplicon Sequencing: xGen Sample ID `amplicon`](Fingerprint-Amplicon-Pipeline-ReadMe)  
+
+* [Amplicon Sequencing: Generic PCR/Target `amplicon_generic`](Generic-Amplicon-Pipeline-ReadMe)  
 
 * [ATAC Sequencing: `atac`](ATAC-Pipeline-ReadMe)  
 
@@ -24,13 +26,15 @@
 
 * [Whole Exome Sequencing: `wes`](WES-Pipeline-ReadMe)  
 
-* [PDX Whole Exome Sequencing: `pdx_wes`](PDX-WES-Pipeline-ReadMe)  
+* [Somatic Whole Exome Sequencing: `somatic_wes`](Somatic-WES-Pipeline-ReadMe)  
+
+* [Somatic Paired Tumor Whole Exome Sequencing: `somatic_wes_pta`](Somatic-WES-PTA-Pipeline-ReadMe)  
 
 * [Whole Genome Sequencing: `wgs`](WGS-Pipeline-ReadMe)  
 
 * [Paired Tumor Analysis: `pta`](PTA-Pipeline-ReadMe)  
 
-* [MMRSVD Germline SV: `germline_sv`](MMRSVD-GERMLINE-SV-Pipeline-ReadMe)  
+* [MMRSVD Germline SV: `germline_sv`](MMRSVD-Germline-SV-Pipeline-ReadMe)  
 
 </details>
 

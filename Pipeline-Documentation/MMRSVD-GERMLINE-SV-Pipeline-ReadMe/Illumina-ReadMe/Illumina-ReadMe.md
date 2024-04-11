@@ -1,6 +1,8 @@
-# MMRSVD Germline SV (Illumina Data) Documentation
+# MMRSVD Germline Structural Variant (SV): Illumina Short-Read Data Documentation
 
-## MMRSVD Germline SV Illumina Data Pipeline (--workflow germline_sv, --data_type illumina)
+## SV Analysis Pipeline: Illumina Short-Read Data
+## (--workflow germline_sv, --data_type illumina)  
+
 
 For input sample: 
 

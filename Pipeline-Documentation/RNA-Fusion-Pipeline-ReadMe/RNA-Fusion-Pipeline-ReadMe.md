@@ -138,7 +138,7 @@ classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
 
 
 * `--pubdir`                         
-	* Default: `/<PATH> `                                                                                                                                   
+  	* Default: `/<PATH>`                                                                                                                                   
 	* Comment: The directory that the saved outputs will be stored.
 
 * `--organize_by`                    
@@ -183,7 +183,11 @@ classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
 
 * `--gen_org`                        
 	* Default: `human`                                                                                                                                      
-	* Comment: Options: `mouse` and `human`.                          
+	* Comment: Options: `mouse` and `human`.   
+
+* `--pdx` 
+	* Default: `false` 
+	* Comment: Options: false, true. If specified, 'Xenome' is run on reads to deconvolute human and mouse reads. Human only reads are used in analysis. 
 
 * `--xenome_prefix`                    
 	* Default: `/projects/compsci/omics_share/human/GRCh38/supporting_files/xenome/trans_human_GRCh38_84_NOD_based_on_mm10_k25`                             
@@ -268,11 +272,6 @@ classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
 * `--databases`                        
 	* Default: `/projects/compsci/omics_share/human/GRCh38/supporting_files/rna_fusion_dbs`                                                                 
 	* Comment: Fusion-report databases of known fusion events. Used in report generation only. 
-
-* `--pdx`                              
-	* Default: `false`                                                                                                                                      
-	* Comment: Options: false, true. If specified, 'Xenome' is run on reads to deconvolute human and mouse reads. Human only reads are used in analysis. 
-
 
 # Pipeline Default Outputs 
 

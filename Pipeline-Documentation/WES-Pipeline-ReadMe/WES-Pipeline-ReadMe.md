@@ -198,7 +198,7 @@ style qc stroke:#333,stroke-width:2px
 ## Parameters for WES Pipeline  
 
 * `--pubdir`  
-	* Default: `/<PATH> `                                                                                                                    
+  	* Default: `/<PATH>`                                                                                                                    
 	* Comment: The directory that the saved outputs will be stored.
 
 * `--organize_by`  

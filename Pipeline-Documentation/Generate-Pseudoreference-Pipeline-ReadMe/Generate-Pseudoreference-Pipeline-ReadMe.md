@@ -82,7 +82,7 @@ flowchart TD
 ## Parameters for Generate-Pseudoreference Pipeline
 
 * `--pubdir`  
-	* Default: `/<PATH> `  
+  	* Default: `/<PATH>`  
 	* Comment: The directory that the saved outputs will be stored.  
 
 * `-w`  

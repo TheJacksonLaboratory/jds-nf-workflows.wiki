@@ -127,7 +127,7 @@ classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
 ## Parameters for GBRS Pipeline
 
 * `--pubdir`  
-	* Default: `/<PATH> `  
+  	* Default: `/<PATH>`  
 	* Comment: The directory that the saved outputs will be stored.  
 
 * `-w`  

@@ -6,8 +6,6 @@
 
 <h2><a href="https://github.com/TheJacksonLaboratory/cs-nf-pipelines/wiki/Pipeline-Documentation">Pipeline Documentation</a></h2>
 
-## [Pipeline Documentation](Pipeline-Documentation)
-
 * [Genetic Ancestry](Ancestry-Pipeline-ReadMe)  
     * [Overview](Ancestry-Pipeline-ReadMe#genetic-ancestry-estimation-documentation) 
     * [Parameters](Ancestry-Pipeline-ReadMe#parameters-for-ancestry-pipeline) 

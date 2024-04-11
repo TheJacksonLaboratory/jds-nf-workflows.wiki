@@ -250,7 +250,7 @@ flowchart TB
 ## Parameters for ChIP-seq Pipeline  
 
 * `--pubdir`                
-	* Default: `/<PATH> `                                                                         
+  	* Default: `/<PATH>`                                                                         
 	* Comment: The directory that the saved outputs will be stored.
 
 * `--organize_by`           

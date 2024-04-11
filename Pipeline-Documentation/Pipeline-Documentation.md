@@ -129,10 +129,18 @@ nextflow run TheJacksonLaboratory/cs-nf-pipelines -r v0.6.0 --workflow rnaseq --
 
 These parameters are utilized by all pipelines
 
-| Parameter       | Default   | Description  |
-| --------------- | --------- | ------------ |
-| `--profile`         | `sumner2`   | This is the main parameter that will set runtime options relating to the HPC environment being used.   |
-| `--workflow`        | `Not_Specified`   | This specifies the workflow to be run. See wiki sidebard for available workflows. |
-| `--reference_cache` | `/projects/omics_share` | This is the location of all reference files specified in workflow configs. | 
-| `--help`            | NA | When this flag is used, pipeline will print help information and quit.   |
+* `--profile`  
+	* Default: `sumner2`  
+	* Comment: This is the main parameter that will set runtime options relating to the HPC environment being used.  
 
+* `--workflow`  
+	* Default: `Not_Specified`  
+	* Comment: This specifies the workflow to be run. See wiki sidebard for available workflows.  
+
+* `--reference_cache`  
+	* Default: `/projects/omics_share`  
+	* Comment: This is the location of all reference files specified in workflow configs.   
+
+* `--help`  
+	* Default: NA  
+	* Comment: When this flag is used, pipeline will print help information and quit.    

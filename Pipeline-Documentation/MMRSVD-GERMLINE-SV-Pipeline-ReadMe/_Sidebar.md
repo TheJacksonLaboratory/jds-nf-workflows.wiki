@@ -16,10 +16,10 @@
     * [Parameters](PacBio-ReadMe#parameters-for-mmrsvd-germline-sv-pipeline) 
     * [Default Outputs](PacBio-ReadMe#pipeline-default-outputs) 
 
-* [MMRSVD Germline SV - ONT](ONT-ReadMe)  
-    * [Overview](ONT-ReadMe#mmrsvd-germline-sv-pipeline---workflow-germline_sv)
-    * [Parameters](ONT-ReadMe#parameters-for-mmrsvd-germline-sv-pipeline) 
-    * [Default Outputs](ONT-ReadMe#pipeline-default-outputs) 
+* [MMRSVD Germline SV - Oxford Nanopore](Oxford-Nanopore-ReadMe)  
+    * [Overview](Oxford-Nanopore-ReadMe#mmrsvd-germline-sv-pipeline---workflow-germline_sv)
+    * [Parameters](Oxford-Nanopore-ReadMe#parameters-for-mmrsvd-germline-sv-pipeline) 
+    * [Default Outputs](Oxford-Nanopore-ReadMe#pipeline-default-outputs) 
 
 * [Global Pipeline Configurations](Pipeline-Documentation#global-pipeline-configs-nextflowconfig)
 

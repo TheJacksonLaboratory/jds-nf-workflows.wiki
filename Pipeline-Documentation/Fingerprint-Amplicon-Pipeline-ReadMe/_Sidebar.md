@@ -6,8 +6,6 @@
 
 <h2><a href="https://github.com/TheJacksonLaboratory/cs-nf-pipelines/wiki/Pipeline-Documentation">Pipeline Documentation</a></h2>
 
-## [Pipeline Documentation](Pipeline-Documentation)
-
 * [Amplicon Sequencing](Fingerprint-Amplicon-Pipeline-ReadMe)  
     * [Overview](Fingerprint-Amplicon-Pipeline-ReadMe#amplicon-sequencing-amplicon-documentation) 
     * [Parameters](Fingerprint-Amplicon-Pipeline-ReadMe#parameters-for-amplicon-pipeline) 

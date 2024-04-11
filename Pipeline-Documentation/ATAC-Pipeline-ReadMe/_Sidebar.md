@@ -6,8 +6,6 @@
 
 <h2><a href="https://github.com/TheJacksonLaboratory/cs-nf-pipelines/wiki/Pipeline-Documentation">Pipeline Documentation</a></h2>
 
-## [Pipeline Documentation](Pipeline-Documentation)
-
 * [ATAC Sequencing](ATAC-Pipeline-ReadMe)  
     * [Overview](ATAC-Pipeline-ReadMe#atac-sequencing-atac-documentation) 
     * [Parameters](ATAC-Pipeline-ReadMe#parameters-for-atac-pipeline) 

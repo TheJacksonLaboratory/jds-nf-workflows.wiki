@@ -1,4 +1,4 @@
-# Somatic Whole Exome Sequencing (WES) Documentation
+# Somatic Whole Exome Sequencing (WES) Paired Tumor Analysis (PTA) Documentation
 
 ## Somatic WES Pipeline (--workflow somatic_wes)  
     •	Step 1: FastP read and adapter trimming    
@@ -17,141 +17,240 @@
 
 ```mermaid
 flowchart TD
-	p1((Sample))
-	p2[FASTP]
-	p3[FASTQC]
-	p4[XENOME_CLASSIFY]
-	p6[BWA_MEM]
-    o1([Genomic BAM]):::output
-    p7[PICARD_SORTSAM]
-	p8[PICARD_MARKDUPLICATES]
-	p9[GATK_BASERECALIBRATOR]
-	p10[GATK_APPLYBQSR]
-    pn1[GATK_GETPILEUPSUMMARIES]
-    pn2[GATK_CALCULATECONTAMINATION]
-    pn3[GATK_LEARNREADORIENTATIONMODEL]
-	p11[PICARD_COLLECTHSMETRICS]
-	p12[MSISENSOR2_MSI]
-    o2([MSI Status]):::output
-	p14[GATK_MUTECT2]
-    p15[GATK_FILTERMUECTCALLS]
-    o3([Raw Variant Calls]):::output
-    p16[GATK_SELECTVARIANTS_SNP]
-	p17[GATK_VARIANTFILTRATION_SNP]
-	p18[GATK_SELECTVARIANTS_INDEL]
-	p19[GATK_VARIANTFILTRATION_INDEL]
-	p20[SNPSIFT_ANNOTATE_SNP_DBSNP]
-	p21[SNPSIFT_ANNOTATE_SNP_COSMIC]
-	p22[SNPEFF_SNP]
-	p23[SNPSIFT_DBNSFP_SNP]
-	p24[SNPEFF_ONEPERLINE_SNP]
-	p25[SNPSIFT_ANNOTATE_INDEL_DBSNP]
-	p26[SNPSIFT_ANNOTATE_INDEL_COSMIC]
-	p27[SNPEFF_INDEL]
-	p28[SNPSIFT_DBNSFP_INDEL]
-	p29[SNPEFF_ONEPERLINE_INDEL]
-	p30[GATK_MERGEVCF_UNANNOTATED]
-    o4([Filtered Unannoated VCF]):::output
-	p31[GATK_MERGEVCF_ANNOTATED]
-    o5([Filtered Annotated VCF]):::output
-	p32[SNPSIFT_EXTRACTFIELDS]
-    o6([Variant Table]):::output
-	p33[MULTIQC]
-    o7([MultiQC Report]):::output
-    p1 --> |Raw Reads| p2
-    subgraph alignment [  ]
-    p2 -.PDX.-> p4
-    p2 --Non PDX--> p6
-    %% p2 --> p5
-    p4 -..-> |PDX:\nHuman Reads| p6
-    %% p5 --> p6
-    p6 --> p7
-    p7 --> p8
-    p8 --> p9
-    p9 --> p10
-    p10 --> o1
-    end
-    subgraph msi [  ]
-    o1 --> p12
-    p12 --> o2
+    p00((CSV Sample Sheet))
+    p01[PARSE_SAMPLE_SHEET:CONCATENATE_READS]
+    p00 --> p01
+    p01 --> |Tumor Sample| t02
+    p01 --> |"`Normal Sample:
+               **If Normal Sample 
+               Provided**`"| n02
+
+
+    subgraph tumor [  ]
+
+        t02[FASTP]
+        opt1[XENOME_CLASSIFY]
+        t05[BWA_MEM]
+        t06[PICARD_SORTSAM]
+        t10[PICARD_MARKDUPLICATES]
+        t11[GATK_BASERECALIBRATOR]
+        t12[GATK_APPLYBQSR]
+        %% t16[GATK_GETSAMPLENAME_TUMOR]
+        t01([Tumor Genomic Bam]):::output
+
+        t02 -..-> |PDX Sample| opt1
+
+        t02 --> |Human Sample| t05
+        opt1 -..-> |Human Reads| t05
+        t05 --> t06
+        t06 --> t10
+        t10 --> t11
+        t11 --> t12
+        t12 --> t01
+        
     end
 
-    subgraph calling [  ]
-    o1 --> p14
-    o1 --> pn1
-    pn1 --> pn2
-    o1 -.FFPE.-> pn3
-    p14 --> p15
-    pn2 --> p15
-    pn3 -.FFPE.-> p15
-    p15 --> o3
-    o3 --> p16
-    o3 --> p18
-    p16 --> p17
-    p18 --> p19
-    p17 --> p20
-    p20 --> p21
-    p21 --> p22
-    p22 --> p23
-    p23 --> p24
-    p19 --> p25
-    p25 --> p26
-    p26 --> p27 
-    p27 --> p28
-    p28 --> p29
-    p17 --> p30
-    p19 --> p30
-    p30 --> o4
-    p24 --> p31
-    p29 --> p31
-    p31 --> o5
-    o4 --> p32
-    p32 --> o6
-    end
-    subgraph qc [  ]
-    p2 --> p3
-    o1 --> p11
-    p2 --> p33
-    p3 --> p33
-    p4 -.PDX.-> p33
-    p8 --> p33
-    p9 --> p33
-    p11 --> p33
-    p15 --> p33
-    p33 --> o7
+    subgraph normal [  ]
+        n02[FASTP]
+        n05[BWA_MEM]
+        n06[PICARD_SORTSAM]
+        n10[PICARD_MARKDUPLICATES]
+        n11[GATK_BASERECALIBRATOR]
+        n12[GATK_APPLYBQSR]
+        %% n15[GATK_GETSAMPLENAME_NORMAL]
+        n01([Normal Genomic Bam]):::output
+
+        n02 --> n05
+        n05 --> n06
+        n06 --> n10
+        n10 --> n11
+        n11 --> n12
+        n12 --> n01
     end
 
-	an3[BCFTOOLS_MPILEUP]
-	an4[BCFTOOLS_CALL]
-	an5[BCFTOOLS_FILTER]
-    an6[BCFTOOLS_ANNOTATE]
-    an7[VCF2EIGENSTRAT]
-    an8[SNPWEIGHTS_INFERANC]
+    n01 --> m1
+    t01 --> m1
+
+
+    m1((Join:\nTumor & Normal))
+
+    m1 --> p14
+    m1 --> pn1
+    m1 -.FFPE.-> pn3
+
+    subgraph somatic_variant [  ]
+		pn1[GATK_GETPILEUPSUMMARIES]
+		pn2[GATK_CALCULATECONTAMINATION]
+		pn3[GATK_LEARNREADORIENTATIONMODEL]
+		p14[GATK_MUTECT2]
+		p15[GATK_FILTERMUECTCALLS]
+		o3([Raw Variant Calls]):::output
+		p16[GATK_SELECTVARIANTS_SNP]
+		p17[GATK_VARIANTFILTRATION_SNP]
+		p18[GATK_SELECTVARIANTS_INDEL]
+		p19[GATK_VARIANTFILTRATION_INDEL]
+		p20[SNPSIFT_ANNOTATE_SNP_DBSNP]
+		p21[SNPSIFT_ANNOTATE_SNP_COSMIC]
+		p22[SNPEFF_SNP]
+		p23[SNPSIFT_DBNSFP_SNP]
+		p24[SNPEFF_ONEPERLINE_SNP]
+		p25[SNPSIFT_ANNOTATE_INDEL_DBSNP]
+		p26[SNPSIFT_ANNOTATE_INDEL_COSMIC]
+		p27[SNPEFF_INDEL]
+		p28[SNPSIFT_DBNSFP_INDEL]
+		p29[SNPEFF_ONEPERLINE_INDEL]
+		p30[GATK_MERGEVCF_UNANNOTATED]
+		o4([Filtered Unannoated VCF]):::output
+		p31[GATK_MERGEVCF_ANNOTATED]
+		o5([Filtered Annotated VCF]):::output
+		p32[SNPSIFT_EXTRACTFIELDS]
+		o6([Variant Table]):::output
+		tmb1[TMB_SCORE]
+		o7([Tumor Mutation\nBurden Score]):::output
+		note233[[Somatic Variant Calling]]
+
+		pn1 --> pn2
+
+		p14 --> p15
+		pn2 --> p15
+		pn3 -.FFPE.-> p15
+		p15 --> o3
+		o3 --> p16
+		o3 --> p18
+		p16 --> p17
+		p18 --> p19
+		p17 --> p20
+		p20 --> p21
+		p21 --> p22
+		p22 --> p23
+		p23 --> p24
+		p19 --> p25
+		p25 --> p26
+		p26 --> p27 
+		p27 --> p28
+		p28 --> p29
+		p17 --> p30
+		p19 --> p30
+		p30 --> o4
+		p24 --> p31
+		p29 --> p31
+		p31 --> o5
+		o4 --> p32
+		p32 --> o6
+
+		o4 --> tmb1
+    	tmb1 --> o7
+
+    end
     
-    ano1([Genetic Ancestry Estimation]):::output
- 
-    subgraph ancestry [  ]
-    o1 --> an3
-    an3 --> an4
-    an4 --> an5
-    an5 --> an6
-    an6 --> an7
-    an7 --> an8
-    an8 --> ano1
+    n01 --> an3
+
+    subgraph ancestry [ ]
+		an3[BCFTOOLS_MPILEUP]
+		an4[BCFTOOLS_CALL]
+		an5[BCFTOOLS_FILTER]
+		an6[BCFTOOLS_ANNOTATE]
+		an7[VCF2EIGENSTRAT]
+		an8[SNPWEIGHTS_INFERANC]
+		
+		po1([Genetic Ancestry Estimation]):::output
+		note1233[[Genetic Ancestry]]
+
+		an3 --> an4
+		an4 --> an5
+		an5 --> an6
+		an6 --> an7
+		an7 --> an8
+		an8 --> po1
+
+		po1 ~~~ note1233
     end
+
+    n01 --> cnv1
+    t01 --> cnv2
+
+    subgraph cnv [ ]
+		cnv2[GATK_PRINTREADS_TUMOR]
+		cnv1[GATK_PRINTREADS_NORMAL]
+		cnv3[SAMTOOLS_MPILEUP_NORMAL]
+		cnv4[SAMTOOLS_MPILEUP_TUMOR]
+		cnv5[SEQUENZA_PILEUP2SEQZ]
+		cnv6[SCARHRD]
+		cnv7[SEQUENZA_RUN]
+		cnv8[SEQUENZA_FILTER_AND_ANNOTATE]
+
+		cnvo1([HRD Status]):::output
+		cnvo2([CNV Calls with Gene Annotations]):::output
+		note1212[[Copy Number Variation\nCalling]]
+		cnv1 --> cnv3
+		cnv2 --> cnv4
+		cnv3 --> cnv5
+		cnv4 --> cnv5
+		cnv5 --> cnv6
+		cnv6 --> cnvo1
+		cnv5 --> cnv7
+		cnv7 --> cnv8
+		cnv8 --> cnvo2
+    end
+
+    o6 ~~~ note42
+
+    subgraph qc [  ]
+        temp0((Fastq Files\nFrom Above))
+        temp1((BAMs\nFrom Above))
+        temp2((Logs from:\nFASTP\nBWA\nMarkDuplicates))
+        qc03[FASTQC]
+        qc13[PICARD_COLLECTHSMETRICS]
+        qc142[MULTIQC]
+        o15([MultQC Report]):::output
+        note42[[For clarity\nQC steps not connected to main graph]]
+        temp0 --> qc03
+        temp1 --> qc13
+        temp2 --> qc142
+        qc03 --> qc142
+        qc13 --> qc142
+        qc142 --> o15
+        %% n02 --> p03
+        %% t02 --> p03
+        %% to1 --> p13
+        %% to1 --> p14
+        %% no1 --> p13
+        %% no1 --> p14
+    end
+
+	subgraph msi [  ]
+		t01 -->  p56[MSISENSOR2_MSI] -->  msi_output([MSI Status]):::output ~~~ note122
+		note122[[Microsatellite Instability \nCalling]]
+	end
+
 
 classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
-style alignment stroke:#333,stroke-width:2px
-style calling stroke:#333,stroke-width:2px
-style ancestry stroke:#333,stroke-width:2px
-style qc stroke:#333,stroke-width:2px
+style tumor stroke:#333,stroke-width:2px
+style normal stroke:#333,stroke-width:2px
+style somatic_variant stroke:#333,stroke-width:2px
 style msi stroke:#333,stroke-width:2px
+style qc stroke:#333,stroke-width:2px
+    end
+
+subgraph msi [  ]
+    t01 -->  p56[MSISENSOR2_MSI] -->  msi_output([MSI Status]):::output ~~~ note122
+    note122[[Microsatellite Instability \nCalling]]
+end
+
+
+classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
+
+style tumor stroke:#333,stroke-width:2px
+style normal stroke:#333,stroke-width:2px
+style somatic_variant stroke:#333,stroke-width:2px
+style msi stroke:#333,stroke-width:2px
+style qc stroke:#333,stroke-width:2px
 ```
 
 ## Parameters for Somatic WES Pipeline  
 
 * `--pubdir`           
-	* Default: `/<PATH> `  
+  	* Default: `/<PATH>`  
 	* Comment: The directory that the saved outputs will be stored.
 
 * `--organize_by`      
@@ -159,7 +258,7 @@ style msi stroke:#333,stroke-width:2px
 	* Comment: How to organize the output folder structure. Options: sample or analysis.
 
 * `--cacheDir`         
-	* Default: `/projects/omics_share/meta/containers`                                                                                                                  
+	* Default: `/projects/omics_share/meta/containers`  
 	* Comment: This is directory that contains cached Singularity containers. JAX users should not change this parameter.
 
 * `-w`                 
@@ -171,144 +270,181 @@ style msi stroke:#333,stroke-width:2px
 	* Comment: The path to the folder that contains all the samples to be run by the pipeline. The files in this path can also be symbolic links.                                                                                    
 
 * `--extension`        
-	* Default: `.fastq.gz`                                                                                                                                              
-	* Comment: The expected extension for the input read files.                         
+	* Default: `.fastq.gz`
+	* Comment: The expected extension for the input read files.
 
-* `--pattern`          
-	* Default: `"*_R{1,2}*"`                                                                                                                                            
-	* Comment: The expected R1 / R2 matching pattern. The default value will match reads with names like this `READ_NAME_R1_MoreText.fastq.gz` or `READ_NAME_R1.fastq.gz`                                                            
+* `--pattern`
+	* Default: `"*_R{1,2}*"`
+	* Comment: The expected R1 / R2 matching pattern. The default value will match reads with names like this `READ_NAME_R1_MoreText.fastq.gz` or `READ_NAME_R1.fastq.gz`
 
-* `--read_type`        
-	* Default: `PE`        
-	* Comment: Options: `PE` and `SE`. Default: `PE`. Type of reads: paired end (PE) or single end (SE).                                                                                                                             
+* `--read_type`
+	* Default: `PE`
+	* Comment: Options: `PE` and `SE`. Default: `PE`. Type of reads: paired end (PE) or single end (SE).
 
-* `--concat_lanes`     
-	* Default: `false`     
-	* Comment: Options: `false` and `true`. Default: `false`. If this boolean is specified, FASTQ files will be concatenated by sample. Used in cases where samples are divided across individual sequencing lanes.                   
+* `--concat_lanes`
+	* Default: `false`
+	* Comment: Options: `false` and `true`. Default: `false`. If this boolean is specified, FASTQ files will be concatenated by sample. Used in cases where samples are divided across individual sequencing lanes.
 
-* `--csv_input`        
-	* Default: null        
+* `--csv_input`
+	* Default: null
 	* Comment: Provide a CSV manifest file with the header: "sampleID,lane,fastq_1,fastq_2". See below for an example file. Fastq_2 is optional and used only in PE data. Fastq files can either be absolute paths to local files, or URLs to remote files. If remote URLs are provided, * `--download_data` can be specified.
 
-* `--download_data`    
-	* Default: null        
+* `--download_data`
+	* Default: null
 	* Comment: Requires * `--csv_input`. When specified, read data in the CSV manifest will be downloaded from provided URLs with Aria2.
 
-* `--gen_org`          
-	* Default: `human`     
-	* Comment: Options: `human`.                                            
+* `--gen_org`
+	* Default: `human`
+	* Comment: Options: `human`.
 
-* `--ref_fa`           
-	* Default: `'/projects/omics_share/human/GRCh38/genome/sequence/gatk/Homo_sapiens_assembly38.fasta'`                                                                
-	* Comment: The reference fasta to be used throughout the process for alignment as well as any downstream analysis. JAX users should not change this parameter.                 
+* `--ref_fa`
+	* Default: `'/projects/omics_share/human/GRCh38/genome/sequence/gatk/Homo_sapiens_assembly38.fasta'`
+	* Comment: The reference fasta to be used throughout the process for alignment as well as any downstream analysis. JAX users should not change this parameter.
 
-* `--ref_fa_indices`   
-	* Default: `'/projects/omics_share/human/GRCh38/genome/indices/gatk/bwa/Homo_sapiens_assembly38.fasta'`                                                             
-	* Comment: Pre-compiled BWA index files. JAX users should not change this parameter.                                                                                           
+* `--ref_fa_indices`
+	* Default: `'/projects/omics_share/human/GRCh38/genome/indices/gatk/bwa/Homo_sapiens_assembly38.fasta'`
+	* Comment: Pre-compiled BWA index files. JAX users should not change this parameter.
 
-* `--min_pct_hq_reads` 
-	* Default: `0.0`       
-	* Comment: The minimum percent of high-quality reads passing when trimming the fastq files.                                                                                                                                      
+* `--quality_phred`
+	* Default: `15`
+	* Comment:  The quality value that is required for a base to pass. Default: 15 which is a phred quality score of >=Q15.
 
-* `--hq_pct`           
-	* Default: `70`        
-	* Comment: Percent of bases in a read that must be of high quality for the read to pass filter 
+* `--unqualified_perc`
+	* Default: `40`
+	* Comment: Percent of bases that are allowed to be unqualified (0~100). Default: 40 which is 40%.
 
-* `--xenome_prefix`    
-	* Default: `/projects/compsci/omics_share/human/GRCh38/supporting_files/xenome/trans_human_GRCh38_84_NOD_based_on_mm10_k25`                                         
-	* Comment: Xenome index for deconvolution of human and mouse reads. 
+* `--detect_adapter_for_pe`
+	* Default: `false`
+	* Comment: If true, adapter auto-detection is used for paired end data. By default, paired-end data adapter sequence auto-detection is disabled as the adapters can be trimmed by overlap analysis. However, --detect_adapter_for_pe will enable it. Fastp will run a little slower if you specify the sequence adapters or enable adapter auto-detection, but usually result in a slightly cleaner output, since the overlap analysis may fail due to sequencing errors or adapter dimers.
 
-* `--genotype_targets`           
-	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/ancestry_panel/snp_panel_v2_targets_annotations.snpwt.bed.gz'`                                                                 
-	* Comment: Target SNP bed file for the ancestry panel. Can contain annotation information.                   
+* `--pdx` 
+	* Default: `false` 
+	* Comment: Options: false, true. If specified, 'Xenome' is run on reads to deconvolute human and mouse reads. Human only reads are used in analysis. 
 
-* `--snpID_list`           
-	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/ancestry_panel/snp_panel_v2.list'`                                                                
-	* Comment: Target SNPs in list used in BCFtools filtering step.                 
+* `--xenome_prefix`
+	* Default: `/projects/compsci/omics_share/human/GRCh38/supporting_files/xenome/trans_human_GRCh38_84_NOD_based_on_mm10_k25`
+	* Comment: Xenome index for deconvolution of human and mouse reads.
 
-* `--snp_annotations`           
-	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/ancestry_panel/snp_panel_v2_targets_annotations.snpwt.bed.gz'`                                                                
-	* Comment: Target SNP bed file with annotations for the ancestry panel.                 
+* `--ffpe` 
+	* Default: `false` 
+	* Comment: Options: false, true. If specified for FFPE derived samples, GATK LearnReadOrientationModel is run (per GATK best practices) and used as an additional filter of somatic calls. 
 
-* `--snpweights_panel`           
-	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/ancestry_panel/ancestry_panel_v2.snpwt'`                                                                
-	* Comment: SNP weights panel in the appropriate format.                 
+* `--hg38_windows` 
+	* Default: `/projects/compsci/omics_share//human/GRCh38/genome/annotation/intervals/hg38_chrom_sizes.window.1000000.bed` 
+	* Comment: GRCh38 broken into 1000000bp windows. This file is used in tumor mutation burden calculation. 
 
-* `--target_gatk`      
-	* Default: `'/projects/omics_share/human/GRCh38/supporting_files/capture_kit_files/agilent/v7/S31285117_MergedProbes_no_gene_names.bed'`                            
-	* Comment: A bed file with WES target intervals as defined in the capture array used in the data. NOTE: This file MUST reflect the capture array used to generate your data.    
+* `--genotype_targets`
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/ancestry_panel/snp_panel_v2_targets_annotations.snpwt.bed.gz'`
+	* Comment: Target SNP bed file for the ancestry panel. Can contain annotation information.
 
-* `--target_picard`    
-	* Default: `'/projects/omics_share/human/GRCh38/supporting_files/capture_kit_files/agilent/v7/S31285117_MergedProbes_no_gene_names.picard.interval_list'`           
-	* Comment: A GATK interval file covering WES target intervals. Used in calculating coverage metrics. NOTE: This file MUST reflect the capture array used to generate your data.                                                  
+* `--snpID_list`
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/ancestry_panel/snp_panel_v2.list'`
+	* Comment: Target SNPs in list used in BCFtools filtering step.
 
-* `--bait_picard`      
-	* Default: `'/projects/omics_share/human/GRCh38/supporting_files/capture_kit_files/agilent/v7/S31285117_MergedProbes_no_gene_names.picard.interval_list'`           
-	* Comment: A GATK interval file covering WES target intervals. Used in calculating coverage metrics. This file can be the same as the interval file,  NOTE: This file MUST reflect the capture array used to generate your data. 
+* `--snp_annotations`
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/ancestry_panel/snp_panel_v2_targets_annotations.snpwt.bed.gz'`
+	* Comment: Target SNP bed file with annotations for the ancestry panel.
 
-* `--mismatch_penalty` 
-	* Default: `-B 8`      
-	* Comment: The BWA penalty for a mismatch.                                          
+* `--snpweights_panel`
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/ancestry_panel/ancestry_panel_v2.snpwt'`
+	* Comment: SNP weights panel in the appropriate format.
 
-* `--call_val`         
-	* Default: `50`        
-	* Comment: The minimum phred-scaled confidence threshold at which variants should be called.                                                                                                                                     
+* `--target_gatk`
+	* Default: `'/projects/omics_share/human/GRCh38/supporting_files/capture_kit_files/agilent/v7/S31285117_MergedProbes_no_gene_names.bed'`
+	* Comment: A bed file with WES target intervals as defined in the capture array used in the data. NOTE: This file MUST reflect the capture array used to generate your data.
 
-* `--ploidy_val`       
-	* Default: `"-ploidy 2"`                                                                                                                                            
-	* Comment: Sample ploidy                                                            
+* `--target_picard`
+	* Default: `'/projects/omics_share/human/GRCh38/supporting_files/capture_kit_files/agilent/v7/S31285117_MergedProbes_no_gene_names.picard.interval_list'`
+	* Comment: A GATK interval file covering WES target intervals. Used in calculating coverage metrics. NOTE: This file MUST reflect the capture array used to generate your data.
+
+* `--bait_picard`
+	* Default: `'/projects/omics_share/human/GRCh38/supporting_files/capture_kit_files/agilent/v7/S31285117_MergedProbes_no_gene_names.picard.interval_list'`
+	* Comment: A GATK interval file covering WES target intervals. Used in calculating coverage metrics. This file can be the same as the interval file,  NOTE: This file MUST reflect the capture array used to generate your data.
+
+* `--mismatch_penalty`
+	* Default: `-B 8`
+	* Comment: The BWA penalty for a mismatch.
+
+* `--call_val`
+	* Default: `50`
+	* Comment: The minimum phred-scaled confidence threshold at which variants should be called.
+
+* `--ploidy_val`
+	* Default: `"-ploidy 2"`
+	* Comment: Sample ploidy
 
 * `--gnomad_ref`       
-	* Default: `'/projects/compsci/omics_share/human/GRCh38/genome/annotation/snps_indels/af-only-gnomad.hg38.vcf.gz'`                                                  
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/genome/annotation/snps_indels/af-only-gnomad.hg38.vcf.gz'`
 	* Comment: GnomAD germline reference from GATK resource pack. 
 
 * `--pon_ref`          
-	* Default: `'/projects/compsci/omics_share/human/GRCh38/genome/annotation/snps_indels/1000g_pon.hg38.vcf.gz'`                                                       
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/genome/annotation/snps_indels/1000g_pon.hg38.vcf.gz'`
 	* Comment: 1000 genome germline panel of normals from GATK resource pack.
 
-* `--dbSNP`            
-	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/snps_indels/dbsnp_151.vcf.gz'`                                                                    
-	* Comment: The dbSNP database contains known single nucleotide polymorphisms, and is used in the annotation of known variants. JAX users should not change this parameter.         
+* `--genotype_pon`          
+	* Default: `true`
+	* Comment: Call sites in the PoN even though they will ultimately be filtered.
 
-* `--dbSNP_index`      
-	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/snps_indels/dbsnp_151.vcf.gz.tbi'`                                                                
+* `--genotype_germline`          
+	* Default: `true`
+	* Comment: Call all apparent germline site even though they will ultimately be filtered.
+
+* `--contam_ref`          
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/genome/annotation/snps_indels/small_exac_common_3.hg38.vcf.gz'`
+	* Comment: File used in GetPileupSummaries and CalculateContaminationcommon. A germline variant sites VCF, e.g. derived from the gnomAD resource, with population allele frequencies (AF) in the INFO field is used from GATK resource bundle.
+
+* `--sequenza_gc`          
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/sequenza/Homo_sapiens_assembly38_gc50.wig.gz'`
+	* Comment: GC content windows used by Sequenza in CNV analysis. Generated from `sequenza-utils gc_wiggle`
+
+* `--ensembl_database`          
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/transcriptome/annotation/ensembl/v110/GRCm39_ensemblv110_annotDB.txt'`
+	* Comment: Ensembl gene annotation file, used to annotate CNV results from Sequenza. 
+
+* `--dbSNP`            
+	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/snps_indels/dbsnp_151.vcf.gz'`
+	* Comment: The dbSNP database contains known single nucleotide polymorphisms, and is used in the annotation of known variants. JAX users should not change this parameter.
+
+* `--dbSNP_index`
+	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/snps_indels/dbsnp_151.vcf.gz.tbi'`
 	* Comment: dbDNP index file.
 
-* `--gen_ver`          
-	* Default: `"hg38"`    
-	* Comment: snpEff genome version.         
+* `--gen_ver`
+	* Default: `"hg38"`
+	* Comment: snpEff genome version.
 
-* `--snpEff_config`    
-	* Default: `'/projects/omics_share/human/GRCh38/genome/indices/snpEff_5_1/snpEff.config'`                                                                           
-	* Comment: The configuration file used while running snpEff. JAX users should not change this parameter.                                                                     
+* `--snpEff_config`
+	* Default: `'/projects/omics_share/human/GRCh38/genome/indices/snpEff_5_1/snpEff.config'`
+	* Comment: The configuration file used while running snpEff. JAX users should not change this parameter.
 
 * `--gold_std_indels`  
-	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/snps_indels/Mills_and_1000G_gold_standard.indels.hg38.vcf.gz’`                                    
-	* Comment: Used in GATK BaseRecalibrator. JAX users should not change this parameter.                                                                                                                               
+	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/snps_indels/Mills_and_1000G_gold_standard.indels.hg38.vcf.gz’`
+	* Comment: Used in GATK BaseRecalibrator. JAX users should not change this parameter.
 
 * `--phase1_1000G`     
-	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/snps_indels/1000G_phase1.snps.high_confidence.hg38.vcf.gz'`                                       
-	* Comment: Used in GATK BaseRecalibrator. JAX users should not change this parameter.                                                                                                                               
+	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/snps_indels/1000G_phase1.snps.high_confidence.hg38.vcf.gz'`
+	* Comment: Used in GATK BaseRecalibrator. JAX users should not change this parameter.
 
 * `--dbNSFP`           
-	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/function/dbNSFP4.2a.gatk_formatted.txt.gz'`                                                       
-	* Comment: Used in variant annotation.                                 
+	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/function/dbNSFP4.2a.gatk_formatted.txt.gz'`
+	* Comment: Used in variant annotation.
 
-* `--cosmic`           
-	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/function/COSMICv95_Coding_Noncoding.gatk_formatted.vcf'`                                          
-	* Comment: COSMIC annotations.                              
+* `--cosmic`
+	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/function/COSMICv95_Coding_Noncoding.gatk_formatted.vcf'`
+	* Comment: COSMIC annotations.
 
-* `--cosmic_index`     
-	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/function/COSMICv95_Coding_Noncoding.gatk_formatted.vcf.gz.tbi'`                                   
+* `--cosmic_index`
+	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/function/COSMICv95_Coding_Noncoding.gatk_formatted.vcf.gz.tbi'`
 	* Comment: COSMIC annotation index file.
 
-* `--msisensor_model`  
-	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/msisensor2/models_hg38'`                                                                   
+* `--msisensor_model`
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/msisensor2/models_hg38'`
 	* Comment: MSIsensor2 model files
 
-* `--multiqc_config`        
-	* Default: `${projectDir}/bin/shared/multiqc/pdx_wes_multiqc.yaml` 
+* `--multiqc_config`
+	* Default: `${projectDir}/bin/shared/multiqc/somatic_wes_multiqc.yaml`
 	* Comment: The path to the configuration file used by MultiQC
+
 
 
 # Pipeline Default Outputs  
@@ -321,13 +457,16 @@ style msi stroke:#333,stroke-width:2px
 | `trace.txt`                                    | Nextflow trace of processes                                                                                               |
 | `multiqc`                                      | MultiQC report summarizing quality metrics across samples in the analysis run.                                            |
 | `*/bam/*_realigned_BQSR.bam`                   | Final BAM alignment file                                                                                                  |
-| `*/bam/*_realigned_BQSR.bai    `               | Final BAM index file                                                                                                      | 
+| `*/bam/*_realigned_BQSR.bai`                   | Final BAM index file                                                                                                      | 
 | `*/*_variants_raw.vcf`                         | VCF from GATK_MUTECT2                                                                                                     |
 | `*/*_INDEL_filtered_dbsnpID.vcf`               | Filtered unannotated INDELs only                                                                                          | 
 | `*/*_SNP_filtered_dbsnpID.vcf`                 | Filtered unannotated SNPs only                                                                                            | 
 | `*/*SNP_INDEL_filtered_unannotated_final.vcf`  | Final VCF file, with filtered unannotated INDEL and SNP calls                                                             |
 | `*/*SNP_INDEL_filtered_annotated_final.vcf`    | Final VCF file, with filtered SNPeff annotated INDEL and SNP calls. See SNPEff notes below                                |
 | `*/*_snpsift_finalTable.txt`                   | Extracted fields from final VCF, in tabular format. From SNPSIFT_EXTRACTFIELDS                                            |
+
+| `*/stats/*xenome_stats.txt`                         | Xenome statistics file, when `--pdx` is run.     
+
 | `*/stats/*fastp_report.html`                   | FastP trimming metrics                                                                                                    |
 | `*/stats/*_dup_metrics.txt`                    | Duplicate metrics from PICARD_MARKDUPLICATES                                                                              |
 | `*/stats/*_recal_data.table`                   | Recalibrated table for BQSR from GATK_BASERECALIBRATOR                                                                    |
