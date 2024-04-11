@@ -21,9 +21,7 @@ flowchart TD
     p01[PARSE_SAMPLE_SHEET:CONCATENATE_READS]
     p00 --> p01
     p01 --> |Tumor Sample| t02
-    p01 --> |"`Normal Sample:
-               **If Normal Sample 
-               Provided**`"| n02
+    p01 --> |"`Normal Sample| n02
 
 
     subgraph tumor [  ]
@@ -599,7 +597,6 @@ Following the example naming in the csv section above for "an example paired ana
 | `*_snpsift_finalTable.txt` | Extracted fields from final VCF, in tabular format. From SNPSIFT_EXTRACTFIELDS |
 | `*_HRD_score.txt` | Homologous recombination deficiency score from scarHRD. The scarHRD authors suggest a common threshold for HRD positive sample as `HRD-sum > 55`. See the [scarHRD manual](https://github.com/sztup/scarHRD) for more information. |
 | `*_somatic_TMB_Score.txt` | Tumor mutation burden score. High TMB is defined as 22 mutations/Mb. See note below on computation. |
-
 | `*/*sequenza_cnv/*_segments.txt` | Table listing the detected segments, with estimated copy number states at each segment. See notes at https://bitbucket.org/sequenzatools/sequenza/src/master/ for table header information. |
 | `*/*sequenza_cnv/*_segments.enstranscript_cnvbreak.txt` | Raw segments annotated with Ensembl transcript information. |
 | `*/*sequenza_cnv/*_segments.ensgene_cnvbreak.txt` | Raw segments annotated with Ensembl gene information. |
