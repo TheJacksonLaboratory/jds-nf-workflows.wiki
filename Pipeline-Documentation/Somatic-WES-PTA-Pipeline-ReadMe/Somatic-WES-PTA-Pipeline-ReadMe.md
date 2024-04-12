@@ -28,7 +28,7 @@ flowchart TD
     p01[PARSE_SAMPLE_SHEET:CONCATENATE_READS]
     p00 --> p01
     p01 --> |Tumor Sample| t02
-    p01 --> |"`Normal Sample| n02
+    p01 --> |"Normal Sample"| n02
 
 
     subgraph tumor [  ]
@@ -230,21 +230,6 @@ flowchart TD
 
 
 classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
-style tumor stroke:#333,stroke-width:2px
-style normal stroke:#333,stroke-width:2px
-style somatic_variant stroke:#333,stroke-width:2px
-style msi stroke:#333,stroke-width:2px
-style qc stroke:#333,stroke-width:2px
-    end
-
-subgraph msi [  ]
-    t01 -->  p56[MSISENSOR2_MSI] -->  msi_output([MSI Status]):::output ~~~ note122
-    note122[[Microsatellite Instability \nCalling]]
-end
-
-
-classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
-
 style tumor stroke:#333,stroke-width:2px
 style normal stroke:#333,stroke-width:2px
 style somatic_variant stroke:#333,stroke-width:2px

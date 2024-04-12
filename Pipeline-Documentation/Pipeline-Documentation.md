@@ -2,7 +2,6 @@
 
 Each pipeline functions based on a standardized framework, which was inspired by [NF-core, an open-source group developing Nextflow (NF) pipelines](https://nf-co.re/). The framework we have established allows a user to call any pipeline from this repository from a single script using with a restricted vocabulary of parameters.   
 
-
 Currently Supported Workflows: 
 
 <details open><summary>NGS-Ops Pipelines:</summary>
@@ -31,8 +30,6 @@ Currently Supported Workflows:
 1. [Prepare DO GBRS Inputs: `prep_do_gbrs_inputs`](Prepare-DO-GBRS-Input-Pipeline-ReadMe)  
 
 </details>
-
-
 
 # Quick Start for JAX Users
 
@@ -124,6 +121,11 @@ nextflow run TheJacksonLaboratory/cs-nf-pipelines -r v0.6.0 --workflow rnaseq --
 5) The above command will run release `v0.3.1` for any other release, change this tag to the release number. [Project release numbers are found on GitHub](https://github.com/TheJacksonLaboratory/cs-nf-pipelines/releases) 
 
 6) Additional information on using nextflow run with remote repositories is provided by the [Nextflow documentation](https://www.nextflow.io/docs/latest/sharing.html). 
+
+
+# Users External to JAX
+
+For users external to JAX, reference data used by the workflows is available in a Google Cloud bucket, and transfers of data can be made upon [request](ngsOps@jax.org). The `--reference_cache` parameter can be used to point workflows at your local reference cache location. Support for additional HPC environments beyond SLURM is also by request. 
 
 # Global Pipeline Configs (`nextflow.config`)
 

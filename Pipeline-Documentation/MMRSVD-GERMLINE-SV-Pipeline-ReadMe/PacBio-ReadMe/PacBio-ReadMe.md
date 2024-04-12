@@ -78,8 +78,12 @@ flowchart TD
 	* Comment: The directory that all intermediary files and nextflow processes utilize. This directory can become quite large. This should be a location on /fastscratch or other directory with ample storage.
 
 * `--data_type`
-	* Default: null
-	* Comment: Options: `illumina` or `pacbio`, or `ont`.
+	* Selected: `pacbio`
+	* Comment: The germline sv workflow will run in pacbio mode with this option selected. 
+
+* `--pbmode`
+	* Selected: `null`
+	* Comment: Options: CCS or CLR. Specify whether input data are from PacBio CCS or CLR data.
 
 * `--fastq1`
 	* Default: null
