@@ -33,9 +33,17 @@ flowchart TD
     p01[MINIMAP2_MAP_ONT]
     p02[SAMTOOLS_SORT]
     p03[SAMTOOLS_FILTER]
+    o1([Genomic BAM]):::output
     p04[SNIFFLES]
     p04A[PARSE_SNIFFLES_DEPTHS]
+    o2([Merged Depths BED]):::output
+    o3([Annotated SV Calls]):::output
+    o4([Merged VCF]):::output
+    o5([Intersect BEDS]):::output
+    o6([SNIFFLES SV Calls]):::output
+    o7([NANO SV Calls]):::output
     p05[SURVIVOR_MERGE]
+    p05 --> o4
     p06[SURVIVOR_SUMMARY]
     p07[SURVIVOR_VCF_TO_TABLE]
     p08[SURVIVOR_TO_BED]
@@ -59,19 +67,21 @@ flowchart TD
     p01 --> p02
     p02 --> p03
     p001 --> p03
-    p03 --> p04
+    p03 --> o1
+    o1 --> p04
     p003 -..-> |If Pre-Aligned Bam Provided| p03
-    p03 --> p05
-    p03 --> p00F
-    p00F --> p00G
-    p00G --> p13
-    p04 --> p04A
-    p04A --> p13
-    p04 --> p05
-    p00F --> p05
-    p05 --> p06
-    p05 --> p07
-    p05 --> p12
+    o1 --> p00F
+    p00F --> o7
+    o7 --> p00G
+    p00G -->p13
+    p04 --> o6
+    o6 --> p04A
+    p04A -->p13
+    o6 --> p05
+    o7 --> p05
+    o4 --> p06
+    o4 --> p07
+    o4 --> p12
     p12 --> p13
     p06 --> p08
     p06 --> p10
@@ -79,16 +89,20 @@ flowchart TD
     p07 --> p08
     p08 --> p09
     p08 --> p10
-    p09 --> p10
-    p05 --> p11
-    p09 --> p11
+    p09 -->o5
+    o5 --> p10
+    o4 --> p11
+    o5 --> p11
     p10 --> p13
-    p05 --> p14
+    o4 --> p14
     p14 --> p15
-    p09 --> p15
+    o5 --> p15
     p15 --> p16
-    p13 --> p16
+    p13 -->o2
+    o2 --> p16
     p16 --> p17
+    p17 --> o3
+    classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
 ```
 
 ## Parameters for MMRSVD Germline SV Pipeline (ont)

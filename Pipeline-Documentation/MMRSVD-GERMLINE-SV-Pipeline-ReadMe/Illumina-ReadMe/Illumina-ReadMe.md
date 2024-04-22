@@ -58,37 +58,58 @@ flowchart TD
     p02 --> p03
     p03 --> p04
     m01 -..-> |If Pre-Aligned Bam Provided| p04
-    p04 --> p05
-    p04 --> p06
-    p04 --> p07
-    p04 --> p08
-    p04 --> p09
-    p04 --> p10
-    p10 --> p11
+    o1 --> p05
+    o1 --> p06
+    o1 --> p07
+    o1 --> p08
+    o1 --> p09
     p09 --> p12
-    p08 --> p13
-    p10 --> p13
+    o1 --> p10
+    o2 --> p11
     p11 --> p13
-    p07 --> p14
-    p10 --> p14
+    o9 --> p14
+    o2 --> p14
     p11 --> p14
-    p06 --> p15
-    p10 --> p15
+    o10 --> p15
+    p10 --> o2
+    o2 --> p15
     p11 --> p15
     p13 --> p16
     p14 --> p16
     p15 --> p16
-    p16 --> p17
-    p16 --> p18
+    p16 --> o4
+    o4 --> p17
+    o4 --> p18
     p17 --> p19
     p18 --> p19
     p19 --> p20
+    p20 --> o11
     p19 --> p21
-    p20 --> p21
+    o11 --> p21
     p17 --> p21
     p18 --> p21
-    p16 --> p22
-    p20 --> p22
+    o4 --> p22
+    o11 --> p22
+    o1([Genomic BAM]):::output
+    o2([Raw Variant Calls]):::output
+    o3([Alignment Stats]):::output
+    o4([Merged VCF]):::output
+    o5([Annotated SV Calls]):::output
+    o6([SV Joined Results]):::output
+    o7([DELLY SV Calls]):::output
+    o8([Annotated CNVs]):::output
+    o9([MANTA SV Calls]):::output
+    o10([SMOOVE SV Calls]):::output
+    o11([Intersect BEDS]):::output
+    p04 --> o1
+    p05 --> o3
+    p21 --> o6
+    p22 --> o5
+    p08 --> o7
+    p12 --> o8
+    p07 --> o9
+    p06 --> o10
+    classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
 ```
 
 ## Parameters for MMRSVD Germline SV Pipeline (illumina)  
