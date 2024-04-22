@@ -29,28 +29,43 @@ flowchart TD
     p09[SURVIVOR_BED_INTERSECT]
     p10[SURVIVOR_ANNOTATION]
     p11[SURVIVOR_ANNOTATION_WITH_EXONS]
+    o1([Genomic BAM]):::output
+    o2([PB SV Calls]):::output
+    o3([SNIFFLES SV Calls]):::output
+    o4([Merged VCF]):::output
+    o5([Annotated SV Calls]):::output
+    o6([SV Joined Results]):::output
+    o7([Intersect BEDS]):::output
     p00 --> p01
     p001 -..-> |Generate Reference Index if Neccesary| p002
     p002 --> p01
-    p01 --> p02
+    p01 -->o1
+    o1 --> p02
     p02 --> p03
     p001 --> p03
-    p01 --> p04
+    o1 --> p04
     p003 -..-> |If Pre-Aligned Bam Provided| p02
     p003 -..-> |If Pre-Aligned Bam Provided| p04
-    p03 --> p05
-    p04 --> p05
-    p05 --> p06
-    p05 --> p07
+    p03 --> o2
+    o2 --> p05
+    p04 --> o3
+    o3 --> p05
+    p05 --> o4
+    o4 --> p06
+    o4 --> p07
     p06 --> p08
     p06 --> p10
     p07 --> p10
     p07 --> p08
     p08 --> p09
     p08 --> p10
-    p09 --> p10
-    p05 --> p11
-    p09 --> p11
+    p09 --> o7
+    o7 --> p10
+    o4 --> p11
+    o7 --> p11
+    p10 --> o6
+    p11 --> o5
+    classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
 ```
 
 ## Parameters for MMRSVD Germline SV Pipeline (pacbio)
