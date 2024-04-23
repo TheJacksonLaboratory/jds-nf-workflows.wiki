@@ -453,6 +453,14 @@ style qc stroke:#333,stroke-width:2px
 	* Default: `'/projects/compsci/omics_share/human/GRCh38/genome/annotation/intervals/Homo_sapiens_assembly38.primary_chrom.bed'` 
 	* Comment: A bed file containing the primary chromsomes with positions. Used in limiting jvarkit 'Biostar154220' to those regions with expected coverage.
 
+* `--split_fastq` 
+	* Default: `false` 
+	* Comment: If specified, FASTQ files will be split into chunks sized based on split_fastq_bin_size prior to mapping. This option is recommended for high coverage data. 
+
+* `--split_fastq_bin_size` 
+	* Default: `10000000` 
+	* Comment: If split_fastq is specified, FASTQ files will splint into chunks of this size prior to mapping. 
+
 * `--quality_phred`  
 	* Default: `15`  
 	* Comment:  The quality value that is required for a base to pass. Default: 15 which is a phred quality score of >=Q15.  

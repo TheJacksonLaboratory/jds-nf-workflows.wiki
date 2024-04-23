@@ -259,6 +259,7 @@ style qc stroke:#333,stroke-width:2px
 	* Default: null  
 	* Comment: Provide a CSV manifest file with the header: "sampleID,lane,fastq_1,fastq_2". See below for an example file. Fastq_2 is optional and used only in PE data. Fastq files can either be absolute paths to local files, or URLs to remote files. If remote URLs are provided, * `--download_data` can be specified.  
 
+
 * `--download_data`  
 	* Default: null  
 	* Comment: Requires * `--csv_input`. When specified, read data in the CSV manifest will be downloaded from provided URLs with Aria2.  
@@ -282,6 +283,14 @@ style qc stroke:#333,stroke-width:2px
 * `--primary_chrom_bed`  
 	* Default: `'/projects/compsci/omics_share/human/GRCh38/genome/annotation/intervals/Homo_sapiens_assembly38.primary_chrom.bed'`  
 	* Comment: A bed file containing the primary chromsomes with positions. Used in limiting jvarkit 'Biostar154220' to those regions with expected coverage.  
+
+* `--split_fastq` 
+	* Default: `false` 
+	* Comment: If specified, FASTQ files will be split into chunks sized based on split_fastq_bin_size prior to mapping. This option is recommended for high coverage data. 
+
+* `--split_fastq_bin_size` 
+	* Default: `10000000` 
+	* Comment: If split_fastq is specified, FASTQ files will splint into chunks of this size prior to mapping. 
 
 * `--quality_phred`  
 	* Default: `15`  
