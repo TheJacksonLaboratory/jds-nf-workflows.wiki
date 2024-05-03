@@ -14,3 +14,7 @@ JAX users are required to have access to the Sumner cluster, and to have Nextflo
 2. [Basic Pipeline Troubleshooting](Troubleshooting-Documentation)
 3. [Benchmarking Documentation](Benchmarking-Documentation/Benchmarking-Documentation)
 4. [Pipeline Development Documentation](Developer-Documentation/Developer-Documentation)
+
+## Note for Users External to JAX
+
+Reference data is provided internally to JAX users via the internal HPC environment. For users external to JAX, reference data used by the workflows is available in a Google Cloud bucket, and transfers of data can be made upon [request](ngsOps@jax.org). The `--reference_cache` parameter can be used to point workflows at your local reference cache location. Support for additional HPC environments beyond SLURM is also by request. 
