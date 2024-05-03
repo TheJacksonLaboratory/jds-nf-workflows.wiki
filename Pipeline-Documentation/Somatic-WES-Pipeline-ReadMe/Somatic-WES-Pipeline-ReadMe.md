@@ -3,7 +3,7 @@
 ## Somatic WES Pipeline (--workflow somatic_wes)  
     •	Step 1: FastP read and adapter trimming    
     •	Step 2: Get Read Group Information   
-    •	Step 3 (optional, run for PDX): Xenome human / mouse read disambiguation    
+    •	Step 3 (optional, run for PDX): Xengsort human / mouse read disambiguation    
     •	Step 4: BWA-MEM Alignment   
     •	Step 5: Variant Preprocessing - Part 1 (Picard sortsam/mark duplicates)  
     •	Step 6: Variant Pre-Processing – Part 2 (GATK Base Recalibrator Apply BQSR)  
@@ -22,7 +22,7 @@ flowchart TD
 	p1((Sample))
 	p2[FASTP]
 	p3[FASTQC]
-	p4[XENOME_CLASSIFY]
+	p4[XENGSORT_CLASSIFY]
 	p6[BWA_MEM]
     o1([Genomic BAM]):::output
     p7[PICARD_SORTSAM]
@@ -228,11 +228,19 @@ style msi stroke:#333,stroke-width:2px
 
 * `--pdx` 
 	* Default: `false` 
-	* Comment: Options: false, true. If specified, 'Xenome' is run on reads to deconvolute human and mouse reads. Human only reads are used in analysis. 
+	* Comment: Options: false, true. If specified, 'Xengsort' is run on reads to deconvolute human and mouse reads. Human only reads are used in analysis. 
 
-* `--xenome_prefix`
-	* Default: `/projects/compsci/omics_share/human/GRCh38/supporting_files/xenome/trans_human_GRCh38_84_NOD_based_on_mm10_k25`
-	* Comment: Xenome index for deconvolution of human and mouse reads.
+* `--xengsort_host_fasta` 
+	* Default: `'/projects/compsci/omics_share/mouse/GRCm39/genome/sequence/imputed/rel_2112_v8/NOD_ShiLtJ.39.fa'`
+	* Comment: Xengsort host fasta file. Used by Xengsort Index when `--pdx` is run, and xengsort_idx_path is `null` or false.  
+
+* `--xengsort_idx_path` 
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/xengsort'`
+	* Comment:  Xengsort index for deconvolution of human and mouse reads. Used when `--pdx` is run. If `null`, Xengsort Index is run using ref_fa and host_fa.  
+
+* `--xengsort_idx_name` 
+	* Default: `'hg38_GRCm38-NOD_ShiLtJ'`
+	* Comment: Xengsort index name associated with files located in `xengsort_idx_path` or name given to outputs produced by Xengsort Index.  
 
 * `--ffpe` 
 	* Default: `false` 
@@ -368,7 +376,7 @@ style msi stroke:#333,stroke-width:2px
 | `*/*_somatic_TMB_Score.txt` 					 | Tumor mutation burden score. High TMB is defined as 22 mutations/Mb. See note below on computation. 						  |
 | `*/*ancestry.tsv`                              | Genetic ancestry report. See https://www.biorxiv.org/content/10.1101/2022.10.24.513591v1 for details on report and methods |
 | `msi/*msisensor`								 | MSI Status. "The recommended msi score cutoff value is 20% (msi high: msi score >= 20%)" 								  |
-| `*/stats/*xenome_stats.txt`                    | Xenome statistics file, when `--pdx` is run.     																          |
+| `*/stats/*xengsort_log.txt`                    | Xengsort statistics file, when `--pdx` is run.     																          |
 | `*/stats/*fastp_report.html`                   | FastP trimming metrics                                                                                                     |
 | `*/stats/*_dup_metrics.txt`                    | Duplicate metrics from PICARD_MARKDUPLICATES                                                                               |
 | `*/stats/*_recal_data.table`                   | Recalibrated table for BQSR from GATK_BASERECALIBRATOR                                                                     |

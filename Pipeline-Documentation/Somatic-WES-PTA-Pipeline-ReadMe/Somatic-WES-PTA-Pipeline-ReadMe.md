@@ -6,7 +6,7 @@
 
     •	Step 1: FastP read and adapter trimming    
     •	Step 2: Get Read Group Information   
-    •	Step 3 (optional, run for PDX): Xenome human / mouse read disambiguation    
+    •	Step 3 (optional, run for PDX): Xengsort human / mouse read disambiguation    
     •	Step 4: BWA-MEM Alignment   
     •	Step 5: Variant Preprocessing - Part 1 (Picard sortsam/mark duplicates)  
     •	Step 6: Variant Pre-Processing – Part 2 (GATK Base Recalibrator Apply BQSR)  
@@ -34,7 +34,7 @@ flowchart TD
     subgraph tumor [  ]
 
         t02[FASTP]
-        opt1[XENOME_CLASSIFY]
+        opt1[XENGSORT_CLASSIFY]
         t05[BWA_MEM]
         t06[PICARD_SORTSAM]
         t10[PICARD_MARKDUPLICATES]
@@ -309,11 +309,19 @@ style qc stroke:#333,stroke-width:2px
 
 * `--pdx` 
 	* Default: `false` 
-	* Comment: Options: false, true. If specified, 'Xenome' is run on reads to deconvolute human and mouse reads. Human only reads are used in analysis. 
+	* Comment: Options: false, true. If specified, 'Xengsort' is run on reads to deconvolute human and mouse reads. Human only reads are used in analysis. 
 
-* `--xenome_prefix`
-	* Default: `/projects/compsci/omics_share/human/GRCh38/supporting_files/xenome/trans_human_GRCh38_84_NOD_based_on_mm10_k25`
-	* Comment: Xenome index for deconvolution of human and mouse reads.
+* `--xengsort_host_fasta` 
+	* Default: `'/projects/compsci/omics_share/mouse/GRCm39/genome/sequence/imputed/rel_2112_v8/NOD_ShiLtJ.39.fa'`
+	* Comment: Xengsort host fasta file. Used by Xengsort Index when `--pdx` is run, and xengsort_idx_path is `null` or false.  
+
+* `--xengsort_idx_path` 
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/xengsort'`
+	* Comment:  Xengsort index for deconvolution of human and mouse reads. Used when `--pdx` is run. If `null`, Xengsort Index is run using ref_fa and host_fa.  
+
+* `--xengsort_idx_name` 
+	* Default: `'hg38_GRCm38-NOD_ShiLtJ'`
+	* Comment: Xengsort index name associated with files located in `xengsort_idx_path` or name given to outputs produced by Xengsort Index.  
 
 * `--ffpe` 
 	* Default: `false` 
@@ -561,7 +569,7 @@ Following the example naming in the csv section above for "an example paired ana
 | `bam/*_realigned_BQSR.bam` | Final duplicate marked, BQSR realigned bam file used in calling. |
 | `bam/*_realigned_BQSR.bai` | Bam index file. |
 | `stats/*fastp_report.html` | FASTP trimming report |
-| `stats/*xenome_stats.txt` | Xenome metrics (present only when `--pdx` is used) |
+| `stats/*xengsort_log.txt` | Xengsort metrics (present only when `--pdx` is used) |
 | `stats/*_stat` | BWA alignment metrics. |
 | `stats/*_AlignmentMetrics.txt` | GATK Alignment metrics. |
 | `stats/*_CollectWgsMetrics.txt` | GATK collect WGS metrics output. |

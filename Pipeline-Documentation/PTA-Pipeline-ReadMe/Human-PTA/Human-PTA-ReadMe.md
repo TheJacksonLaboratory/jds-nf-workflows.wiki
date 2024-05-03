@@ -57,7 +57,7 @@ flowchart TD
     subgraph tumor [  ]
 
         t02[FASTP]
-        opt1[XENOME_CLASSIFY]
+        opt1[XENGSORT_CLASSIFY]
         t05[BWA_MEM]
         t06[PICARD_SORTSAM]
         t07[SHORT_ALIGNMENT_MARKING]
@@ -433,13 +433,21 @@ style qc stroke:#333,stroke-width:2px
 	* Default: `/<FILE_PATH>` 
 	* Comment: CSV delimited sample sheet that controls how samples are processed. The required input header is: patient,sex,status,sampleID,lane,fastq_1,fastq_2. See note below on this page for additional information on file format. 
 
-* `--xenome_prefix` 
-	* Default: `/projects/compsci/omics_share/human/GRCh38/supporting_files/xenome/trans_human_GRCh38_84_NOD_based_on_mm10_k25`
-	* Comment: Xenome index for deconvolution of human and mouse reads. Used when * `--pdx` is run. 
-
 * `--pdx` 
 	* Default: `false` 
-	* Comment: Options: false, true. If specified, 'Xenome' is run on reads to deconvolute human and mouse reads. Human only reads are used in analysis. 
+	* Comment: Options: false, true. If specified, 'Xengsort' is run on reads to deconvolute human and mouse reads. Human only reads are used in analysis. 
+
+* `--xengsort_host_fasta` 
+	* Default: `'/projects/compsci/omics_share/mouse/GRCm39/genome/sequence/imputed/rel_2112_v8/NOD_ShiLtJ.39.fa'`
+	* Comment: Xengsort host fasta file. Used by Xengsort Index when `--pdx` is run, and xengsort_idx_path is `null` or false.  
+
+* `--xengsort_idx_path` 
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/xengsort'`
+	* Comment:  Xengsort index for deconvolution of human and mouse reads. Used when `--pdx` is run. If `null`, Xengsort Index is run using ref_fa and host_fa.  
+
+* `--xengsort_idx_name` 
+	* Default: `'hg38_GRCm38-NOD_ShiLtJ'`
+	* Comment: Xengsort index name associated with files located in `xengsort_idx_path` or name given to outputs produced by Xengsort Index.  
 
 * `--deduplicate_reads` 
 	* Default: `false` 

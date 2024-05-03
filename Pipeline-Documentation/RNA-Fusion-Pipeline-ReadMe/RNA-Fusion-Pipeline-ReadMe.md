@@ -4,7 +4,7 @@
 
     •	Step 1: Unzip compressed fastq files  
     •	Step 2: FastQC  
-    •	Step 3: If PDX: Xenome human / mouse read disambiguation   
+    •	Step 3: If PDX: Xengsort human / mouse read disambiguation   
     •	Step 4: STAR for Arriba, sort and index BAM  
     •	Step 5: Arriba  
     •	Step 6: Fusioncatcher  
@@ -28,7 +28,7 @@ flowchart TD
 	p2[GUNZIP]
 	p3[FASTQC]
 
-	p4[XENOME_CLASSIFY]
+	p4[XENGSORT_CLASSIFY]
 
 	p5[STAR_ARRIBA]
 
@@ -187,11 +187,23 @@ classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
 
 * `--pdx` 
 	* Default: `false` 
-	* Comment: Options: false, true. If specified, 'Xenome' is run on reads to deconvolute human and mouse reads. Human only reads are used in analysis. 
+	* Comment: Options: false, true. If specified, 'Xengsort' is run on reads to deconvolute human and mouse reads. Human only reads are used in analysis. 
 
-* `--xenome_prefix`                    
-	* Default: `/projects/compsci/omics_share/human/GRCh38/supporting_files/xenome/trans_human_GRCh38_84_NOD_based_on_mm10_k25`                             
-	* Comment: Xenome index for deconvolution of human and mouse reads. Used when * `--pdx` is specified. 
+* `--ref_fa` 
+	* Default: `'/projects/omics_share/human/GRCh38/genome/sequence/gatk/Homo_sapiens_assembly38.fasta'` 
+	* Comment: Xengsort graft fasta file. Used by Xengsort Index when `--pdx` is run, and xengsort_idx_path is `null` or false.  
+
+* `--xengsort_host_fasta` 
+	* Default: `'/projects/compsci/omics_share/mouse/GRCm39/genome/sequence/imputed/rel_2112_v8/NOD_ShiLtJ.39.fa'`
+	* Comment: Xengsort host fasta file. Used by Xengsort Index when `--pdx` is run, and xengsort_idx_path is `null` or false.  
+
+* `--xengsort_idx_path` 
+	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/xengsort'`
+	* Comment:  Xengsort index for deconvolution of human and mouse reads. Used when `--pdx` is run. If `null`, Xengsort Index is run using ref_fa and host_fa.  
+
+* `--xengsort_idx_name` 
+	* Default: `'hg38_GRCm38-NOD_ShiLtJ'`
+	* Comment: Xengsort index name associated with files located in `xengsort_idx_path` or name given to outputs produced by Xengsort Index.  
 
 * `--read_length`                      
 	* Default: `150`                                                                                                                                        
@@ -290,7 +302,7 @@ classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
 | `*/stats/*_R2_fastqc.html`                          | FastQC report.  
 | `*/stats/*R1_fastqc.zip`                            | FastqQC report.  
 | `*/stats/*R2_fastqc.zip`                            | FastqQC report.  
-| `*/stats/*xenome_stats.txt`                         | Xenome statistics file, when `--pdx` is run.                                                                             
+| `*/stats/*xengsort_log.txt`                         | Xengsort statistics file, when `--pdx` is run.                                                                             
 | `*/fusions/*arriba_fusions_discarded.tsv`           | Arriba discarded fusions.
 | `*/fusions/*arriba_fusions.tsv`                     | Arriba called fusions.
 | `*/fusions/*fusioncatcher_fusions.txt`              | Fusioncatcher called fusions.
