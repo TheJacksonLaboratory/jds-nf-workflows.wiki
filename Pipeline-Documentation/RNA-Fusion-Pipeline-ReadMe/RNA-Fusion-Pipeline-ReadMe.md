@@ -202,7 +202,7 @@ classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
 	* Comment:  Xengsort index for deconvolution of human and mouse reads. Used when `--pdx` is run. If `null`, Xengsort Index is run using ref_fa and host_fa.  
 
 * `--xengsort_idx_name` 
-	* Default: `'hg38_GRCm38-NOD_ShiLtJ'`
+	* Default: `'hg38_GRCm39-NOD_ShiLtJ'`
 	* Comment: Xengsort index name associated with files located in `xengsort_idx_path` or name given to outputs produced by Xengsort Index.  
 
 * `--read_length`                      
