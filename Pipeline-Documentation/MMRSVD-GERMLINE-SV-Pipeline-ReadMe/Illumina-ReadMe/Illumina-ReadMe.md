@@ -158,13 +158,9 @@ flowchart TD
 	* Default: null
 	* Comment: The path to a BAM input data if alignment has already been performed outside this pipeline.
 
-* `--fasta`
+* `--ref_fa`
 	* Default: `/<PATH>`
 	* Comment: The path to the reference genome in FASTA format.
-
-* `--fasta_index`
-	* Default: `/<PATH>`
-	* Comment: Optional paramter to specify index for reference genome. If not provided, pipeline will generate an index.
 
 * `--bwa_index`
 	* Default: `/<PATH>`
