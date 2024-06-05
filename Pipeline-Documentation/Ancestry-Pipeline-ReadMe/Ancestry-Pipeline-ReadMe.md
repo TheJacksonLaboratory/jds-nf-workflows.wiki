@@ -53,8 +53,9 @@ classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
 	* Comment: The path to the folder that contains all the samples to be run by the pipeline. The files in this path can also be symbolic links.                                                                                    
 
 * `--csv_input`        
-	* Default: null        
-	* Comment: Provide a CSV manifest file with the header: "sampleID,lane,fastq_1,fastq_2". See below for an example file. Fastq_2 is optional and used only in PE data. Fastq files can either be absolute paths to local files, or URLs to remote files. If remote URLs are provided, * `--download_data` can be specified.
+	* Default: null  
+	* Comment: Provide a CSV manifest file with the header: "sampleID,bam". See below for an example file.  
+	* `--download_data` can be specified.  
 
 * `--gen_org`  
 	* Default: `human`  

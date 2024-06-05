@@ -14,6 +14,8 @@
 
 * [Amplicon Sequencing: Generic PCR/Target `amplicon_generic`](Generic-Amplicon-Pipeline-ReadMe)  
 
+* [Genetic Ancestry `ancestry`](Ancestry-Pipeline-ReadMe)  
+
 * [ATAC Sequencing: `atac`](ATAC-Pipeline-ReadMe)  
 
 * [ChIP Sequencing: `chipseq`](ChIP-Pipeline-ReadMe)  
