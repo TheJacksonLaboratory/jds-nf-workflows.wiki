@@ -299,6 +299,10 @@ style qc stroke:#333,stroke-width:2px
 	* Default: `'bowtie2'`                                                                                                                                  
 	* Comment: Options: `bowtie2` or `star`. The aligner algorithm used by RSEM. Note, if using STAR, point `rsem_ref_files` to STAR based indices.                                                                
 
+* `--merge_rna_counts`     
+	* Default: `false`                                                                                                                                  
+	* Comment: Options false, true. If specified, gene and transcript counts are merged across all samples. Typically used in multi-sample cases.                                                               
+
 * `--picard_dict`      
 	* Default: `'/projects/omics_share/mouse/GRCm38/genome/sequence/ensembl/v102/Mus_musculus.GRCm38.dna.toplevel.dict'`                                    
 	* Comment: The coverage metric calculation step requires this file. Refers to human assembly when * `--gen_org human`. JAX users should not change this parameter.                                               
