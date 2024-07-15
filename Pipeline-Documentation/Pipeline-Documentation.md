@@ -106,7 +106,7 @@ Note: This instance is only to obtain the pipelines and launch Slurm pipeline jo
 
 3) Load Nextflow module  
 `module use --append /projects/omics_share/meta/modules`
-`module load nextflow`
+`module load nextflow/23.10.1`
 
 Alternative method for local Nextflow install: See [Nextflow Installation](Nextflow-Installation/Nextflow-Installation)  
 
