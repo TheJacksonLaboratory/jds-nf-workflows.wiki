@@ -113,12 +113,12 @@ Alternative method for local Nextflow install: See [Nextflow Installation](Nextf
 3) The pipeline can be run as follows: 
 
 ```
-nextflow run TheJacksonLaboratory/cs-nf-pipelines -r v0.6.0 --workflow rnaseq --gen_org mouse --sample_folder '/home/${USER}/.nextflow/assets/TheJacksonLaboratory/cs-nf-pipelines/test/rna/mouse' --pubdir '/fastscratch/outputDir' -w '/fastscratch/outputDir/work'
+nextflow run TheJacksonLaboratory/cs-nf-pipelines -r v0.6.5 --workflow rnaseq --gen_org mouse --sample_folder '/home/${USER}/.nextflow/assets/TheJacksonLaboratory/cs-nf-pipelines/test/rna/mouse' --pubdir '/flashscratch/outputDir' -w '/flashscratch/outputDir/work'
 ```
 
 4) Pipelines are by default pulled to: `/home/<USERNAME>/.nextflow/assets/TheJacksonLaboratory/cs-nf-pipelines` and to run the test data, you must add your user change this to reflect your user name. 
 
-5) The above command will run release `v0.3.1` for any other release, change this tag to the release number. [Project release numbers are found on GitHub](https://github.com/TheJacksonLaboratory/cs-nf-pipelines/releases) 
+5) The above command will run release `v0.6.5` for any other release, change this tag to the release number. [Project release numbers are found on GitHub](https://github.com/TheJacksonLaboratory/cs-nf-pipelines/releases) 
 
 6) Additional information on using nextflow run with remote repositories is provided by the [Nextflow documentation](https://www.nextflow.io/docs/latest/sharing.html). 
 
