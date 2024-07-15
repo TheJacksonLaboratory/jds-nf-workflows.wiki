@@ -113,7 +113,7 @@ Alternative method for local Nextflow install: See [Nextflow Installation](Nextf
 3) The pipeline can be run as follows: 
 
 ```
-nextflow run TheJacksonLaboratory/cs-nf-pipelines -r v0.6.5 --workflow rnaseq --gen_org mouse --sample_folder '/home/${USER}/.nextflow/assets/TheJacksonLaboratory/cs-nf-pipelines/test/rna/mouse' --pubdir '/flashscratch/outputDir' -w '/flashscratch/outputDir/work'
+nextflow run TheJacksonLaboratory/cs-nf-pipelines -r v0.6.5 --workflow rnaseq --gen_org mouse --sample_folder '/home/${USER}/.nextflow/assets/TheJacksonLaboratory/cs-nf-pipelines/test/rna/mouse' --pubdir '/flashscratch/${USER}/outputDir' -w '/flashscratch/${USER}/outputDir/work'
 ```
 
 4) Pipelines are by default pulled to: `/home/<USERNAME>/.nextflow/assets/TheJacksonLaboratory/cs-nf-pipelines` and to run the test data, you must add your user change this to reflect your user name. 
