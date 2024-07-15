@@ -105,7 +105,7 @@ The pipelines can also be accessed using the `nextflow pull` command.
 Note: This instance is only to obtain the pipelines and launch Slurm pipeline jobs. It is not for running pipelines, therefore the request time reservation is only 1 hour.
 
 3) Load Nextflow module  
-`module use --append /projects/omics_share/meta/modules`
+`module use --append /projects/omics_share/meta/modules`  
 `module load nextflow/23.10.1`
 
 Alternative method for local Nextflow install: See [Nextflow Installation](Nextflow-Installation/Nextflow-Installation)  
