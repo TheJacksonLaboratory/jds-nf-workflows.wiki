@@ -282,14 +282,6 @@ style msi stroke:#333,stroke-width:2px
 	* Default: `-B 8`
 	* Comment: The BWA penalty for a mismatch.
 
-* `--call_val`
-	* Default: `50`
-	* Comment: The minimum phred-scaled confidence threshold at which variants should be called.
-
-* `--ploidy_val`
-	* Default: `"-ploidy 2"`
-	* Comment: Sample ploidy
-
 * `--gnomad_ref`       
 	* Default: `'/projects/compsci/omics_share/human/GRCh38/genome/annotation/snps_indels/af-only-gnomad.hg38.vcf.gz'`
 	* Comment: GnomAD germline reference from GATK resource pack. 
