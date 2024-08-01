@@ -166,6 +166,10 @@ classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
     * Default: `"1"`  
     * Comment: The number of elements to keep after splitting on the chosen delimiter in the sample name.  
 
+* `--genome_build`     
+	* Default: `GRCm39`  
+	* Comment: Options: GRCm39 or GRCm38.
+
 * `--bowtie_index`  
     * Default: `/projects/compsci/omics_share/mouse/GRCm39/transcriptome/indices/imputed/rel_2112_v8/bowtie/bowtie.transcripts`  
     * Comment: Path to the bowtie index. Include the bowtie prefix in this path (e.g., `/path/to/bowtie.transcripts` where bowtie.transcripts.* are the full set of index files in the directory.  
