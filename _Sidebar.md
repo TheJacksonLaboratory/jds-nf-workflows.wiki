@@ -38,6 +38,9 @@
 
 * [MMRSVD Germline SV: `germline_sv`](MMRSVD-Germline-SV-Pipeline-ReadMe)  
 
+* [CNV Array: `cnv_array`](CNV-Array-Pipeline-ReadMe)  
+
+
 </details>
 
 <details open><summary>Genetic Diversity Analysis Suite</summary>
