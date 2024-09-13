@@ -349,11 +349,11 @@ style qc stroke:#333,stroke-width:2px
 	* Comment: Human Only - Used in GATK BaseRecalibrator. JAX users should not change this parameter.  
 
 * `--dbNSFP`  
-	* Default: `'/projects/omics_share/mouse/GRCm38/genome/annotation/snps_indels/GCA_000001635.6_current_ids.vcf.gz'`  
+	* Default: `'/projects/omics_share/human/GRCh38/genome/annotation/function/dbNSFP4.2a.gatk_formatted.txt.gz'`  
 	* Comment: Used in variant annotation.  
 
 * `--dbSNP_index`
-	* Default: '/projects/omics_share/mouse/GRCm38/genome/annotation/snps_indels/GCA_000001635.6_current_ids.vcf.gz.tbi'  
+	* Default: `'/projects/omics_share/mouse/GRCm38/genome/annotation/snps_indels/GCA_000001635.6_current_ids.vcf.gz.tbi'`  
 	* Comment: Index file for dbSNP  
 
 * `--cosmic`  
