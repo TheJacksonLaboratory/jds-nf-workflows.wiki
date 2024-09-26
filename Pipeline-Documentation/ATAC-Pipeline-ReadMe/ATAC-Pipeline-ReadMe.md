@@ -63,6 +63,8 @@ flowchart TD
     p17[CHAIN_SORT_FIXMATE_BAM]
     p18[NON_CHAIN_REINDEX]
 
+    m1[MERGE_REPLICATE_BAMS]
+
     p19[PEAK_CALLING]
 
     p20[BAM_COVERAGE_BIGWIG]
@@ -116,10 +118,13 @@ flowchart TD
 
     p17 -..-> o1
     p18 --> o1
+    o1 -."If --merge_replicate".-> m1
     o1 --> p19
     o1 --> p20
     o1 --> p21
-
+    m1 -..-> p19
+    m1 -..-> p20
+    m1 -..-> p21
 
     subgraph bigwig [  ]
     p20 --> o2
@@ -183,7 +188,9 @@ flowchart TD
     p10[FILTER_REMOVE_MULTI_SIEVE]
 
     p11[SORT_SHIFTED_BAM]
-   
+    
+    m1[MERGE_REPLICATE_BAMS]
+
     p19[PEAK_CALLING]
 
     p21[FRIP_READS_IN_PEAKS]
@@ -222,7 +229,10 @@ flowchart TD
 
 
     p11 --> o1
+    o1 -."If --merge_replicate".-> m1
+    m1 -..-> p19
     o1 --> p19
+    m1 -..-> p21
     o1 --> p21
 
 
@@ -306,6 +316,10 @@ style qc stroke:#333,stroke-width:2px
 * `--download_data`         
 	* Default: null                                                                               
 	* Comment: Requires * `--csv_input`. When specified, read data in the CSV manifest will be downloaded from provided URLs with Aria2.
+
+* `--merge_replicates`               
+	* Default: `false`                                                                            
+	* Comment: Options: `false` and `true`. Default: `false`. If this boolean is specified, BAM files will be merged prior to peak calling based on the `replicate` field in the `csv_input` file. See notes on CSV format below. This option must be called with `--csv_input`.
 
 * `--gen_org`               
 	* Default: `mouse`                                                                            
@@ -403,3 +417,21 @@ Sample_42,Lane_2,/path/to/sample_42_002_R1.fastq.gz
 Sample_101,Lane_1,/path/to/sample_101_001_R1.fastq.gz
 Sample_10191,Lane_1,/path/to/sample_10191_001_R1.fastq.gz
 ```
+
+#### An example PE csv file with replicate information used when `--merge_replicates` is specified:  
+
+Note: Samples are first concatenated across lanes based on `SampleID` and `replicate`. If `replicate` is not assigned, concatenation will be done on `sampleID` alone. Replicate merging is then done post alignment across matching `sampleID`s
+
+```
+sampleID,lane,fastq_1,fastq_2,replicate
+Sample_42,Lane_1,/path/to/sample_42_001_R1.fastq.gz,/path/to/sample_42_001_R2.fastq.gz,A
+Sample_42,Lane_2,/path/to/sample_42_002_R1.fastq.gz,/path/to/sample_42_002_R2.fastq.gz,A
+Sample_42,Lane_1,/path/to/sample_42_001_R1.fastq.gz,/path/to/sample_42_001_R2.fastq.gz,B
+Sample_42,Lane_2,/path/to/sample_42_002_R1.fastq.gz,/path/to/sample_42_002_R2.fastq.gz,B
+Sample_101,Lane_1,/path/to/sample_101_001_R1.fastq.gz,/path/to/sample_101_001_R2.fastq.gz,A
+Sample_10191,Lane_1,/path/to/sample_10191_001_R1.fastq.gz,/path/to/sample_10191_001_R2.fastq.gz,
+```
+
+In the above example, `Sample_42_A` would be concatenated across 2 lanes, `Sample_42_B` would be concatenated across 2 lanes.  
+Following alignemnt, and post-alignment filtering `Sample_42_A` and `Sample_42_B` would be merged into `Sample_42`.  
+`Sample_101_A` and `Sample_10191` would be treated independently. 
