@@ -83,10 +83,10 @@ flowchart TD
     end
 
 
-    no1 -..-> |If Normal\nSample Provided| m1
-    altBAM -..-> |If No Normal\nSample Provided| m1
+    no1 -..-> |If Normal<br>Sample Provided| m1
+    altBAM -..-> |If No Normal<br>Sample Provided| m1
     to1 --> m1
-    altBAM[(ALT\nBAM)]
+    altBAM[(ALT<br>BAM)]
     m1 --> p35
     m1 --> p39
     m1 --> p41 
@@ -95,11 +95,11 @@ flowchart TD
     m1 --> p44
     m1 --> p54
     m1 --> p57.1
-    m1((Join:\nTumor & Normal))
+    m1((Join:<br>Tumor & Normal))
 
 
     subgraph germline [  ]
-        no1 -..-> |If Normal\nSample Provided|p20
+        no1 -..-> |If Normal<br>Sample Provided|p20
         p20[GATK_HAPLOTYPECALLER_SV_GERMLINE]
         p21[GATK_SORTVCF_GERMLINE]
         p27[BCFTOOLS_GERMLINE_FILTER]
@@ -108,7 +108,7 @@ flowchart TD
         %% p30[BCFTOOLS_REMOVESPANNING]
         %% p33[SNPSIFT_ANNOTATE_DBSNP_GERMLINE]
         %% p34[GERMLINE_VCF_FINALIZATION]
-        annot_summary1{{Germline Annotation via VEP\nSteps truncated for figure clarity}}
+        annot_summary1{{Germline Annotation via VEP<br>Steps truncated for figure clarity}}
 
         o3([Germline Variants]):::output
         o4([Annotated Germline Variants]):::output
@@ -198,11 +198,11 @@ flowchart TD
         p57.1 --> o10.1
 
 
-        note1{{Merge prep.\nSteps truncated}}
-        note2{{Merge prep.\nSteps truncated}}
-        note3{{Merge prep.\nSteps truncated}}
-        note3.5{{Merge prep.\nSteps truncated}}
-        note3.6{{Merge prep.\nSteps truncated}}
+        note1{{Merge prep.<br>Steps truncated}}
+        note2{{Merge prep.<br>Steps truncated}}
+        note3{{Merge prep.<br>Steps truncated}}
+        note3.5{{Merge prep.<br>Steps truncated}}
+        note3.6{{Merge prep.<br>Steps truncated}}
         %% p57[RENAME_METADATA]
         %% p58[MERGE_PREP]
         %% p59[RENAME_VCF]
@@ -256,7 +256,7 @@ flowchart TD
         %% p89[GATK_SORTVCF_SOMATIC]
         %% p90[REORDER_VCF_COLUMNS]
         %% p91[COMPRESS_INDEX_MERGED_VCF]
-        note0[[The steps in this subgraph are truncated for clarity\nManta used as 'support' calls]]
+        note0[[The steps in this subgraph are truncated for clarity<br>Manta used as 'support' calls]]
         note4{{Extract non exonic variant calls}}
         note5{{Confirm non exonic variant calls with Lancet}}
         note6{{Merge Lancet confirmed to exonic calls}}
@@ -270,7 +270,7 @@ flowchart TD
         p92[VEP_SOMATIC]
         p95[SNPSIFT_ANNOTATE_DBSNP_SOMATIC]
         p96[SOMATIC_VCF_FINALIZATION]
-        o11([Annotated filtered\nSomatic SNV and InDELs Calls]):::output
+        o11([Annotated filtered<br>Somatic SNV and InDELs Calls]):::output
 
         %% p105[:FILTER_BEDPE]
         %% p106[:FILTER_BEDPE_SUPPLEMENTAL]
@@ -318,15 +318,15 @@ flowchart TD
     o11 ~~~ note42
 
     subgraph qc [  ]
-        temp0((Fastq Files\nFrom Above))
-        temp1((Genomic BAMs\nFrom Above))
-        temp2((Logs from:\nBWA\nTrimming\nMark Duplicates))
+        temp0((Fastq Files<br>From Above))
+        temp1((Genomic BAMs<br>From Above))
+        temp2((Logs from:<br>BWA<br>Trimming<br>Mark Duplicates))
         p03[FASTQC]
         p13[PICARD_COLLECTALIGNMENTSUMMARYMETRICS]
         p14[PICARD_COLLECTWGSMETRICS]
         p142[MULTIQC]
         o15([MultQC Report]):::output
-        note42[[For clarity\nQC steps not connected to main graph]]
+        note42[[For clarity<br>QC steps not connected to main graph]]
         temp0 --> p03
         temp1 --> p13
         temp1 --> p14

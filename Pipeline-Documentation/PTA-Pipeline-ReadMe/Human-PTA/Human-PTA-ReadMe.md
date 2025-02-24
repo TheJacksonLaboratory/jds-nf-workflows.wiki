@@ -109,7 +109,7 @@ flowchart TD
     end
 
     subgraph germline [  ]
-        n01 -..-> |If Normal\nSample Provided|p20
+        n01 -..-> |If Normal<br>Sample Provided|p20
         p20[GATK_HAPLOTYPECALLER_SV_GERMLINE]
         p21[GATK_SORTVCF_GERMLINE]
         p22[GATK_GENOTYPE_GVCF]
@@ -126,7 +126,7 @@ flowchart TD
         %% p32[COSMIC_CANCER_RESISTANCE_MUTATION_GERMLINE]
         %% p33[SNPSIFT_ANNOTATE_DBSNP_GERMLINE]
         %% p34[GERMLINE_VCF_FINALIZATION]
-        annot_summary1{{Germline Annotation via VEP and COSMIC\nSteps truncated for figure clarity}}
+        annot_summary1{{Germline Annotation via VEP and COSMIC<br>Steps truncated for figure clarity}}
 
         o3([Germline Variants]):::output
         o4([Annotated Germline Variants]):::output
@@ -155,10 +155,10 @@ flowchart TD
 
 
 
-    n01 -..-> |If Normal\nSample Provided| m1
-    altBAM -..-> |If No Normal\nSample Provided| m1
+    n01 -..-> |If Normal<br>Sample Provided| m1
+    altBAM -..-> |If No Normal<br>Sample Provided| m1
     t01 --> m1
-    altBAM[(NA12878\nBAM)]
+    altBAM[(NA12878<br>BAM)]
     m1 --> p35
     m1 --> p39
     m1 --> p41 
@@ -167,10 +167,10 @@ flowchart TD
     %% m1 --> p52 
     %% m1 --> p53 
     m1 --> summary1
-    m1((Join:\nTumor & Normal))
-    %% m1 -..-> |If Normal\nSample Provided| p17
-    %% m1 -..-> |If Normal\nSample Provided| p18
-    m1 -..-> |If Normal\nSample Provided| summary2
+    m1((Join:<br>Tumor & Normal))
+    %% m1 -..-> |If Normal<br>Sample Provided| p17
+    %% m1 -..-> |If Normal<br>Sample Provided| p18
+    m1 -..-> |If Normal<br>Sample Provided| summary2
 
     subgraph conpair [  ]
 
@@ -218,7 +218,7 @@ flowchart TD
         %% p51[SAMTOOLS_FILTER_UNIQUE_TUMOR]
         %% p52[BICSEQ2_NORMALIZE_NORMAL]
         %% p53[BICSEQ2_NORMALIZE_TUMOR]
-        summary1{{BICSEQ2\nPreprocessing Steps Truncated for Clarity}}
+        summary1{{BICSEQ2<br>Preprocessing Steps Truncated for Clarity}}
         p54[BICSEQ2_SEG]
         p55[BICSEQ2_SEG_UNPAIRED]
         o10([BICSEQ2 CNV Calls]):::output
@@ -243,15 +243,15 @@ flowchart TD
         p47 --> o9
 
         summary1 --> p54 
-        summary1 -..-> |If No Normal\nSample Provided| p55
+        summary1 -..-> |If No Normal<br>Sample Provided| p55
 
         p54 --> o10
         p55 --> o10
 
-        note1{{Merge prep.\nSteps truncated}}
-        note2{{Merge prep.\nSteps truncated}}
-        note3{{Merge prep.\nSteps truncated}}
-        notea4{{Merge prep.\nSteps truncated}}
+        note1{{Merge prep.<br>Steps truncated}}
+        note2{{Merge prep.<br>Steps truncated}}
+        note3{{Merge prep.<br>Steps truncated}}
+        notea4{{Merge prep.<br>Steps truncated}}
         %% p57[RENAME_METADATA]
         %% p58[MERGE_PREP]
         %% p59[RENAME_VCF]
@@ -320,7 +320,7 @@ flowchart TD
         p94[COSMIC_CANCER_RESISTANCE_MUTATION_SOMATIC]
         p95[SNPSIFT_ANNOTATE_DBSNP_SOMATIC]
         p96[SOMATIC_VCF_FINALIZATION]
-        o11([Annotated filtered\nSomatic SNV and InDELs Calls]):::output
+        o11([Annotated filtered<br>Somatic SNV and InDELs Calls]):::output
 
         %% p105[:FILTER_BEDPE]
         %% p106[:FILTER_BEDPE_SUPPLEMENTAL]
@@ -368,15 +368,15 @@ flowchart TD
     o11 ~~~ note42
 
     subgraph qc [  ]
-        temp0((Fastq Files\nFrom Above))
-        temp1((Genomic BAMs\nFrom Above))
-        temp2((Logs from:\nBWA\nTrimming\nMark Duplicates))
+        temp0((Fastq Files<br>From Above))
+        temp1((Genomic BAMs<br>From Above))
+        temp2((Logs from:<br>BWA<br>Trimming<br>Mark Duplicates))
         p03[FASTQC]
         p13[PICARD_COLLECTALIGNMENTSUMMARYMETRICS]
         p14[PICARD_COLLECTWGSMETRICS]
         p142[MULTIQC]
         o15([MultQC Report]):::output
-        note42[[For clarity\nQC steps not connected to main graph]]
+        note42[[For clarity<br>QC steps not connected to main graph]]
         temp0 --> p03
         temp1 --> p13
         temp1 --> p14

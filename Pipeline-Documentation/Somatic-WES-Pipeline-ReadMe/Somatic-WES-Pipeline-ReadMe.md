@@ -59,7 +59,7 @@ flowchart TD
 	p32[SNPSIFT_EXTRACTFIELDS]
     o6([Variant Table]):::output
     tmb1[TMB_SCORE]
-    o8([Tumor Mutation\nBurden Score]):::output
+    o8([Tumor Mutation<br>Burden Score]):::output
 	p33[MULTIQC]
     o7([MultiQC Report]):::output
     p1 --> |Raw Reads| p2
@@ -67,7 +67,7 @@ flowchart TD
     p2 -.PDX.-> p4
     p2 --Non PDX--> p6
     %% p2 --> p5
-    p4 -..-> |PDX:\nHuman Reads| p6
+    p4 -..-> |PDX:<br>Human Reads| p6
     %% p5 --> p6
     p6 --> p7
     p7 --> p8

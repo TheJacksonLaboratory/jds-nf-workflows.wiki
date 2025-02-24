@@ -27,7 +27,7 @@ flowchart TB
     o7([Genes Annotated with CNV]):::output
     o8([Annotated CNV Segments]):::output
 
-    p0 -->|IDAT Files\nRed/Green| p1
+    p0 -->|IDAT Files<br>Red/Green| p1
 
     subgraph " "
     p1 --> p2

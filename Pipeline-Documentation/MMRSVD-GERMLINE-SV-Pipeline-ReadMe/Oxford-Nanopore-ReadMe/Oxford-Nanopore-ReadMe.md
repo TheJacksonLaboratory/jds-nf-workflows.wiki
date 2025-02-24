@@ -19,7 +19,7 @@ For input sample:
 
 ```mermaid
 flowchart TD
-    p00([ONT READS\nFASTQ])
+    p00([ONT READS<br>FASTQ])
     p00A[NANOSTAT_PREFILT]
     p00B[PORECHOP]
     p00C[NANOQC]
@@ -27,7 +27,7 @@ flowchart TD
     p00E[NANOSTAT_POSTFILT]
     p00F[NANOSV]
     p00G[PARSE_NANOSV_DEPTHS]
-    p001([REFERENCE_GENOME\nGRCm39])
+    p001([REFERENCE_GENOME<br>GRCm39])
     p002[MINIMAP2_INDEX]
     p003[PRE-ALIGNED BAM]
     p01[MINIMAP2_MAP_ONT]

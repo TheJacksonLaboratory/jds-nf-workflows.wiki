@@ -16,7 +16,7 @@
 
 ```mermaid
 flowchart TD
-    i1((Generation\nCount))
+    i1((Generation<br>Count))
 
     p0[DO_TRANSITION_PROBABILITIES]
 

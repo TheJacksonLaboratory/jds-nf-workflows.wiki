@@ -77,7 +77,7 @@ flowchart TD
     t01 --> m1
 
 
-    m1((Join:\nTumor & Normal))
+    m1((Join:<br>Tumor & Normal))
 
     m1 --> p14
     m1 --> pn1
@@ -111,7 +111,7 @@ flowchart TD
 		p32[SNPSIFT_EXTRACTFIELDS]
 		o6([Variant Table]):::output
 		tmb1[TMB_SCORE]
-		o7([Tumor Mutation\nBurden Score]):::output
+		o7([Tumor Mutation<br>Burden Score]):::output
 		note233[[Somatic Variant Calling]]
 
 		pn1 --> pn2
@@ -186,7 +186,7 @@ flowchart TD
 
 		cnvo1([HRD Status]):::output
 		cnvo2([CNV Calls with Gene Annotations]):::output
-		note1212[[Copy Number Variation\nCalling]]
+		note1212[[Copy Number Variation<br>Calling]]
 		cnv1 --> cnv3
 		cnv2 --> cnv4
 		cnv3 --> cnv5
@@ -201,14 +201,14 @@ flowchart TD
     o6 ~~~ note42
 
     subgraph qc [  ]
-        temp0((Fastq Files\nFrom Above))
-        temp1((BAMs\nFrom Above))
-        temp2((Logs from:\nFASTP\nBWA\nMarkDuplicates))
+        temp0((Fastq Files<br>From Above))
+        temp1((BAMs<br>From Above))
+        temp2((Logs from:<br>FASTP<br>BWA<br>MarkDuplicates))
         qc03[FASTQC]
         qc13[PICARD_COLLECTHSMETRICS]
         qc142[MULTIQC]
         o15([MultQC Report]):::output
-        note42[[For clarity\nQC steps not connected to main graph]]
+        note42[[For clarity<br>QC steps not connected to main graph]]
         temp0 --> qc03
         temp1 --> qc13
         temp2 --> qc142
@@ -225,7 +225,7 @@ flowchart TD
 
 	subgraph msi [  ]
 		t01 -->  p56[MSISENSOR2_MSI] -->  msi_output([MSI Status]):::output ~~~ note122
-		note122[[Microsatellite Instability \nCalling]]
+		note122[[Microsatellite Instability <br>Calling]]
 	end
 
 

@@ -25,17 +25,17 @@ flowchart TD
 
     p9[GBRS_QUANTIFY]
 
-    note1{Paired\nEnd\nData}
-    note2{Single\nEnd\nData}
+    note1{Paired<br>End<br>Data}
+    note2{Single<br>End<br>Data}
 
     o1([Compressed EMASE h5 File]):::output
 
-    o2([EMASE Isoform\nTPM Counts]):::output
-    o3([EMASE Isoform\nExpected Counts]):::output
-    o4([EMASE Isoform\nAlignment Counts]):::output
-    o5([EMASE Gene\nTPM Counts]):::output
-    o6([EMASE Gene\nExpected Counts]):::output
-    o7([EMASE Gene\nAlignment Counts]):::output
+    o2([EMASE Isoform<br>TPM Counts]):::output
+    o3([EMASE Isoform<br>Expected Counts]):::output
+    o4([EMASE Isoform<br>Alignment Counts]):::output
+    o5([EMASE Gene<br>TPM Counts]):::output
+    o6([EMASE Gene<br>Expected Counts]):::output
+    o7([EMASE Gene<br>Alignment Counts]):::output
 
     p0 -..-> |If Paired End Data| note1
     p0 -..-> |If Single End Data| note2

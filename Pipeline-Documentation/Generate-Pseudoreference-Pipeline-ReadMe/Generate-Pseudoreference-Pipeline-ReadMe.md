@@ -15,9 +15,9 @@
 
 ```mermaid
 flowchart TD
-    p00((Base\nGenome\nGTF))
-    p000((Base\nGenome))
-    p0000((Strain Specific\nSNPs\nand InDELs))
+    p00((Base<br>Genome<br>GTF))
+    p000((Base<br>Genome))
+    p0000((Strain Specific<br>SNPs<br>and InDELs))
     p0[FILTER_GTF]
 
     p1[G2GTOOLS_VCF2VCI]
@@ -60,7 +60,7 @@ flowchart TD
     p3 --> p4
     p4 --> o3
     p3 --> p5
-    p5 --> |Default:\nThough Optional| p6
+    p5 --> |Default:<br>Though Optional| p6
     p6 --> o4
     p5 -..-> |If Append Not Used| o4
     o4 --> p7

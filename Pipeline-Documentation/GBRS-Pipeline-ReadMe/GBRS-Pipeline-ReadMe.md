@@ -31,17 +31,17 @@ flowchart TD
 
     p9[GBRS_QUANTIFY]
 
-    note1{Paired\nEnd\nData}
-    note2{Single\nEnd\nData}
+    note1{Paired<br>End<br>Data}
+    note2{Single<br>End<br>Data}
 
     o1([Compressed EMASE h5 File]):::output
 
-    o2([EMASE Isoform\nTPM Counts]):::output
-    o3([EMASE Isoform\nExpected Counts]):::output
-    o4([EMASE Isoform\nAlignment Counts]):::output
-    o5([EMASE Gene\nTPM Counts]):::output
-    o6([EMASE Gene\nExpected Counts]):::output
-    o7([EMASE Gene\nAlignment Counts]):::output
+    o2([EMASE Isoform<br>TPM Counts]):::output
+    o3([EMASE Isoform<br>Expected Counts]):::output
+    o4([EMASE Isoform<br>Alignment Counts]):::output
+    o5([EMASE Gene<br>TPM Counts]):::output
+    o6([EMASE Gene<br>Expected Counts]):::output
+    o7([EMASE Gene<br>Alignment Counts]):::output
 
     p10[GBRS_RECONSTRUCT]
 
@@ -51,14 +51,14 @@ flowchart TD
     p13[GBRS_PLOT]
     p14[GBRS_EXPORT]
     
-    o8([GBRS Isoform\nTPM Counts]):::output
-    o9([GBRS Isoform\nExpected Counts]):::output
-    o10([GBRS Isoform\nAlignment Counts]):::output
-    o11([GBRS Gene\nTPM Counts]):::output
-    o12([GBRS Gene\nExpected Counts]):::output
-    o13([GBRS Gene\nAlignment Counts]):::output
+    o8([GBRS Isoform<br>TPM Counts]):::output
+    o9([GBRS Isoform<br>Expected Counts]):::output
+    o10([GBRS Isoform<br>Alignment Counts]):::output
+    o11([GBRS Gene<br>TPM Counts]):::output
+    o12([GBRS Gene<br>Expected Counts]):::output
+    o13([GBRS Gene<br>Alignment Counts]):::output
 
-    o14([Infered Genotypes\nby Gene]):::output
+    o14([Infered Genotypes<br>by Gene]):::output
     o15([Plotted Genome]):::output
     o16([Interpolated Genoprobs]):::output
 

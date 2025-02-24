@@ -67,11 +67,11 @@ flowchart TD
 	o4([Pizzly Fusion Calls]):::output
 	o5([Squid Fusion Calls]):::output
 	o6([STAR_Fusion Fusion Calls]):::output
-	o7([Merged Fusion\nReport]):::output
+	o7([Merged Fusion<br>Report]):::output
 	o8([MultiQC Report]):::output
 
-	note1((Human\nReads))
-	note2((Total\nReads))
+	note1((Human<br>Reads))
+	note2((Total<br>Reads))
 
 	p1 --> p2
 	p2 -->  |Default| note2

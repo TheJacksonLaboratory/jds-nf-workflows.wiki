@@ -33,7 +33,7 @@ flowchart TD
     p2[GET_READ_LENGTH]
     p3[FASTQC]
     p4[CHECK_STRANDEDNESS]
-    j1((Library\nInformation))
+    j1((Library<br>Information))
     p6[RSEM_ALIGNMENT_EXPRESSION]
     o1([Gene Counts]):::output
     o2([Isoform Counts]):::output
@@ -95,7 +95,7 @@ flowchart TD
     p2[GET_READ_LENGTH]
     p3[FASTQC]
     p4[CHECK_STRANDEDNESS]
-    j1((Library\nInformation))
+    j1((Library<br>Information))
     p5[XENGSORT_CLASSIFY]
     p6[RSEM_ALIGNMENT_EXPRESSION_HUMAN]
     o1([Human Gene Counts]):::output
@@ -133,7 +133,7 @@ flowchart TD
     j1 --> p6
 
     subgraph human [  ]
-    p5 -- "Xengsort:\nHuman Reads" --> p6
+    p5 -- "Xengsort:<br>Human Reads" --> p6
     p6 --> o1
     p6 --> o2
     p6 --> o3
@@ -146,7 +146,7 @@ flowchart TD
     p10 --> p11
 
     end
-    p5 -- "Xengsort:\nMouse Reads" --> p13
+    p5 -- "Xengsort:<br>Mouse Reads" --> p13
     subgraph mouse [  ]
     j1 --> p13
     p13 --> o6

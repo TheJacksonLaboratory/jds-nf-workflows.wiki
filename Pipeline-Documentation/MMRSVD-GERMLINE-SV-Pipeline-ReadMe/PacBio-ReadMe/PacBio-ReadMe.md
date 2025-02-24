@@ -16,8 +16,8 @@ For input sample:
 
 ```mermaid
 flowchart TD
-    p00([PACBIO READS\nFASTQ])
-    p001([REFERENCE_GENOME\nGRCm39])
+    p00([PACBIO READS<br>FASTQ])
+    p001([REFERENCE_GENOME<br>GRCm39])
     p002[PBMM2_INDEX]
     p003[PRE-ALIGNED BAM]
     p01[PBMM2_CALL]
