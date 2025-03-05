@@ -44,6 +44,9 @@ Both Mouse and Human:
     •	Step 14: Aggregate Stats  
     •	Step 15: MultiQC report generation 
 
+Note: 
+For `other` genome, annotation with SnpEff and dbSNP are not done. All other steps follow the `mouse` workflow.
+
 
 ## WGS Mouse Flowchart
 
@@ -215,7 +218,72 @@ style calling stroke:#333,stroke-width:2px
 style qc stroke:#333,stroke-width:2px
 ```
 
+## Other Genomes Flowchart  
 
+```mermaid
+flowchart TD
+	p1((Sample))
+	p2[FASTP]
+	p3[FASTQC]
+	%% p5[READ_GROUPS]
+	p6[BWA_MEM]
+    o1([Genomic BAM]):::output
+    p7[PICARD_SORTSAM]
+	p8[PICARD_MARKDUPLICATES]
+	p11[PICARD_COLLECTWGSMETRICS]
+	p12[PICARD_COLLECTALIGNMENTSUMMARYMETRICS]
+	p14[GATK_HAPLOTYPECALLER]
+    o3([Raw Variant Calls]):::output
+    p18[GATK_SELECTVARIANTS_SNP]
+    p18.5[GATK_VARIANTFILTRATION_SNP]
+	p19[GATK_SELECTVARIANTS_INDEL]
+    p19.5[GATK_VARIANTFILTRATION_INDEL]
+    p19.7[GATK_MERGEVCF]
+    o4([Filtered SNPs]):::output
+    o5([Filtered InDELs]):::output
+    o6([Filtered Combined VCF]):::output
+	p33[MULTIQC]
+    o8([MultiQC Report]):::output
+    p1 --> |Raw Reads| p2
+    subgraph alignment [  ]
+    p2 --> p6
+    p6 --> p7
+    p7 --> p8
+    p8 --> o1
+    end
+
+    subgraph calling [  ]
+    o1 --> p14
+    p14 --> o3
+    o3 --> p18
+    o3 --> p19
+    p18 --> p18.5
+    p18.5 --> o4
+    p19 --> p19.5
+    p19.5 --> o5
+    o4 --> p19.7
+    o5 --> p19.7
+    p19.7 --> o6
+
+
+    end
+    subgraph qc [  ]
+    p2 --> p3
+    o1 --> p11
+    o1 --> p12
+    p2 --> p33
+    p3 --> p33
+    p8 --> p33
+    p11 --> p33
+    p12 --> p33
+    p33 --> o8
+    end
+
+classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
+style alignment stroke:#333,stroke-width:2px
+style calling stroke:#333,stroke-width:2px
+style qc stroke:#333,stroke-width:2px
+```
 
 ## Parameters for WGS Pipeline
 
@@ -259,14 +327,13 @@ style qc stroke:#333,stroke-width:2px
 	* Default: null  
 	* Comment: Provide a CSV manifest file with the header: "sampleID,lane,fastq_1,fastq_2". See below for an example file. Fastq_2 is optional and used only in PE data. Fastq files can either be absolute paths to local files, or URLs to remote files. If remote URLs are provided, * `--download_data` can be specified.  
 
-
 * `--download_data`  
 	* Default: null  
 	* Comment: Requires * `--csv_input`. When specified, read data in the CSV manifest will be downloaded from provided URLs with Aria2.  
 
 * `--gen_org`          
 	* Default: `mouse`  
-	* Comment: Options: `mouse` and `human`.  
+	* Comment: Options: `mouse`, `human`, and `other`.  
 
 * `--genome_build`  
 	* Default: `GRCm38`  
@@ -379,8 +446,8 @@ style qc stroke:#333,stroke-width:2px
 | `*/*_INDEL_filtered_dbsnpID.vcf`               | Filtered unannotated INDELs only                                                                                                               | 
 | `*/*_SNP_filtered_dbsnpID.vcf`                 | Filtered unannotated SNPs only                                                                                                                 | 
 | `*/*SNP_INDEL_filtered_unannotated_final.vcf`  | Final VCF file, with filtered unannotated INDEL and SNP calls                                                                                  |
-| `*/*SNP_INDEL_filtered_annotated_final.vcf`    | Final VCF file, with filtered SNPeff annotated INDEL and SNP calls. See SNPEff notes below                                                     |
-| `*/*_snpsift_finalTable.txt`                   | Extracted fields from final VCF, in tabular format. From SNPSIFT_EXTRACTFIELDS                                                                 |
+| `*/*SNP_INDEL_filtered_annotated_final.vcf`    | Final VCF file, with filtered SNPeff annotated INDEL and SNP calls (Mouse and Human only). See SNPEff notes below                              |
+| `*/*_snpsift_finalTable.txt`                   | Extracted fields from final VCF, in tabular format. From SNPSIFT_EXTRACTFIELDS. (Mouse and Human only)                                         |
 | `*/stats/*fastp_report.html`                   | FastP trimming metrics                                                                                                                         |
 | `*/stats/*_dup_metrics.txt`                    | Duplicate metrics from PICARD_MARKDUPLICATES                                                                                                   |
 | `*/stats/*_recal_data.table`                   | (human only) recalibrated table for BQSR from GATK_BASERECALIBRATOR                                                                            |

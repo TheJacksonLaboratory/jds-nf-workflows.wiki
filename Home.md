@@ -1,5 +1,9 @@
 # JAX NGS Operations Nextflow Pipeline Documentation
 
+<p align="center">
+<img src="cs-nf-worfklows.png" alt="drawing" width="300"/>
+</p>
+
 ## Objective
 
 This JAX NGS operations Nextflow pipeline repository contains multiple analysis pipelines, tools, and scripts that can be easily pulled and utilized by an end user.
