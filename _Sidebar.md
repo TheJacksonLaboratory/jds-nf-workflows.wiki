@@ -22,6 +22,8 @@
 
 * [RNA sequencing: `rnaseq`](RNA-Pipeline-ReadMe)  
 
+* [Generate RNAseq Index: `rnaseq`](Generate-RNASeq-Index-Pipeline-ReadMe)  
+
 * [RNA Fusion: `rna_fusion`](RNA-Fusion-Pipeline-ReadMe)  
 
 * [RRBS: `rrbs`](RRBS-Pipeline-ReadMe)  
