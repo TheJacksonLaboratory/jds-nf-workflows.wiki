@@ -22,7 +22,7 @@
 
 * [RNA sequencing: `rnaseq`](RNA-Pipeline-ReadMe)  
 
-* [Generate RNAseq Index: `rnaseq`](Generate-RNASeq-Index-Pipeline-ReadMe)  
+* [Generate RNAseq Index: `generate_rnaseq_index`](Generate-RNASeq-Index-Pipeline-ReadMe)  
 
 * [RNA Fusion: `rna_fusion`](RNA-Fusion-Pipeline-ReadMe)  
 
