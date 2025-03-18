@@ -146,9 +146,9 @@ flowchart TB
 | `star/*`                                       | Directory that contains all STAR index files. 
 | `kallisto_index/kallisto_index`                | Kallisto index file. Used with the RNAseq parameter `--strandedness_ref`.
 | `custom_transcriptome/*`                       | (Optional) Directory containing custom FASTA and GTF files when `--custom_gene_fasta` is provided. 
-| `*.refFlat.txt`                                | refFlat files used with RNAseq parameter `--asdf`
-| `*.dict`                                       | Picard dict file used with RNAseq parameter `--asadasdf`
-| `*.rRNA_intervals.list`                        | rRNA intervals file used with RNAseq parameter `--asdfasdf`
+| `*.refFlat.txt`                                | refFlat files used with RNAseq parameter `--ref_flat`
+| `*.dict`                                       | Picard dict file used with RNAseq parameter `--picard_dict`
+| `*.rRNA_intervals.list`                        | rRNA intervals file used with RNAseq parameter `--ribo_intervals`
 
 
 # Using indicies with RNASeq Workflow
