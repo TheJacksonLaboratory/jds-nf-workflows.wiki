@@ -339,6 +339,10 @@ style qc stroke:#333,stroke-width:2px
 	* Default: `GRCm38`  
 	* Comment: Mouse specific. Options: GRCm38 or GRCm39. If gen_org == human, build defaults to GRCh38.  
 
+* `--run_gvcf`  
+	* Default: `false`  
+	* Comment: Options: false, true. If specified, genome variant calling via GATK HaplotypeCaller is done at the sample specific level. GVCF (Genomic Variant Call Format) files will be saved.  
+
 * `--deduplicate_reads`  
 	* Default: `false`  
 	* Comment: Options: false, true. If specified, run bbmap clumpify on input reads. Clumpify will deduplicate reads prior to trimming. This can help with mapping and downstream steps when analyzing high coverage WGS data.  
