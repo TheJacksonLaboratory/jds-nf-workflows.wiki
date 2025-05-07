@@ -208,7 +208,7 @@ style qc stroke:#333,stroke-width:2px
 	* Comment: Pre-compiled BWA index files.  
 
 * `--mismatch_penalty`  
-    * Default: `-B 8`  
+    * Default: `8`  
 	* Comment: The BWA penalty for a mismatch.  
 
 * `--amplicon_primer_intervals`  
@@ -244,7 +244,7 @@ style qc stroke:#333,stroke-width:2px
     * Default: The minimum phred-scaled confidence threshold at which variants should be called.  
 
 * `--ploidy_val`  
-    * Default: `'-ploidy 2'`  
+    * Default: `'2'`  
 	* Comment: variable in haplotypecaller. Not required for amplicon, but present in module.  
 
 * `--target_gatk`  

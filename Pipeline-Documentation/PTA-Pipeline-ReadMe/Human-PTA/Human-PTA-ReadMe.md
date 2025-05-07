@@ -498,7 +498,7 @@ style qc stroke:#333,stroke-width:2px
 	* Comment: Several tools (GRIDSS, SVABA) requires reference and bwa index files in same directory. Links used within this directory to avoid duplication of fasta and bwa indicies. See note in directory. 
 
 * `--mismatch_penalty` 
-	* Default: `-B 8` 
+	* Default: `8` 
 	* Comment: The BWA penalty for a mismatch.
 
 * `--gold_std_indels` 
@@ -530,7 +530,7 @@ style qc stroke:#333,stroke-width:2px
 	* Comment: The minimum phred-scaled confidence threshold at which variants should be called.
 
 * `--ploidy_val `
-	* Default: `'-ploidy 2'` 
+	* Default: `'2'` 
 	* Comment: Sample ploidy used by Haplotypecaller in germline small variant calling. 
 
 * `--excludeIntervalList` 

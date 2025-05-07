@@ -354,8 +354,8 @@ flowchart TB
 	* Comment: Adapter sequence to be trimmed. This sequence is the standard Illumina adapter sequence.
 
 * `--mismatch_penalty`      
-	* Default: ''                  
-	* Comment: The BWA penalty for a mismatch. Example required format if used: `-B 4` 
+	* Default: `4`                  
+	* Comment: The BWA penalty for a mismatch. Set to BWA mem default by default  
 
 * `--bwa_min_score`         
 	* Default: `false`             

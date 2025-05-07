@@ -36,6 +36,8 @@
 
 * [Whole Genome Sequencing: `wgs`](WGS-Pipeline-ReadMe)  
 
+* [Joint GVCF Calling: `joint_gvcf_calling`](Joint-GVCF-Calling-Pipeline-ReadMe)  
+
 * [Paired Tumor Analysis: `pta`](PTA-Pipeline-ReadMe)  
 
 * [MMRSVD Germline SV: `germline_sv`](MMRSVD-Germline-SV-Pipeline-ReadMe)  

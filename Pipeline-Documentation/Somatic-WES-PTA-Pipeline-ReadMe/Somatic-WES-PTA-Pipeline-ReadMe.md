@@ -360,7 +360,7 @@ style qc stroke:#333,stroke-width:2px
 	* Comment: A GATK interval file covering WES target intervals. Used in calculating coverage metrics. This file can be the same as the interval file,  NOTE: This file MUST reflect the capture array used to generate your data.
 
 * `--mismatch_penalty`
-	* Default: `-B 8`
+	* Default: `8`
 	* Comment: The BWA penalty for a mismatch.
 
 * `--gnomad_ref`       

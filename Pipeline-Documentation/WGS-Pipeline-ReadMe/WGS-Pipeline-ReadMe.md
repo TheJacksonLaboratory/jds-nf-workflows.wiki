@@ -388,7 +388,7 @@ style qc stroke:#333,stroke-width:2px
 	* Comment: A list of primary chromosomes, present in the reference file, points to human reference when * `--gen_org human`. Used to scatter variant calling by chromosome. JAX users should not change this parameter.  
 
 * `--mismatch_penalty`  
-	* Default: `-B 8`  
+	* Default: `8`  
 	* Comment: The BWA penalty for a mismatch.  
 
 * `--call_val`  
@@ -396,7 +396,7 @@ style qc stroke:#333,stroke-width:2px
 	* Comment: The minimum phred-scaled confidence threshold at which variants should be called.  
 
 * `--ploidy_val`  
-	* Default: `"-ploidy 2"`  
+	* Default: `"2"`  
 	* Comment: Sample ploidy  
 
 * `--dbSNP`  
