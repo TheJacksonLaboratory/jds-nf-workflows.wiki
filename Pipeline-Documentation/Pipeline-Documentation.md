@@ -64,7 +64,7 @@ cd $SLURM_SUBMIT_DIR
 
 # LOAD NEXTFLOW
 module use --append /projects/omics_share/meta/modules
-module load nextflow/23.10.1 
+module load nextflow/24.10.6 
 
 # RUN TEST PIPELINE
 nextflow main.nf \
@@ -106,7 +106,7 @@ Note: This instance is only to obtain the pipelines and launch Slurm pipeline jo
 
 3) Load Nextflow module  
 `module use --append /projects/omics_share/meta/modules`  
-`module load nextflow/23.10.1`
+`module load nextflow/24.10.6`
 
 Alternative method for local Nextflow install: See [Nextflow Installation](Nextflow-Installation/Nextflow-Installation)  
 
