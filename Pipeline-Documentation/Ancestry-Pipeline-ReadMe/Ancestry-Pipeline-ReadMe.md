@@ -40,10 +40,6 @@ classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
 	* Default: `/<PATH>`  
 	* Comment: The directory that the saved outputs will be stored.  
 
-* `--organize_by`      
-	* Default: `sample`    
-	* Comment: How to organize the output folder structure. Options: sample or analysis.  
-
 * `-w`                 
 	* Default: `/<PATH>`   
 	* Comment: The directory that all intermediary files and nextflow processes utilize. This directory can become quite large. This should be a location on /fastscratch or other directory with ample storage.

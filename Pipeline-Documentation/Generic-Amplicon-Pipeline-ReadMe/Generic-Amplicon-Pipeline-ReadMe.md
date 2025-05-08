@@ -139,10 +139,6 @@ style qc stroke:#333,stroke-width:2px
   	* Default: `/<PATH>`  
 	* Comment: The directory that the saved outputs will be stored.  
 
-* `--organize_by`  
-	* Default: `sample`  
-	* Comment: How to organize the output folder structure. Options: sample or analysis.  
-
 * `--cacheDir`  
 	* Default: `/projects/omics_share/meta/containers`  
 	* Comment: This is directory that contains cached Singularity containers. JAX users should not change this parameter.  
