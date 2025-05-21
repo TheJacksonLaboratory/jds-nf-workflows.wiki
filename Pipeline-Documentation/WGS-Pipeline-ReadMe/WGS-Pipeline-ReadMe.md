@@ -327,6 +327,10 @@ style qc stroke:#333,stroke-width:2px
 	* Default: null  
 	* Comment: Requires * `--csv_input`. When specified, read data in the CSV manifest will be downloaded from provided URLs with Aria2.  
 
+* `--merge_inds`  
+	* Default: `false`  
+	* Comment: Requires * `--csv_input`. When specified, BAMs from individuals are merged across samples. This requires `--csv_input` and the `ind` column in that CSV. See below for more information.
+
 * `--gen_org`          
 	* Default: `mouse`  
 	* Comment: Options: `mouse`, `human`, and `other`.  
@@ -370,6 +374,10 @@ style qc stroke:#333,stroke-width:2px
 * `--detect_adapter_for_pe`  
 	* Default: `false`  
 	* Comment: If true, adapter auto-detection is used for paired end data. By default, paired-end data adapter sequence auto-detection is disabled as the adapters can be trimmed by overlap analysis. However, --detect_adapter_for_pe will enable it. Fastp will run a little slower if you specify the sequence adapters or enable adapter auto-detection, but usually result in a slightly cleaner output, since the overlap analysis may fail due to sequencing errors or adapter dimers.  
+
+* `--deepvariant`  
+	* Default: `false`  
+	* Comment: If this boolean is specified, Google DeepVariant will be used for variant calling rather than GATK HaplotypeCaller. This option requires csv_input with `sex` as a provided column.
 
 * `--ref_fa`  
 	* Default: `'/projects/omics_share/mouse/GRCm38/genome/sequence/ensembl/v102/Mus_musculus.GRCm38.dna.toplevel.fa'`  
@@ -517,4 +525,16 @@ Sample_42,Lane_1,/path/to/sample_42_001_R1.fastq.gz
 Sample_42,Lane_2,/path/to/sample_42_002_R1.fastq.gz
 Sample_101,Lane_1,/path/to/sample_101_001_R1.fastq.gz
 Sample_10191,Lane_1,/path/to/sample_10191_001_R1.fastq.gz
+```
+
+
+#### An example PE csv file with individuals for merging:
+
+When `--merge_inds` is specified, the first three samples would be merged into 'Ind_A' prior to calling.
+
+```
+ind,sampleID,lane,fastq_1,fastq_2
+Ind_A,Sample_42,Lane_1,/path/to/sample_42_001_R1.fastq.gz,/path/to/sample_42_001_R2.fastq.gz
+Ind_A,Sample_42,Lane_2,/path/to/sample_42_002_R1.fastq.gz,/path/to/sample_42_002_R2.fastq.gz
+Ind_A,Sample_101,Lane_1,/path/to/sample_101_001_R1.fastq.gz,/path/to/sample_101_001_R2.fastq.gz
 ```
