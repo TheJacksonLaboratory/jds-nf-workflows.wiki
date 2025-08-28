@@ -29,27 +29,60 @@ If PDX (`--pdx`):
 ```mermaid
 flowchart TD
     p0((Sample))
-    p1[RSEM_SAM_VALIDATOR]
-    p2[CONVERT_SAM_FOR_RSEM]
-    p3[RSEM_EXPRESSION]
-
+    p1[FASTP]
+    p2[GET_READ_LENGTH]
+    p3[FASTQC]
+    p4[CHECK_STRANDEDNESS]
+    j1((Library<br>Information))
+    p6[RSEM_ALIGNMENT_EXPRESSION]
     o1([Gene Counts]):::output
     o2([Isoform Counts]):::output
+    o3([Genome BAM]):::output
+    o4([Isoform BAM]):::output
+    p8[READ_GROUPS]
+    p9[PICARD_ADDORREPLACEREADGROUPS]
+    p10[PICARD_REORDERSAM]
+    p11[PICARD_SORTSAM]
+    p12[PICARD_COLLECTRNASEQMETRICS]
 
-
-
-    p0 -->|Transcriptomic Alignments| p1
+    p19[MULTIQC]
+    o10([MultiQC Report]):::output
+    p0 -->|Raw Reads| p1
     subgraph top [  ]
-    p1 -..->|Invalid BAMs| p2
-    p1 -.Valid BAMS.-> p3
-    p2 -..-> p3
+    p1 --> p2
+    p1 --> p4
+    p2 --> j1
+    p4 --> j1
     end
-    p3 --> o1
-    p3 --> o2
+    j1 --> p6
+
+    subgraph human [  ]
+
+    p6 --> o1
+    p6 --> o2
+    p6 --> o3
+    p6 --> o4
+    o3 --> p8
+    p8 --> p9
+    p9 --> p10
+    p10 --> p11
+    end
+    
+    
+    subgraph qc [   ]
+    p1 --> p3
+    p11 --> p12
+    p3 --> p19
+    p6 --> p19
+    p12 --> p19
+    p19 --> o10
+    end
 
 classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
 
 style top stroke:#333,stroke-width:2px
+style human stroke:#333,stroke-width:2px
+style qc stroke:#333,stroke-width:2px
 ```
 
 
@@ -152,7 +185,28 @@ style qc stroke:#333,stroke-width:2px
 
 ```mermaid
 flowchart TD
+    p0((Sample))
+    p1[RSEM_SAM_VALIDATOR]
+    p2[CONVERT_SAM_FOR_RSEM]
+    p3[RSEM_EXPRESSION]
 
+    o1([Gene Counts]):::output
+    o2([Isoform Counts]):::output
+
+
+
+    p0 -->|Transcriptomic Alignments| p1
+    subgraph top [  ]
+    p1 -..->|Invalid BAMs| p2
+    p1 -.Valid BAMS.-> p3
+    p2 -..-> p3
+    end
+    p3 --> o1
+    p3 --> o2
+
+classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
+
+style top stroke:#333,stroke-width:2px
 ```
 
 
@@ -216,7 +270,7 @@ flowchart TD
 
 * `--skip_read_trimming`  
     * Default: `false`  
-    * Comment: Options: `false`, `true`. If specified, skip FastP read quality trimming. Use of this option is generally not recommened, but is provided for cases where reads are already quality trimmed.
+    * Comment: Options: `false`, `true`. If specified, skip FastP read quality trimming. The option is not generally recommended, and is suggested for use only with reads that have been quality trimmed prior to submission to the workflow.  
 
 * `--classifier_table`                
 	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/rna_ebv_classifier/EBVlym_classifier_table_48.txt'`  
@@ -232,7 +286,7 @@ flowchart TD
 
 * `--xengsort_idx_path` 
 	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/xengsort'`
-	* Comment:  Xengsort index for deconvolution of human and mouse reads. Used when `--pdx` is run. If `null`, Xengsort Index is run using ref_fa and host_fa.  
+	* Comment: Xengsort index for deconvolution of human and mouse reads. Used when `--pdx` is run. If `null`, Xengsort Index is run using ref_fa and host_fa.  
 
 * `--xengsort_idx_name` 
 	* Default: `'hg38_GRCm39-NOD_ShiLtJ'`
@@ -252,7 +306,7 @@ flowchart TD
 
 * `--quality_phred`  
 	* Default: `15`  
-	* Comment:  The quality value that is required for a base to pass. Default: 15 which is a phred quality score of >=Q15.  
+	* Comment: The quality value that is required for a base to pass. Default: 15 which is a phred quality score of >=Q15.  
 
 * `--unqualified_perc`           
 	* Default: `40`  
