@@ -29,64 +29,31 @@ If PDX (`--pdx`):
 ```mermaid
 flowchart TD
     p0((Sample))
-    p1[FASTP]
-    p2[GET_READ_LENGTH]
-    p3[FASTQC]
-    p4[CHECK_STRANDEDNESS]
-    j1((Library<br>Information))
-    p6[RSEM_ALIGNMENT_EXPRESSION]
+    p1[RSEM_SAM_VALIDATOR]
+    p2[CONVERT_SAM_FOR_RSEM]
+    p3[RSEM_EXPRESSION]
+
     o1([Gene Counts]):::output
     o2([Isoform Counts]):::output
-    o3([Genome BAM]):::output
-    o4([Isoform BAM]):::output
-    p8[READ_GROUPS]
-    p9[PICARD_ADDORREPLACEREADGROUPS]
-    p10[PICARD_REORDERSAM]
-    p11[PICARD_SORTSAM]
-    p12[PICARD_COLLECTRNASEQMETRICS]
 
-    p19[MULTIQC]
-    o10([MultiQC Report]):::output
-    p0 -->|Raw Reads| p1
+
+
+    p0 -->|Transcriptomic Alignments| p1
     subgraph top [  ]
-    p1 --> p2
-    p1 --> p4
-    p2 --> j1
-    p4 --> j1
+    p1 -..->|Invalid BAMs| p2
+    p1 -.Valid BAMS.-> p3
+    p2 -..-> p3
     end
-    j1 --> p6
-
-    subgraph human [  ]
-
-    p6 --> o1
-    p6 --> o2
-    p6 --> o3
-    p6 --> o4
-    o3 --> p8
-    p8 --> p9
-    p9 --> p10
-    p10 --> p11
-    end
-    
-    
-    subgraph qc [   ]
-    p1 --> p3
-    p11 --> p12
-    p3 --> p19
-    p6 --> p19
-    p12 --> p19
-    p19 --> o10
-    end
+    p3 --> o1
+    p3 --> o2
 
 classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
 
 style top stroke:#333,stroke-width:2px
-style human stroke:#333,stroke-width:2px
-style qc stroke:#333,stroke-width:2px
 ```
 
 
-## RNA - PDX Flowchart
+## RNA - PDX Flowchart (`--pdx`)
 
 ```mermaid
 flowchart TD
@@ -181,61 +148,77 @@ style qc stroke:#333,stroke-width:2px
 ```
 
 
+## RNA - Transcript BAM Input Flowchart `--bam_input`
+
+```mermaid
+flowchart TD
+
+```
+
+
 ## Parameters for RNA-seq Pipeline
 
 * `--pubdir`           
-  	* Default: `/<PATH>`                                                                                                                                   
+  	* Default: `/<PATH>`. 
 	* Comment: The directory that the saved outputs will be stored.
 
 * `--cacheDir`         
-	* Default: `/projects/omics_share/meta/containers`                                                                                                      
+	* Default: `/projects/omics_share/meta/containers`. 
 	* Comment: This is directory that contains cached Singularity containers. JAX users should not change this parameter.
 
 * `-w`                 
-	* Default: `/<PATH>`                                                                                                                                    
+	* Default: `/<PATH>`. 
 	* Comment: The directory that all intermediary files and nextflow processes utilize. This directory can become quite large. This should be a location on /fastscratch or other directory with ample storage.
 
 * `--sample_folder`    
-	* Default: `/<PATH>`                                                                                                                                    
+	* Default: `/<PATH>`. 
 	* Comment: The path to the folder that contains all the samples to be run by the pipeline. The files in this path can also be symbolic links.                                                                  
 
 * `--extension`        
-	* Default: `.fastq.gz`                                                                                                                                  
+	* Default: `.fastq.gz`. 
 	* Comment: The expected extension for the input read files.       
 
 * `--pattern`          
-	* Default: `"*_R{1,2}*"`                                                                                                                                
+	* Default: `"*_R{1,2}*"`. 
 	* Comment: The expected R1 / R2 matching pattern. The default value will match reads with names like this `READ_NAME_R1_MoreText.fastq.gz` or `READ_NAME_R1.fastq.gz`                                          
 
 * `--read_type`        
-	* Default: `PE`                                                                                                                                         
+	* Default: `PE`. 
 	* Comment: Options: `PE` and `SE`. Default: `PE`. Type of reads: paired end (PE) or single end (SE).                                                                                                           
 
 * `--concat_lanes`     
-	* Default: `false`                                                                                                                                      
+	* Default: `false`. 
 	* Comment: Options: `false` and `true`. Default: `false`. If this boolean is specified, FASTQ files will be concatenated by sample. Used in cases where samples are divided across individual sequencing lanes. 
 
 * `--csv_input`        
-	* Default: null                                                                                                                                         
+	* Default: null. 
 	* Comment: Provide a CSV manifest file with the header: "sampleID,lane,fastq_1,fastq_2". See below for an example file. Fastq_2 is optional and used only in PE data. Fastq files can either be absolute paths to local files, or URLs to remote files. If remote URLs are provided, * `--download_data` can be specified.
 
 * `--download_data`    
-	* Default: null                                                                                                                                         
+	* Default: null. 
 	* Comment: Requires * `--csv_input`. When specified, read data in the CSV manifest will be downloaded from provided URLs with Aria2.
 
 * `--gen_org`          
-	* Default: `mouse`                                                                                                                                      
+	* Default: `mouse`. 
 	* Comment: Options: `mouse` and `human`.                          
 
 * `--genome_build`     
-	* Default: `GRCm38`                                                                                                                                     
+	* Default: `GRCm38`  
 	* Comment: Mouse specific. Options: GRCm38 or GRCm39. If gen_org == human, build defaults to GRCh38.
 
 * `--pdx`              
-	* Default: `false`                                                                                                                                      
+	* Default: `false`. 
 	* Comment: Options: false, true. If specified, 'Xengsort' is run on reads to deconvolute human and mouse reads. Human only reads are used in analysis. 
 
-* `--classifier_table`              
+* `--bam_input`  
+    * Default: `false`  
+    * Comment: Options: `false`, `true`. If specified, use BAM file input. `--csv_input` is required. See the wiki page for details.
+
+* `--skip_read_trimming`  
+    * Default: `false`  
+    * Comment: Options: `false`, `true`. If specified, skip FastP read quality trimming. Use of this option is generally not recommened, but is provided for cases where reads are already quality trimmed.
+
+* `--classifier_table`                
 	* Default: `'/projects/compsci/omics_share/human/GRCh38/supporting_files/rna_ebv_classifier/EBVlym_classifier_table_48.txt'`  
 	* Comment: EBV expected gene signatures used in EBV classifier. Only used when '--pdx' is run.  
 
@@ -272,31 +255,39 @@ style qc stroke:#333,stroke-width:2px
 	* Comment:  The quality value that is required for a base to pass. Default: 15 which is a phred quality score of >=Q15.  
 
 * `--unqualified_perc`           
-	* Default: `40`                                                                                                                                         
+	* Default: `40`  
 	* Comment: Percent of bases that are allowed to be unqualified (0~100). Default: 40 which is 40%.  
 
 * `--detect_adapter_for_pe`           
-	* Default: `false`                                                                                                                                         
+	* Default: `false`  
 	* Comment: If true, adapter auto-detection is used for paired end data. By default, paired-end data adapter sequence auto-detection is disabled as the adapters can be trimmed by overlap analysis. However, --detect_adapter_for_pe will enable it. Fastp will run a little slower if you specify the sequence adapters or enable adapter auto-detection, but usually result in a slightly cleaner output, since the overlap analysis may fail due to sequencing errors or adapter dimers.  
 
 * `--rsem_ref_files`   
-	* Default: `/projects/omics_share/mouse/GRCm38/transcriptome/indices/ensembl/v102/bowtie2`                                                              
+	* Default: `/projects/omics_share/mouse/GRCm38/transcriptome/indices/ensembl/v102/bowtie2`  
 	* Comment: Pre-compiled index files. Refers to human indices when * `--gen_org human`. JAX users should not change this, unless using `STAR` indices.                                                            
 
 * `--rsem_ref_prefix`  
-	* Default: `'Mus_musculus.GRCm38.dna.primary_assembly'`                                                                                                 
+	* Default: `'Mus_musculus.GRCm38.dna.primary_assembly'`  
 	* Comment: Prefix for index files. JAX users should not change this, unless using `STAR` indices. Refers to human indices when * `--gen_org human`.                                                              
 
 * `--seed_length`      
-	* Default: `25`                                                                                                                                         
+	* Default: `25`  
 	* Comment: "Seed length used by the read aligner. Providing the correct value is important for RSEM. If RSEM runs Bowtie, it uses this value for Bowtie's seed length parameter."                              
 
 * `--rsem_aligner`     
-	* Default: `'bowtie2'`                                                                                                                                  
+	* Default: `'bowtie2'`  
 	* Comment: Options: `bowtie2` or `star`. The aligner algorithm used by RSEM. Note, if using STAR, point `rsem_ref_files` to STAR based indices.                                                                
 
+* `--fragment_length_mean`  
+    * Default: `280`  
+    * Comment: Used when `--read_type == 'SE'`. The mean of the fragment length distribution, which is assumed to be Gaussian.
+
+* `--fragment_length_sd`  
+    * Default: `50`  
+    * Comment: Used when `--read_type == 'SE'`. The standard deviation of the fragment length distribution, which is assumed to be Gaussian.
+
 * `--merge_rna_counts`     
-	* Default: `false`                                                                                                                                  
+	* Default: `false`  
 	* Comment: Options false, true. If specified, gene and transcript counts are merged across all samples. Typically used in multi-sample cases.                                                               
 
 * `--picard_dict`      
@@ -310,6 +301,26 @@ style qc stroke:#333,stroke-width:2px
 * `--ribo_intervals`   
 	* Default: `'/projects/omics_share/mouse/GRCm38/transcriptome/annotation/ensembl/v102/Mus_musculus.GRCm38.102.chr_patch_hapl_scaff.rRNA.interval_list'` 
 	* Comment: The coverage metric calculation step requires this file. Refers to human assembly when * `--gen_org human`. JAX users should not change this parameter.                                               
+
+* `--rsem_reference_path`  
+    * Default: `null`  
+    * Comment: RSEM reference directory. Used when `--bam_input` is specified. If not provided, `--ref_fa` and `--ref_gtf` will be used to generate one.
+
+* `--rsem_reference_name`  
+    * Default: `null`  
+    * Comment: User-provided RSEM reference name. If not provided, `--ref_fa` and `--ref_gtf` will be used to generate one.
+
+* `--ref_fa`  
+    * Default: `null`  
+    * Comment: Genomic reference FASTA file used to build an RSEM reference when `--bam_input` is specified and `--rsem_reference_path` / `--rsem_reference_name` are not provided.
+
+* `--ref_gtf`  
+    * Default: `null`  
+    * Comment: Transcript GTF reference file used to build an RSEM reference when `--bam_input` is specified and `--rsem_reference_path` / `--rsem_reference_name` are not provided.
+
+* `--bam_strandedness`  
+    * Default: `null`  
+    * Comment: Used when `--bam_input` is specified. Must be set to `'forward'`, `'reverse'`, or `'none'`.
 
 
 # Pipeline Default Outputs 
