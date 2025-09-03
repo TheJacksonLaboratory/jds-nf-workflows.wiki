@@ -412,6 +412,12 @@ style msi stroke:#333,stroke-width:2px
 style qc stroke:#333,stroke-width:2px
 ```
 
+## Mitochondria Variant Calling (`--run_mt_calling`)
+
+When `--run_mt_calling` is specified, the [mitochondria variant calling](Mitochondria-Variant-Calling-Pipeline-ReadMe) workflow is run automatically using the final processed alligned reads (BAM) as input. Methods, expected outputs, and additional parameters utilized by the mitochodnrial workflow are found in the [wiki documentation](Mitochondria-Variant-Calling-Pipeline-ReadMe) for that workflow.  
+
+
+## Parameters for Human PTA Pipeline
 
 * `--pubdir` 
 	* Default: `/<PATH>` 
@@ -428,6 +434,10 @@ style qc stroke:#333,stroke-width:2px
 * `--csv_input` 
 	* Default: `/<FILE_PATH>` 
 	* Comment: CSV delimited sample sheet that controls how samples are processed. The required input header is: patient,sex,status,sampleID,lane,fastq_1,fastq_2. See note below on this page for additional information on file format. 
+
+* `--run_mt_calling`  
+    * Default: `false`  
+    * Comment: Options: false, true. If specified, mitochondrial variant calling will be performed using the final processed aligned reads (BAM) as input.  
 
 * `--pdx` 
 	* Default: `false` 

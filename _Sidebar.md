@@ -28,6 +28,8 @@
 
 * [RRBS: `rrbs`](RRBS-Pipeline-ReadMe)  
 
+* [Mitochondria Variant Calling: `mitochondria_variant_calling`](Mitochondria-Variant-Calling-Pipeline-ReadMe)  
+
 * [Whole Exome Sequencing: `wes`](WES-Pipeline-ReadMe)  
 
 * [Somatic Whole Exome Sequencing: `somatic_wes`](Somatic-WES-Pipeline-ReadMe)  

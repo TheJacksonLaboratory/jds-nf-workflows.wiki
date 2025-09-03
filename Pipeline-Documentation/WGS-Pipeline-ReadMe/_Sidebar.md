@@ -10,6 +10,10 @@
     * [Overview](WGS-Pipeline-ReadMe#whole-genome-sequencing-pipeline---workflow-wgss) 
     * [Parameters](WGS-Pipeline-ReadMe#parameters-for-wgs-pipeline) 
     * [Default Outputs](WGS-Pipeline-ReadMe#pipeline-default-outputs) 
+    
+    [Structural Variant Calling<br>`--run_sv`](WGS-SV-Subworkflow-ReadMe)  
+    
+    [Mitochondria Variant Calling<br>`--run_mt_calling`](Mitochondria-Variant-Calling-Pipeline-ReadMe)
 
 * [Global Pipeline Configurations](Pipeline-Documentation#global-pipeline-configs-nextflowconfig)
 

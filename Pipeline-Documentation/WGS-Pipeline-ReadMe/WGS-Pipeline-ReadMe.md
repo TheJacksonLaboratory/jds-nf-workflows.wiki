@@ -285,6 +285,14 @@ style calling stroke:#333,stroke-width:2px
 style qc stroke:#333,stroke-width:2px
 ```
 
+## Structural Variant Calling (`--run_sv`)
+
+When `--run_sv` is specified, the [`WGS structural variant`](WGS-SV-Subworkflow-ReadMe) subworkflow is run automatically using the final processed alligned reads (BAM) as input. Methods, expected outputs, and additional parameters utilized by the structural variant calling workflow are found in the [wiki documentation](WGS-SV-Subworkflow-ReadMe) for that subworkflow.
+
+## Mitochondria Variant Calling (`--run_mt_calling`)
+
+When `--run_mt_calling` is specified, the [mitochondria variant calling](Mitochondria-Variant-Calling-Pipeline-ReadMe) workflow is run automatically using the final processed alligned reads (BAM) as input. Methods, expected outputs, and additional parameters utilized by the mitochodnrial workflow are found in the [wiki documentation](Mitochondria-Variant-Calling-Pipeline-ReadMe) for that workflow.  
+
 ## Parameters for WGS Pipeline
 
 * `--pubdir`  
@@ -338,6 +346,14 @@ style qc stroke:#333,stroke-width:2px
 * `--genome_build`  
 	* Default: `GRCm38`  
 	* Comment: Mouse specific. Options: GRCm38 or GRCm39. If gen_org == human, build defaults to GRCh38.  
+
+* `--run_sv`  
+    * Default: `false`  
+    * Comment: Options: false, true. If this boolean is specified, structural variant calling will be performed using the final processed aligned reads (BAM) as input.  
+
+* `--run_mt_calling`  
+    * Default: `false`  
+    * Comment: Options: false, true. If specified, mitochondrial variant calling will be performed using the final processed aligned reads (BAM) as input.  
 
 * `--run_gvcf`  
 	* Default: `false`  

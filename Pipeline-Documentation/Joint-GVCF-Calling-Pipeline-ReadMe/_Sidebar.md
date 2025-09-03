@@ -7,8 +7,8 @@
 <h2><a href="https://github.com/TheJacksonLaboratory/cs-nf-pipelines/wiki/Pipeline-Documentation">Pipeline Documentation</a></h2>
 
 * [Joint GVCF Calling](Joint-GVCF-Calling-Pipeline-ReadMe) 
-    * [Overview](Joint-GVCF-Calling-Pipeline-ReadMe#rna-sequencing-pipeline---workflow-rnaseq) 
-    * [Parameters](Joint-GVCF-Calling-Pipeline-ReadMe#parameters-for-rna-seq-pipeline) 
+    * [Overview](Joint-GVCF-Calling-Pipeline-ReadMe#joint-gvcf-calling-pipeline---workflow-joint-gvcf-calling) 
+    * [Parameters](Joint-GVCF-Calling-Pipeline-ReadMe#parameters-for-joint-gvcf-calling-pipeline) 
     * [Default Outputs](Joint-GVCF-Calling-Pipeline-ReadMe#pipeline-default-outputs) 
 
 * [Global Pipeline Configurations](Pipeline-Documentation#global-pipeline-configs-nextflowconfig)

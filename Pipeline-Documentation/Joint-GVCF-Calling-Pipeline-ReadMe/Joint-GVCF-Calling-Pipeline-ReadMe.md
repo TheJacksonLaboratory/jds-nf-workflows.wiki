@@ -1,6 +1,6 @@
 # Joint GVCF Calling Documentation 
 
-## Joint-GVCF-Calling Pipeline (`--workflow joint-gvcf-calling`)  
+## Joint-GVCF-Calling Pipeline (`--workflow joint_gvcf_calling`)  
 
     •	Step 1: Index GVCF files  
     •	Step 2: Merge GVCF to multi-sample file by chromosomes  
@@ -33,8 +33,7 @@ classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
 ```
 
 
-
-## Parameters for RNA-seq Pipeline
+## Parameters for Joint GVCF Calling Pipeline
 
 * `--pubdir`           
   	* Default: `/<PATH>`                                                                                                                                   
@@ -87,7 +86,7 @@ The required input header is: `sampleID,outputID,gvcf`. Samples can be provided 
 
 * The `sampleID` column is a unique identifies for each individual sample, which is associated with other samples based on status and patient ID.  
 * The `outputID` column contains the name of the output that all samples are to associated with. 
-* The `gvcf` and `fastq_2` column must contain absolute paths or URLs to a gvcf file.   
+* The `gvcf` column must contain absolute paths or URLs to a gvcf file.   
 
 
 ### An example csv file:

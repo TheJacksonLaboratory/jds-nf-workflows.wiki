@@ -8,12 +8,14 @@
 
 * [Paired Tumor Analysis - Human](Human-PTA-ReadMe)  
     * [Overview](Human-PTA-ReadMe#paired-tumor-analysis-pipeline---workflow-pta) 
-    * [Parameters](Human-PTA-ReadMe#parameters-for-pta-pipeline) 
+    * [Parameters](Human-PTA-ReadMe#parameters-for-human-pta-pipeline) 
     * [Default Outputs](Human-PTA-ReadMe#pipeline-default-outputs) 
+    
+    [Mitochondria Variant Calling `--run_mt_calling`](Mitochondria-Variant-Calling-Pipeline-ReadMe)
 
 * [Paired Tumor Analysis - Mouse](Mouse-PTA-ReadMe)  
     * [Overview](Mouse-PTA-ReadMe#paired-tumor-analysis-pipeline---workflow-pta) 
-    * [Parameters](Mouse-PTA-ReadMe#parameters-for-pta-pipeline) 
+    * [Parameters](Mouse-PTA-ReadMe#parameters-for-mouse-pta-pipeline) 
     * [Default Outputs](Mouse-PTA-ReadMe#pipeline-default-outputs) 
 
 * [Global Pipeline Configurations](Pipeline-Documentation#global-pipeline-configs-nextflowconfig)

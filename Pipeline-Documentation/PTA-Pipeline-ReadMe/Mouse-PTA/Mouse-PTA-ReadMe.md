@@ -357,7 +357,7 @@ style cnv_sv_annotate stroke:#333,stroke-width:2px
 style qc stroke:#333,stroke-width:2px
 ```
 
-## Parameters for PTA Pipeline  
+## Parameters for Mouse PTA Pipeline  
 
 * `--pubdir` 
 	* Default: `/<PATH>` 

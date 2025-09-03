@@ -183,6 +183,8 @@ style qc stroke:#333,stroke-width:2px
 
 ## RNA - Transcript BAM Input Flowchart `--bam_input`
 
+**Note:** BAM **must** be transcriptomic alignment. 
+
 ```mermaid
 flowchart TD
     p0((Sample))
@@ -192,8 +194,6 @@ flowchart TD
 
     o1([Gene Counts]):::output
     o2([Isoform Counts]):::output
-
-
 
     p0 -->|Transcriptomic Alignments| p1
     subgraph top [  ]
@@ -266,7 +266,7 @@ style top stroke:#333,stroke-width:2px
 
 * `--bam_input`  
     * Default: `false`  
-    * Comment: Options: `false`, `true`. If specified, use BAM file input. `--csv_input` is required. See the wiki page for details.
+    * Comment: Options: `false`, `true`. If specified, use BAM file input. `--csv_input` is required. See the below for details. BAM **must** be transcriptomic alignment. 
 
 * `--skip_read_trimming`  
     * Default: `false`  
@@ -451,4 +451,16 @@ Sample_42,Lane_1,/path/to/sample_42_001_R1.fastq.gz
 Sample_42,Lane_2,/path/to/sample_42_002_R1.fastq.gz
 Sample_101,Lane_1,/path/to/sample_101_001_R1.fastq.gz
 Sample_10191,Lane_1,/path/to/sample_10191_001_R1.fastq.gz
+```
+
+
+#### An example `--bam_input` csv file:
+
+**Note:** BAM **must** be transcriptomic alignment. 
+
+```
+sampleID,bam
+Sample_42,/path/to/sample_42_transcriptome.bam
+Sample_101,Lane_1,/path/to/sample_101_transcriptome.bam
+Sample_10191,Lane_1,/path/to/sample_10191_transcriptome.bam
 ```
