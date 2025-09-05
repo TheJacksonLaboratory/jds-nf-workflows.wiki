@@ -3,7 +3,7 @@
 ## Joint-GVCF-Calling Pipeline (`--workflow joint_gvcf_calling`)  
 
     •	Step 1: Index GVCF files  
-    •	Step 2: Merge GVCF to multi-sample file by chromosomes  
+    •	Step 2: Merge GVCF into GATK GenomicDB format  
     •	Step 3: Genotype multi-sample GVCF  
     •	Step 4: Merge genotyped files split on chromosome back to single genotyped VCF  
     •	Step 5: Index final file  
@@ -15,7 +15,7 @@
 flowchart TD
     p0((GVCF<br>via csv_input))
     p1[GATK_INDEXFEATUREFILE]
-    p2[GATK_COMBINEGVCFS_INTERVALS]
+    p2[GATK_GENOMICSDBIMPORT]
     p3[GATK_GENOTYPEGVCF]
     p4[GATK_GATHERVCFS]
 
