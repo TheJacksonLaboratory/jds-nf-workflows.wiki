@@ -64,6 +64,6 @@ classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
 | `*/emase/emase.fullTranscripts.info`       | The complete list of transcripts included in the bowtie index, and other files                                                                     |
 | `*/emase/*.pooled.fullTranscripts.info`    | The complete list of transcripts, and transcript lengths for all haplotypes.                                                                       |
 
-# Pipeline Options Outputs
+# Pipeline Optional Outputs
 
 There are no optional outputs for this workflow.  

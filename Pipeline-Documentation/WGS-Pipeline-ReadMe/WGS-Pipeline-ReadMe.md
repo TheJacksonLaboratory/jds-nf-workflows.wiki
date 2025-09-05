@@ -501,7 +501,7 @@ From the [SNPeff documentation](https://pcingola.github.io/SnpEff/se_faq/#number
 >
 >    This is counting "lines in a VCF file that have at least one missense variants", as opposed to counting "missense annotations" and, as mentioned previously, the number of lines in a VCF file is not the same as the number of annotations or the number of variants.
 
-# Pipeline Options Outputs
+# Pipeline Optional Outputs
 
 These output will only be saved when `--keep_intermediate true` is specified. 
 

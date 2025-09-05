@@ -168,7 +168,7 @@ flowchart TD
 | `*/g2gtools/*.transcripts.fa`              | Fasta formatted strain specific transcript sequences                                                                                                       |
 | `*/g2gtools/*.exons.fa`                    | Fasta formatted strain specific exon sequences                                                                                                             |
 
-# Pipeline Options Outputs
+# Pipeline Optional Outputs
 
 These output will only be saved when `--keep_intermediate true` is specified. 
 

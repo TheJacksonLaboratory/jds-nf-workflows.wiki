@@ -650,6 +650,6 @@ Each sample (e.g., H3K4me1_T0_R1 [replicate 1], and H3K4me1_T0_R2 [replicate 2])
 | `multiqc`                      | MultiQC report summarizing quality metrics across samples in the analysis run.      |
 
 
-# Pipeline Options Outputs
+# Pipeline Optional Outputs
 
 If the workflow is run with `--keep_intermediate true` additional outputs will be saved out. This option is only recommended for debugging purposes. 

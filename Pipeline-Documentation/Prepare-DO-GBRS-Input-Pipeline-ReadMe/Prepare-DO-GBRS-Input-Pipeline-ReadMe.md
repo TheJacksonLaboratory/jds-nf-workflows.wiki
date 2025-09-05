@@ -85,6 +85,6 @@ flowchart TD
 | `transprob_matrix_plots/*.pdf`             | Validation plots showing the decay of probabilities among haplotypes by generation                                                                 |
 
 
-# Pipeline Options Outputs
+# Pipeline Optional Outputs
 
 There are no optional outputs for this workflow.  

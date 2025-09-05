@@ -250,7 +250,7 @@ classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
 | `*/stats/*.bowtie_R1.log`                  | Statistics output from read1 mapping from Bowtie                                                                                                   |
 | `*/stats/*.bowtie_R2.log`                  | Statistics output from read2 mapping from Bowtie, if data are paired end                                                                           |
 
-# Pipeline Options Outputs
+# Pipeline Optional Outputs
 
 There are no optional outputs for this workflow.  
 

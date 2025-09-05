@@ -310,7 +310,7 @@ classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
 | `*/fusions/*star-fusion_abridged.tsv`               | Star fusion abridged fusion results.
 | `*/fusions/*star-fusion_fusions.tsv`                | Star fusion called fusions/
 
-# Pipeline Options Outputs
+# Pipeline Optional Outputs
 
 If the workflow is run with `--keep_intermediate true` additional outputs will be saved out. This option is only recommended for debugging purposes. 
 
