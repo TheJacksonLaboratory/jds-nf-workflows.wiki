@@ -3,7 +3,7 @@
 ## Generate-Pseudoreference Pipeline (--workflow generate_pseudoreference)  
 
     •   Step 1: Convert VCF to VCI (chain file equivalent)  
-    •   Step 2: Path SNPs into reference  
+    •   Step 2: Patch SNPs into reference  
     •   Step 3: Transform InDELs into patched reference  
     •   Step 4: Convert the reference GTF to strain specific GTF  
     •   Step 5: Convert strain specific GTF to database format  

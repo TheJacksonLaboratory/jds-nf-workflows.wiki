@@ -2,7 +2,7 @@
 
 ## Paired Tumor Analysis Pipeline (--workflow pta, --gen_org human)
 
-**NOTE:** For samples run prior to v0.8.3, final somatic structural variant bedpe file and high confidence structural variant bedpe file should be regenerated using `--workflow reannotate_pta`. [See additional details below.](#pta-reannotation)
+**NOTE:** For samples run prior to v0.9.0, final somatic structural variant bedpe file and high confidence structural variant bedpe file should be regenerated using `--workflow reannotate_pta`. [See additional details below.](#pta-reannotation)
 
 For all input samples: 
 
@@ -922,9 +922,9 @@ If the workflow is run with `--keep_intermediate true` additional outputs will b
 
 # PTA Reannotation
 
-Prior to release v0.8.3, there was a bug in the annotation of structural variants (SV) with copy number variation (CNV) . This prevented SVs from being annotated with CNVs, and resulted in under counting of 'high confidence' structural variants. High confidence variants are defined as being present in 2+ variant callers, or in 1+ caller with an adjacent copy number breakpoint. 
+Prior to release v0.9.0, there was a bug in the annotation of structural variants (SV) with copy number variation (CNV). This prevented SVs from being annotated with CNVs, and resulted in under counting of 'high confidence' structural variants. High confidence variants are defined as being present in 2+ variant callers, or in 1+ caller with an adjacent copy number breakpoint. 
 
-For samples run prior to release v0.8.3, it is recommended to regenerate the final somatic structural variant bedpe and high confidence structural variant bedpe files using `--workflow reannotate_pta`.
+For samples run prior to release v0.9.0, it is recommended to regenerate the final somatic structural variant bedpe and high confidence structural variant bedpe files using `--workflow reannotate_pta`.
 
 This workflow requires only a `--csv_input` file which takes the form of:
 
