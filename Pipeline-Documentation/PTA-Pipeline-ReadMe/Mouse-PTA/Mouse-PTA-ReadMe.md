@@ -785,7 +785,9 @@ If the workflow is run with `--keep_intermediate true` additional outputs will b
 
 Prior to release v0.9.0, annotation of structural variants (SV) with copy number variation (CNV) was potentially not being done. The lack of CNV annotation, results in under counting of 'high confidence' somatic structural variants. High confidence structural variants are defined as being present in 2+ variant callers, or in 1+ caller with an adjacent copy number breakpoint. 
 
-For releases v0.9.0+ this issue has been corrected. For samples run prior to release v0.9.0, it is recommended to regenerate the final somatic structural variant bedpe and high confidence structural variant bedpe files using `--workflow reannotate_pta`.
+For releases v0.9.0+ this issue has been corrected. For samples run prior to release v0.9.0, it is recommended to regenerate the final somatic structural variant bedpe and high confidence structural variant bedpe files using `--workflow reannotate_pta`.  
+
+**NOTE: The re-annotation of SV calls with CNV does not impact high confidence SNV calls in anyway, nor does it alter positions of SV/CNV calls in any way. This workflow simply reannotates SV with CNV, and the re-filters 'high confidence' SV calls based on the criteria list above.**   
 
 This workflow requires only a `--csv_input` file which takes the form of:
 
