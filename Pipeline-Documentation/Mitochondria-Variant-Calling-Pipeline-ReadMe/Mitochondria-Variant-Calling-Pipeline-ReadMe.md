@@ -270,7 +270,7 @@ Defaults settings for mouse shown beflow. Human specific references are loaded w
 | `mt_callers/stats/*theoretical_sensitivity.mt.txt`        | Theoretical sensitiy metrics from GATK CollectWGSMetrics                                                     |
 | `mt_callers/stats/*CollectWgsMetrics.mt.txt`              | Metrics from GATK CollectWGSMetrics                                                                          |
 | `mt_callers/stats/*d.filtered.vcf.gz.filteringStats.tsv`  | Metrics from GATK FilterMutectCalls                                                                          |
-| `*mtdna_mergedCallers_dbsnpID.vcf`                        | Merged variants annotated with dbSNP IDs                                                                     |
+| `*mtdna_mergedCallers_avgAF_dbsnpID.vcf`                  | Merged variants annotated with dbSNP IDs                                                                     |
 | `*mtdna_mergedCallers_annotated.vcf`                      | Merged variants annotated with SnpEFF, and if human COSMIC and DBNSFP.                                       |
 | `*snpsift_finalTable.mtdna.txt`                           | Table of variants extracted from `*mtdna_mergedCallers_annotated`                                            |
 
