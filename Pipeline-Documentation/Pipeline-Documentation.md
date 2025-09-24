@@ -41,7 +41,7 @@ Currently Supported Workflows:
 Note: This instance is only to obtain the pipelines and launch Slurm pipeline jobs. It is not for running pipelines, therefore the request time reservation is only 1 hour.
 
 2)	Clone Repo (or Pull Updated Repo):   
-`git clone https://github.com/TheJacksonLaboratory/cs-nf-pipelines.git && cd cs-nf-pipelines`  
+`git clone https://github.com/TheJacksonLaboratory/jds-nf-workflows.git && cd jds-nf-workflows`  
 
 3)	Start test data in rna pipeline:  
 
@@ -86,9 +86,9 @@ nextflow main.nf \
 
 2. By default the example `run.sh` script uses `-profile sumner` this sets the pipeline to use HPC options related to `sumner`. If using non-Jax systems, a properly formatted profile for your particular HPC environment will be required.  
 
-3. Example run scripts with information on how to quickly start each pipeline and data type are provided in the [`run_scripts`](https://github.com/TheJacksonLaboratory/cs-nf-pipelines/tree/main/run_scripts) directory within the main repository. 
+3. Example run scripts with information on how to quickly start each pipeline and data type are provided in the [`run_scripts`](https://github.com/TheJacksonLaboratory/jds-nf-workflows/tree/main/run_scripts) directory within the main repository. 
 
-4. Example 10,000 paired end reads for mouse and human for all data types (i.e., RNA, WES, WGS) are provided in [`test`](https://github.com/TheJacksonLaboratory/cs-nf-pipelines/tree/main/test) directory within the main repository. These small datasets can be used to validate that the pipelines are functional. 
+4. Example 10,000 paired end reads for mouse and human for all data types (i.e., RNA, WES, WGS) are provided in [`test`](https://github.com/TheJacksonLaboratory/jds-nf-workflows/tree/main/test) directory within the main repository. These small datasets can be used to validate that the pipelines are functional. 
 
 5. For all pipelines, running the flag `--help` (e.g, `~/nextflow <PATH>/<TO>/main.nf --workflow rna --help`) will print help documentation for that pipeline and quit. 
 
@@ -113,12 +113,12 @@ Alternative method for local Nextflow install: See [Nextflow Installation](Nextf
 3) The pipeline can be run as follows: 
 
 ```
-nextflow run TheJacksonLaboratory/cs-nf-pipelines -r v0.6.5 --workflow rnaseq --gen_org mouse --sample_folder '/home/${USER}/.nextflow/assets/TheJacksonLaboratory/cs-nf-pipelines/test/rna/mouse' --pubdir '/flashscratch/${USER}/outputDir' -w '/flashscratch/${USER}/outputDir/work'
+nextflow run TheJacksonLaboratory/jds-nf-workflows -r v0.6.5 --workflow rnaseq --gen_org mouse --sample_folder '/home/${USER}/.nextflow/assets/TheJacksonLaboratory/jds-nf-workflows/test/rna/mouse' --pubdir '/flashscratch/${USER}/outputDir' -w '/flashscratch/${USER}/outputDir/work'
 ```
 
-4) Pipelines are by default pulled to: `/home/<USERNAME>/.nextflow/assets/TheJacksonLaboratory/cs-nf-pipelines` and to run the test data, you must add your user change this to reflect your user name. 
+4) Pipelines are by default pulled to: `/home/<USERNAME>/.nextflow/assets/TheJacksonLaboratory/jds-nf-workflows` and to run the test data, you must add your user change this to reflect your user name. 
 
-5) The above command will run release `v0.6.5` for any other release, change this tag to the release number. [Project release numbers are found on GitHub](https://github.com/TheJacksonLaboratory/cs-nf-pipelines/releases) 
+5) The above command will run release `v0.6.5` for any other release, change this tag to the release number. [Project release numbers are found on GitHub](https://github.com/TheJacksonLaboratory/jds-nf-workflows/releases) 
 
 6) Additional information on using nextflow run with remote repositories is provided by the [Nextflow documentation](https://www.nextflow.io/docs/latest/sharing.html). 
 

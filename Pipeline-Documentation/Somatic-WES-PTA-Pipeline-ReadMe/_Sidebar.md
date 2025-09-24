@@ -4,7 +4,7 @@
 
 **[Troubleshooting](Troubleshooting-Documentation)**
 
-<h2><a href="https://github.com/TheJacksonLaboratory/cs-nf-pipelines/wiki/Pipeline-Documentation">Pipeline Documentation</a></h2>
+<h2><a href="https://github.com/TheJacksonLaboratory/jds-nf-workflows/wiki/Pipeline-Documentation">Pipeline Documentation</a></h2>
 
 * [Somatic Whole Exome Sequencing: Paired Tumor Sample](Somatic-WES-PTA-Pipeline-ReadMe)  
     * [Overview](Somatic-WES-PTA-Pipeline-ReadMe#somatic-wes-pta-pipeline---workflow-somatic_wes_pta) 

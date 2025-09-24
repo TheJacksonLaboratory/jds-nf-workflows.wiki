@@ -4,7 +4,7 @@
 
 **[Troubleshooting](Troubleshooting-Documentation)**
 
-<h2><a href="https://github.com/TheJacksonLaboratory/cs-nf-pipelines/wiki/Pipeline-Documentation">Pipeline Documentation</a></h2>
+<h2><a href="https://github.com/TheJacksonLaboratory/jds-nf-workflows/wiki/Pipeline-Documentation">Pipeline Documentation</a></h2>
 
 * [Joint GVCF Calling](Joint-GVCF-Calling-Pipeline-ReadMe) 
     * [Overview](Joint-GVCF-Calling-Pipeline-ReadMe#joint-gvcf-calling-pipeline---workflow-joint-gvcf-calling) 

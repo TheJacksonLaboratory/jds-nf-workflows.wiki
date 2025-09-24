@@ -13,7 +13,7 @@ This error occurs when the workflow is unable to find input files in the specifi
 
 `Cannot find script file: ../main.nf`
 
-The run scripts provided in [run_scripts/](https://github.com/TheJacksonLaboratory/cs-nf-pipelines/tree/main/run_scripts) directory of the workflow repository are written such that they can be run directly from that subdirectory, and so they reference the file `main.nf` in the next directory up with the path `../main.nf`. If you are running a script in a different directory, the command should be modified to `nextflow run <PATH_TO_WORKFLOWS>/main.nf`
+The run scripts provided in [run_scripts/](https://github.com/TheJacksonLaboratory/jds-nf-workflows/tree/main/run_scripts) directory of the workflow repository are written such that they can be run directly from that subdirectory, and so they reference the file `main.nf` in the next directory up with the path `../main.nf`. If you are running a script in a different directory, the command should be modified to `nextflow run <PATH_TO_WORKFLOWS>/main.nf`
 
 ## Error Code 140
 

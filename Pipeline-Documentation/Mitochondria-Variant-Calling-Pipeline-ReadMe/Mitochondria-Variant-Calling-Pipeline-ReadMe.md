@@ -170,7 +170,7 @@ Defaults settings for mouse shown beflow. Human specific references are loaded w
 
 * `--csv_input`  
 	* Default: null  
-	* Comment: CSV delimited sample sheet that controls how samples are processed. The required input header is: sampleID,bam,bai. See the repository wiki (https://github.com/TheJacksonLaboratory/cs-nf-pipelines/wiki) for additional information.  
+	* Comment: CSV delimited sample sheet that controls how samples are processed. The required input header is: sampleID,bam,bai. See the repository wiki (https://github.com/TheJacksonLaboratory/jds-nf-workflows/wiki) for additional information.  
 
 * `--gen_org`  
 	* Default: `mouse`  

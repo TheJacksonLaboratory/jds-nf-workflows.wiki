@@ -4,7 +4,7 @@
 
 **[Troubleshooting](Troubleshooting-Documentation)**
 
-<h2><a href="https://github.com/TheJacksonLaboratory/cs-nf-pipelines/wiki/Pipeline-Documentation">Pipeline Documentation</a></h2>
+<h2><a href="https://github.com/TheJacksonLaboratory/jds-nf-workflows/wiki/Pipeline-Documentation">Pipeline Documentation</a></h2>
 
 * [MMRSVD Germline SV - Illumina](Illumina-ReadMe)  
     * [Overview](Illumina-ReadMe#mmrsvd-germline-sv-pipeline---workflow-germline_sv) 

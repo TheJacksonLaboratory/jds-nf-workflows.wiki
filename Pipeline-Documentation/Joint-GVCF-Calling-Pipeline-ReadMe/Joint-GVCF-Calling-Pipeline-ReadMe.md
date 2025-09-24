@@ -45,7 +45,7 @@ classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
 
 * `--csv_input`  
 	* Default: null  
-	* Comment: CSV delimited sample sheet that controls how samples are processed. The required input header is: sampleID,outputID,gvcf. See the repository wiki (https://github.com/TheJacksonLaboratory/cs-nf-pipelines/wiki) for additional information.  
+	* Comment: CSV delimited sample sheet that controls how samples are processed. The required input header is: sampleID,outputID,gvcf. See the repository wiki (https://github.com/TheJacksonLaboratory/jds-nf-workflows/wiki) for additional information.  
 
 * `--gen_org`          
 	* Default: `mouse`  

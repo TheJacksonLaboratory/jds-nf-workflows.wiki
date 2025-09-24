@@ -1,7 +1,7 @@
 # JAX NGS Operations Nextflow Pipeline Documentation
 
 <p align="center">
-<img src="cs-nf-worfklows.png" alt="drawing" width="300"/>
+<img src="jds-nf-worfklows.png" alt="drawing" width="300"/>
 </p>
 
 ## Objective

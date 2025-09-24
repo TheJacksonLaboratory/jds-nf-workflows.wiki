@@ -4,7 +4,7 @@
 
 **[Troubleshooting](Troubleshooting-Documentation)**
 
-<h2><a href="https://github.com/TheJacksonLaboratory/cs-nf-pipelines/wiki/Pipeline-Documentation">Pipeline Documentation</a></h2>
+<h2><a href="https://github.com/TheJacksonLaboratory/jds-nf-workflows/wiki/Pipeline-Documentation">Pipeline Documentation</a></h2>
 
 * [Mitochondria Variant Calling](Mitochondria-Variant-Calling-Pipeline-ReadMe) 
     * [Overview](Mitochondria-Variant-Calling-ReadMe#mitochondira-variant-calling-pipeline---workflow-mitochondria_variant_calling) 
