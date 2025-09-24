@@ -1,7 +1,7 @@
 # JAX Data Science Nextflow Workflow Documentation
 
 <p align="center">
-<img src="jds-nf-worfklows.png" alt="drawing" width="300"/>
+<img src="jds-nf-workflows.png" alt="drawing" width="300"/>
 </p>
 
 ## Objective
