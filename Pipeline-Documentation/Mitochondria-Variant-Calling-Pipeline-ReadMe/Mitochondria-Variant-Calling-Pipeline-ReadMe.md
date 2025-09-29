@@ -1,5 +1,7 @@
 # Mitochondria Variant Calling Documentation 
 
+**NOTE:** For samples without existing alignment (i.e., raw fastq), the WGS workflow can be used for mitochondiral variant calling via: `--workflow wgs --run_sv`. See the [WGS wiki](WGS-Pipeline-ReadMe) documentation for more details. 
+
 ## Mitochondira Variant Calling Pipeline (`--workflow mitochondria_variant_calling`)  
 
 This workflow is adapted from the `Mitochondrial short variant discovery (SNVs + Indels)` [GATK Best Practices workflow](https://gatk.broadinstitute.org/hc/en-us/articles/4403870837275-Mitochondrial-short-variant-discovery-SNVs-Indels). 

@@ -8,44 +8,60 @@
 
 * [Global Pipeline Configurations](Pipeline-Documentation#global-pipeline-configs-nextflowconfig)  
 
-<details open><summary>NGS-Ops Workflows</summary>
+<details open>
+<summary>Amplicon Sequencing</summary>
 
-* [Amplicon Sequencing: xGen Sample ID `amplicon`](Fingerprint-Amplicon-Pipeline-ReadMe)  
+* [xGen Sample ID `amplicon`](Fingerprint-Amplicon-Pipeline-ReadMe)  
+* [Generic PCR/Target `amplicon_generic`](Generic-Amplicon-Pipeline-ReadMe)  
 
-* [Amplicon Sequencing: Generic PCR/Target `amplicon_generic`](Generic-Amplicon-Pipeline-ReadMe)  
+</details>
+
+<details open>
+<summary>RNA Sequencing</summary>
+
+* [RNA Sequencing `rnaseq`](RNA-Pipeline-ReadMe)  
+* [Generate RNAseq Index `generate_rnaseq_index`](Generate-RNASeq-Index-Pipeline-ReadMe)  
+* [RNA Fusion `rna_fusion`](RNA-Fusion-Pipeline-ReadMe)  
+
+</details>
+
+<details open>
+<summary>Whole Exome Sequencing</summary>
+
+* [Whole Exome Sequencing `wes`](WES-Pipeline-ReadMe)  
+* [Somatic Whole Exome Sequencing `somatic_wes`](Somatic-WES-Pipeline-ReadMe)  
+* [Somatic Paired Tumor Whole Exome Sequencing `somatic_wes_pta`](Somatic-WES-PTA-Pipeline-ReadMe)  
+
+</details>
+
+<details open>
+<summary>Whole Genome Sequencing</summary>
+
+* [Whole Genome Sequencing `wgs`](WGS-Pipeline-ReadMe)  
+* [Joint GVCF Calling `joint_gvcf_calling`](Joint-GVCF-Calling-Pipeline-ReadMe)  
+* [Paired Tumor Analysis `pta`](PTA-Pipeline-ReadMe)  
+
+</details>
+
+
+<details open>
+<summary>Structural Variant and Copy Number Analysis</summary>
+
+* [WGS SV and CNV from BAM `wgs_sv_bam`](MMRSVD-Germline-SV-Pipeline-ReadMe)  
+* [MMRSVD Germline SV `germline_sv`](MMRSVD-Germline-SV-Pipeline-ReadMe)  
+* [CNV Array `cnv_array`](CNV-Array-Pipeline-ReadMe)  
+
+</details>
+
+
+<details open>
+<summary>Specilized Sequencing Methods</summary>
 
 * [Genetic Ancestry `ancestry`](Ancestry-Pipeline-ReadMe)  
-
-* [ATAC Sequencing: `atac`](ATAC-Pipeline-ReadMe)  
-
-* [ChIP Sequencing: `chipseq`](ChIP-Pipeline-ReadMe)  
-
-* [RNA sequencing: `rnaseq`](RNA-Pipeline-ReadMe)  
-
-* [Generate RNAseq Index: `generate_rnaseq_index`](Generate-RNASeq-Index-Pipeline-ReadMe)  
-
-* [RNA Fusion: `rna_fusion`](RNA-Fusion-Pipeline-ReadMe)  
-
-* [RRBS: `rrbs`](RRBS-Pipeline-ReadMe)  
-
-* [Mitochondria Variant Calling: `mitochondria_variant_calling`](Mitochondria-Variant-Calling-Pipeline-ReadMe)  
-
-* [Whole Exome Sequencing: `wes`](WES-Pipeline-ReadMe)  
-
-* [Somatic Whole Exome Sequencing: `somatic_wes`](Somatic-WES-Pipeline-ReadMe)  
-
-* [Somatic Paired Tumor Whole Exome Sequencing: `somatic_wes_pta`](Somatic-WES-PTA-Pipeline-ReadMe)  
-
-* [Whole Genome Sequencing: `wgs`](WGS-Pipeline-ReadMe)  
-
-* [Joint GVCF Calling: `joint_gvcf_calling`](Joint-GVCF-Calling-Pipeline-ReadMe)  
-
-* [Paired Tumor Analysis: `pta`](PTA-Pipeline-ReadMe)  
-
-* [MMRSVD Germline SV: `germline_sv`](MMRSVD-Germline-SV-Pipeline-ReadMe)  
-
-* [CNV Array: `cnv_array`](CNV-Array-Pipeline-ReadMe)  
-
+* [Mitochondria Variant Calling `mitochondria_variant_calling`](Mitochondria-Variant-Calling-Pipeline-ReadMe)  
+* [ATAC Sequencing `atac`](ATAC-Pipeline-ReadMe)  
+* [ChIP Sequencing `chipseq`](ChIP-Pipeline-ReadMe)  
+* [RRBS `rrbs`](RRBS-Pipeline-ReadMe)  
 
 </details>
 
