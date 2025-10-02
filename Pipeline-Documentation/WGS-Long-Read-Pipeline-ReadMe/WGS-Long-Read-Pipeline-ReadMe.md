@@ -2,41 +2,49 @@
 
 ## Whole Genome Sequencing Long Read Pipeline (--workflow wgs_long_read)
 
-    •	Step 1: FastP-long read and adapter trimming
-    •	Step 2: PBMM2 Call Alignment
-    •	Step 3: Samtools Stats and Mosdepth
-    •	Step 4: Create Chromosome Channel
-    •	Step 5: Google DeepVariant on Each Chromosome
-    •	Step 6: Merge VCFs and GVCFs
-    •	Step 7: Merge VCFs and GVCFs
+```         
+•   Step 1: FastP-long read and adapter trimming
+•   Step 2: PBMM2 Call Alignment
+•   Step 3: Samtools Stats and Mosdepth
+•   Step 4: Create Chromosome Channel
+•   Step 5: Google DeepVariant on Each Chromosome
+•   Step 6: Merge VCFs and GVCFs
+•   Step 7: Merge VCFs and GVCFs
+```
 
-If Mouse:   
+If Mouse:
 
-    •	Step 8: SnpEff and dbSNP  
-    •	Step 9: SnpSift Extract Fields
+```         
+•   Step 8: SnpEff and dbSNP  
+•   Step 9: SnpSift Extract Fields
+```
 
-If Human:  
+If Human:
 
-    •	Step 8: Cosmic Annotation SNP 
-    •	Step 9: SnpEff and DBNSFP  
-    •	Step 10: SnpSift Extract Fields
+```         
+•   Step 8: Cosmic Annotation SNP 
+•   Step 9: SnpEff and DBNSFP  
+•   Step 10: SnpSift Extract Fields
+```
 
-Both Mouse and Human:  
-    •	Step 11: Call SVs with PBSV and Sniffles2
-    •	Step 12: Collapse SVs into BEDPE format
-    •	Step 13: Annotate SV calls from various databases
-    •	Step 14: Aggregate Stats
-    •	Step 15: MultiQC report generation 
+Both Mouse and Human:
 
+```         
+• Step 11: Call SVs with PBSV and Sniffles2
+• Step 12: Collapse SVs into BEDPE format
+• Step 13: Annotate SV calls from various databases
+• Step 14: Aggregate Stats
+• Step 15: MultiQC report generation
+```
 
-**Note:**  
+**Note:**\
 - PacBio long read data uses a single input FASTQ per sample; paired-end and lane concepts do not apply.
-- For `other` genomes, dbSNP and annotation steps are skipped.
 
+\- For `other` genomes, dbSNP and annotation steps are skipped.
 
 ## WGS Long Read Flowchart
 
-```mermaid
+``` mermaid
 flowchart TB
 
     p1((Sample))
@@ -51,7 +59,7 @@ flowchart TB
     p10[SNPSIFT_ANNOTATE_DBSNP]
 
     note1((Human?))
-	note2((Mouse?))
+    note2((Mouse?))
 
     p10 --> note1
     p10 --> note2
@@ -120,127 +128,98 @@ classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
 ```
 
 ## Parameters for WGS Long Read Pipeline
-* `--pbmode`  
-    * Default: `CCS`  
-    * Comment: CCS or CLR
 
-* `--min_sv_length`  
-    * Default: `200`  
-    * Comment: Minimum length of SVs to report.
-
-* `--sv_slop`  
-    * Default: `1000`  
-    * Comment: Number of bases to extend SV breakpoints to merge.
-
-* `--sizemargin`  
-    * Default: `0.8`
-    * Comment: Error margin in allowable size to prevent matching of SVs of different sizes.
-
-* `--exclude_regions`  
-    * Default: `/<PATH>`  
-    * Comment: BED file of regions to exclude from SV calling.
-
-* `--ref_fa_dict`  
-    * Default: `/<PATH>`  
-    * Comment: Reference fasta dictionary file for SV calling.
-
-* `--combined_reference_set`  
-    * Default: `/<PATH>`  
-    * Comment: Reference fasta for Svaba (must be in same directory as BWA index).
-
-* `--ensemblUniqueBed`  
-    * Default: `/<PATH>`  
-    * Comment: BED file of unique Ensembl genes for annotation.
-
-* `--gap`  
-    * Default: `/<PATH>`  
-    * Comment: Gap annotation file for SV annotation.
-
+-   `--pbmode`
+    -   Default: `CCS`
+    -   Comment: CCS or CLR
+-   `--min_sv_length`
+    -   Default: `200`
+    -   Comment: Minimum length of SVs to report.
+-   `--sv_slop`
+    -   Default: `1000`
+    -   Comment: Number of bases to extend SV breakpoints to merge.
+-   `--sizemargin`
+    -   Default: `0.8`
+    -   Comment: Error margin in allowable size to prevent matching of SVs of different sizes.
+-   `--exclude_regions`
+    -   Default: `/<PATH>`
+    -   Comment: BED file of regions to exclude from SV calling.
+-   `--ensemblUniqueBed`
+    -   Default: `/<PATH>`
+    -   Comment: BED file of unique Ensembl genes for annotation.
+-   `--gap`
+    -   Default: `/<PATH>`
+    -   Comment: Gap annotation file for SV annotation.
 
 ### Additional Mouse-Specific Parameters
 
-* `--known_del`  
-    * Default: `/<PATH>`  
-    * Comment: BED file of known deletions for annotation.
-
-* `--known_ins`  
-    * Default: `/<PATH>`  
-    * Comment: BED file of known insertions for annotation.
-
-* `--known_inv`  
-    * Default: `/<PATH>`  
-    * Comment: BED file of known inversions for annotation.
-
+-   `--known_del`
+    -   Default: `/<PATH>`
+    -   Comment: BED file of known deletions for annotation.
+-   `--known_ins`
+    -   Default: `/<PATH>`
+    -   Comment: BED file of known insertions for annotation.
+-   `--known_inv`
+    -   Default: `/<PATH>`
+    -   Comment: BED file of known inversions for annotation.
 
 ### Additional Human-Specific Parameters
 
-* `--dgv`  
-    * Default: `/<PATH>`  
-    * Comment: Database of Genomic Variants annotation file for CNV annotation.
-
-* `--thousandG`  
-    * Default: `/<PATH>`  
-    * Comment: 1000 Genomes CNV annotation file.
-
-* `--cosmicUniqueBed`  
-    * Default: `/<PATH>`  
-    * Comment: COSMIC unique intervals for CNV annotation.
-
-* `--dgvBedpe`  
-    * Default: `/<PATH>`  
-    * Comment: DGV BEDPE file for SV annotation.
-
-* `--thousandGVcf`  
-    * Default: `/<PATH>`  
-    * Comment: 1000 Genomes SV VCF for SV annotation.
-
-* `--svPon`  
-    * Default: `/<PATH>`  
-    * Comment: SV Panel of Normals BEDPE for SV annotation.
-
-* `--cosmicBedPe`  
-    * Default: `/<PATH>`  
-    * Comment: COSMIC SV BEDPE for SV annotation.
-
+-   `--dgv`
+    -   Default: `/<PATH>`
+    -   Comment: Database of Genomic Variants annotation file for SV annotation.
+-   `--thousandG`
+    -   Default: `/<PATH>`
+    -   Comment: 1000 Genomes SV annotation file.
+-   `--cosmicUniqueBed`
+    -   Default: `/<PATH>`
+    -   Comment: COSMIC unique intervals for SV annotation.
+-   `--dgvBedpe`
+    -   Default: `/<PATH>`
+    -   Comment: DGV BEDPE file for SV annotation.
+-   `--thousandGVcf`
+    -   Default: `/<PATH>`
+    -   Comment: 1000 Genomes SV VCF for SV annotation.
+-   `--svPon`
+    -   Default: `/<PATH>`
+    -   Comment: SV Panel of Normals BEDPE for SV annotation.
+-   `--cosmicBedPe`
+    -   Default: `/<PATH>`
+    -   Comment: COSMIC SV BEDPE for SV annotation.
 
 ## Pipeline Default Outputs
 
-| Naming Convention                                           | Description                                                                                                                                    |
-| ------------------------------------------------------------| -----------------------------------------------------------------------------------------------------------------------------------------------|
-| `wgs_long_read_report_*.html`                               | Nextflow autogenerated report                                                                                                                  |
-| `multiqc`                                                   | MultiQC report summarizing quality metrics across samples in the analysis run.                                                                 |
-| `*/bam/*.bam`                                               | Final BAM alignment file                                                                                                                       |
-| `*/bam/*.bai`                                               | Final BAM index file                                                                                                                           | 
-| `*/*_sorted_deepvariant.vcf.gz`                             | VCF output from Google DeepVariant                                                                                                             |
-| `*/*_sorted_deepvariant.gvcf.gz`                            | GVCF output from Google DeepVariant. When run_gvcf = true.                                                                                     |
-| `*/*SNP_INDEL_filtered_unannotated_final.vcf`               | Final VCF file, with filtered unannotated INDEL and SNP calls                                                                                  |
-| `*/*_deepvariant_snpeff.vcf`                                | Final VCF file, with filtered SNPeff annotated INDEL and SNP calls (Mouse and Human only). See SNPEff notes below                              |
-| `*/*_snpsift_finalTable.txt`                                | Extracted fields from final VCF, in tabular format. From SNPSIFT_EXTRACTFIELDS. (Mouse and Human only)                                         |
-| `*/*/merged_sv/*mergedCall.MDLS.bedpe`                      | Unannotated merged SV calls in .bedpe format                                                                                                   |
-| `*/*/merged_sv/*mergedCall.MDLS.supplemental.bedpe`         | Unannotated merged SV calls in .bedpe format with supplemental information                                                                     |
-| `*/*/merged_sv/*MDLS_sv_annotated_genes.bede`               | Annotated merged SV calls in .bed format                                                                                                       |
-| `*/*/merged_sv/*MDLS_sv_annotated_genes_supplemental.bed`   | Annotated merged SV calls in .bed format with supplemental information                                                                         |
-| `*/*/unmerged_calls/*.pbsv_calls.vcf`                       | Raw SV calls from pbsv                                                                                                                         |
-| `*/*/unmerged_calls/*.sniffles_sorted_prefix.vcf`           | Raw SV calls from Sniffles2                                                                                                                    |
-| `*/*/samtools/*`                                            | Coverage and alignment statistics from samtools stats and mosdepth                                                                             |
-
-
+| Naming Convention                                         | Description                                                                                                       |
+|----------------------------------|--------------------------------------|
+| `wgs_long_read_report_*.html`                             | Nextflow autogenerated report                                                                                     |
+| `multiqc`                                                 | MultiQC report summarizing quality metrics across samples in the analysis run.                                    |
+| `*/bam/*.bam`                                             | Final BAM alignment file                                                                                          |
+| `*/bam/*.bai`                                             | Final BAM index file                                                                                              |
+| `*/*_sorted_deepvariant.vcf.gz`                           | VCF output from Google DeepVariant                                                                                |
+| `*/*_sorted_deepvariant.gvcf.gz`                          | GVCF output from Google DeepVariant. When run_gvcf = true.                                                        |
+| `*/*SNP_INDEL_filtered_unannotated_final.vcf`             | Final VCF file, with filtered unannotated INDEL and SNP calls                                                     |
+| `*/*_deepvariant_snpeff.vcf`                              | Final VCF file, with filtered SNPeff annotated INDEL and SNP calls (Mouse and Human only). See SNPEff notes below |
+| `*/*_snpsift_finalTable.txt`                              | Extracted fields from final VCF, in tabular format. From SNPSIFT_EXTRACTFIELDS. (Mouse and Human only)            |
+| `*/*/merged_sv/*mergedCall.MDLS.bedpe`                    | Unannotated merged SV calls in .bedpe format                                                                      |
+| `*/*/merged_sv/*mergedCall.MDLS.supplemental.bedpe`       | Unannotated merged SV calls in .bedpe format with supplemental information                                        |
+| `*/*/merged_sv/*MDLS_sv_annotated_genes.bede`             | Annotated merged SV calls in .bed format                                                                          |
+| `*/*/merged_sv/*MDLS_sv_annotated_genes_supplemental.bed` | Annotated merged SV calls in .bed format with supplemental information                                            |
+| `*/*/unmerged_calls/*.pbsv_calls.vcf`                     | Raw SV calls from pbsv                                                                                            |
+| `*/*/unmerged_calls/*.sniffles_sorted_prefix.vcf`         | Raw SV calls from Sniffles2                                                                                       |
+| `*/*/samtools/*`                                          | Coverage and alignment statistics from samtools stats and mosdepth                                                |
 
 ## CSV Input Sample Sheet
 
-```
+```         
 sampleID,fastq_1,sex,ind
 foo,/path/to/sample/sample.fastq.gz,F,foo
 ```
 
 When `--merge_inds` is specified, the first three samples would be merged into 'Ind_A' prior to calling.
 
-```
+```         
 sampleID,fastq_1,sex,ind
 foo_1,/path/to/sample/sample1.fastq.gz,F,foo
 foo_2,/path/to/sample/sample2.fastq.gz,F,foo
 foo_3,/path/to/sample/sample3.fastq.gz,F,foo
 ```
-
-
-
