@@ -1,6 +1,6 @@
 # Somatic Whole Exome Sequencing (WES) Documentation
 
-## Somatic WES Pipeline (--workflow somatic_wes)  
+## Somatic WES Pipeline (`--workflow somatic_wes`)  
     •	Step 1: FastP read and adapter trimming    
     •	Step 2: Get Read Group Information   
     •	Step 3 (optional, run for PDX): Xengsort human / mouse read disambiguation    

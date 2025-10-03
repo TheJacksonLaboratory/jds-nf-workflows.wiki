@@ -1,6 +1,6 @@
 # EMASE Documentation 
 
-## EMASE Pipeline (--workflow emase)  
+## EMASE Pipeline (`--workflow emase`)  
     •   Step 1: Map reads with BOWTIE, and convert SAM to BAM. Note, R1 and R2 are mapped separately for paired-end data.  
     •   Step 2: Convert BAM to EMASE. Note: R1 and R2 are converted separately for paired-end data.  
     •   Step 3: Paired-end data: Find common alignments and compress EMASE file.  

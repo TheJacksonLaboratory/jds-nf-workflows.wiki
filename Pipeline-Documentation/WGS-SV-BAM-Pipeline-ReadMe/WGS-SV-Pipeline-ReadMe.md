@@ -2,7 +2,7 @@
 
 **NOTE:** For samples without existing alignment (i.e., raw fastq), the WGS workflow can be used for structural variant and copy number calling via: `--workflow wgs --run_mt_calling`. See the [WGS wiki](WGS-Pipeline-ReadMe) documentation for more details. 
 
-## Whole Genome Structural Variant and Copy Number Calling From BAM Pipeline (--workflow wgs_sv_bam)   
+## Whole Genome Structural Variant and Copy Number Calling From BAM Pipeline (`--workflow wgs_sv_bam`)   
 
     •	Step 1: Manta Calling and VCF header adjustment   
     •	Step 2: Delly Calling and VCF header adjustment  
@@ -284,3 +284,20 @@ flowchart TB
 | merged_sv/*MDLS_sv_annotated_high_confidence_supplemental.bedpe   | BEDPE file containing final high confidence variants, and extended support and annotation information. See note below.
 
 **Note on "High Confidence" call set:** A structural variant call is considered "high confidence" if it is supported by 2+ variant callers **OR** 1+ variant caller with either SV breakpoint being adjacent to a CNV breakpoint. Adjacency between SV and CNV breakpoints is defined by the `--cnv_distance_limit` parameter.
+
+## CSV Input Sample Sheet
+
+The required input header is: `sampleID,bam,bai`.
+
+* The `sampleID` column is a unique identifies for each individual sample, which is associated with other samples based on status and patient ID.  
+* The `bam` and `bai` column must contain absolute paths or URLs to a BAM and associated BAM index file.   
+
+
+### An example csv file:
+
+```
+sampleID,bam,bai
+Sample_42,/path/to/sample_42.bam,/path/to/sample_42.bam.bai
+Sample_101,/path/to/sample_101.bam,/path/to/sample_101.bam.bai
+Sample_10191,/path/to/sample_10191.bam,/path/to/sample_10191.bam.bai
+```

@@ -1,6 +1,6 @@
 # Reduced-Representation Bisulfite Sequencing (RRBS) Documentation
 
-## Reduced Representation Bisulfite Sequencing Pipeline (--workflow rrbs)
+## Reduced Representation Bisulfite Sequencing Pipeline (`--workflow rrbs`)
 
     •	Step 1: FASTQC quality statistics  
     •	Step 2: Read trimming with `Trim-galore` and trimmed read FASTQC quality statistics   

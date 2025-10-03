@@ -1,6 +1,6 @@
 # Genetic Ancestry Estimation Documentation
 
-## Ancestry Pipeline (--workflow ancestry)
+## Ancestry Pipeline (`--workflow ancestry`)
     •	Step 1: BAM Index  
     •	Step 2: SNP Region Pileup  
     •	Step 3: SNP Calling  

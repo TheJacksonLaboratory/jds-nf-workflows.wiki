@@ -1,6 +1,6 @@
 # CNV Array Analysis Workflow
 
-## CNV Pipeline (--workflow cnv)
+## CNV Pipeline (`--workflow cnv`)
 •   Step 1: Takes in a CSV and parse the file to verify sampleID, idat_red, and idat_green fields, checks valid gender values.  
 •   Step 2: IAAP CLI converts the IDAT files to gtc format.  
 •   Step 3 : Takes in GTC files, processes them through a series of BCFtools commands to convert them into a sorted,    normalized, and indexed VCF file.  

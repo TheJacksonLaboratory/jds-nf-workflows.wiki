@@ -1,6 +1,6 @@
 # Whole Genome Sequencing (WGS) Documentation
 
-## Whole Genome Sequencing Pipeline (--workflow wgs)   
+## Whole Genome Sequencing Pipeline (`--workflow wgs`)   
 
     •	Step 1: FastP read and adapter trimming  
     •	Step 2: Get Read Group Information  

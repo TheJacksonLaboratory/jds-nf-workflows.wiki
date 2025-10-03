@@ -1,6 +1,6 @@
 # Whole Genome Sequencing (WGS) Long Read Pipeline Documentation
 
-## Whole Genome Sequencing Long Read Pipeline (--workflow wgs_long_read)
+## Whole Genome Sequencing Long Read Pipeline (`--workflow wgs_long_read`)
 
 ```         
 •   Step 1: FastP-long read and adapter trimming
@@ -37,10 +37,10 @@ Both Mouse and Human:
 • Step 15: MultiQC report generation
 ```
 
-**Note:**\
+**Note:**
 - PacBio long read data uses a single input FASTQ per sample; paired-end and lane concepts do not apply.
 
-\- For `other` genomes, dbSNP and annotation steps are skipped.
+- For `other` genomes, dbSNP and annotation steps are skipped.
 
 ## WGS Long Read Flowchart
 
@@ -219,7 +219,7 @@ When `--merge_inds` is specified, the first three samples would be merged into '
 
 ```         
 sampleID,fastq_1,sex,ind
-foo_1,/path/to/sample/sample1.fastq.gz,F,foo
-foo_2,/path/to/sample/sample2.fastq.gz,F,foo
-foo_3,/path/to/sample/sample3.fastq.gz,F,foo
+sample_42,/path/to/sample/sample42.fastq.gz,F,foo
+sample_101,/path/to/sample/sample101.fastq.gz,F,foo
+Sample_10191,/path/to/sample/sample10191.fastq.gz,F,foo
 ```

@@ -1,7 +1,7 @@
 # MMRSVD Germline SV Pacific Biosciences (PacBio) Documentation
 
 ## SV Analysis Pipeline: PacBio Data
-## (--workflow germline_sv, --data_type pacbio)  
+## (`--workflow germline_sv`, `--data_type pacbio`)  
 
 
 For input sample: 

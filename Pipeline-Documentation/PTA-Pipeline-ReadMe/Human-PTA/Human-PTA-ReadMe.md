@@ -1,6 +1,6 @@
 # Paired Tumor Analysis (PTA) Documentation
 
-## Paired Tumor Analysis Pipeline (--workflow pta, --gen_org human)
+## Paired Tumor Analysis Pipeline (`--workflow pta`, `--gen_org human`)
 
 **NOTE:** For samples run prior to v0.9.0, final somatic structural variant bedpe file and high confidence structural variant bedpe file should be regenerated using `--workflow reannotate_pta`. [See additional details below.](#pta-reannotation)
 

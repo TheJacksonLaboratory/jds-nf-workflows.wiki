@@ -1,6 +1,6 @@
 # Whole Genome Structural Variant Calling (WGS_SV) Documentation
 
-## Whole Genome Sequencing Pipeline (--workflow wgs, --run_sv)   
+## Whole Genome Sequencing Pipeline (`--workflow wgs`, `--run_sv`)   
 
     •	Step 1: Manta Calling and VCF header adjustment   
     •	Step 2: Delly Calling and VCF header adjustment  

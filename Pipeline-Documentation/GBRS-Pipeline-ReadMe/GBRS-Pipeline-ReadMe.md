@@ -2,7 +2,7 @@
 
 **NOTE:** `EMASE` and `GBRS` are part of the same software package, and share functions between them. This workflow outputs from `EMASE` and `GBRS`, but they are derived from the same software package. 
 
-## GBRS Pipeline (--workflow gbrs)  
+## GBRS Pipeline (`--workflow gbrs`)  
     •   Step 1: Map reads with BOWTIE, and convert SAM to BAM. Note, R1 and R2 are mapped separately for paired-end data.  
     •   Step 2: Convert BAM to EMASE. Note: R1 and R2 are converted separately for paired-end data.  
     •   Step 3: Paired-end data: Find common alignments and compress EMASE file.  

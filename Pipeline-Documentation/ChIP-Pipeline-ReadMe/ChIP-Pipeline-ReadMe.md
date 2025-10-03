@@ -1,6 +1,6 @@
 # Chromatin Immunoprecipitation Sequencing (ChIP-Seq) Documentation
 
-## ChIP-seq Pipeline (--workflow chipseq)
+## ChIP-seq Pipeline (`--workflow chipseq`)
 
     •	Step 1: CSV design file check  
     •	Step 2: Genome filter build, and fasta index file build  

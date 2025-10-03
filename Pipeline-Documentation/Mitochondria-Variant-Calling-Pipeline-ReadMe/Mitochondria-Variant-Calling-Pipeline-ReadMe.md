@@ -278,7 +278,7 @@ Defaults settings for mouse shown beflow. Human specific references are loaded w
 
 ## CSV Input Sample Sheet
 
-The required input header is: `sampleID,bam,bai`. Samples can be provided either paired or un-paired. 
+The required input header is: `sampleID,bam,bai`.
 
 * The `sampleID` column is a unique identifies for each individual sample, which is associated with other samples based on status and patient ID.  
 * The `bam` and `bai` column must contain absolute paths or URLs to a BAM and associated BAM index file.   

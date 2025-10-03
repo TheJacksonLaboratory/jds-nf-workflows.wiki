@@ -1,6 +1,6 @@
 # Generate RNA-Seq Index Pipeline Documentation
 
-## Generate RNA-Seq Index Pipeline (--workflow generate_rnaseq_index)
+## Generate RNA-Seq Index Pipeline (`--workflow generate_rnaseq_index`)
 
     •	Optional Step 0: Generate custom transcriptome (if provided `--custom_gene_fasta`)
     •	Step 1: Generate Bowtie2 index set  

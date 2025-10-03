@@ -1,6 +1,6 @@
 # Whole Exome Sequencing (WES) Documentation
 
-## Whole Exome Sequencing Pipeline (--workflow wes)  
+## Whole Exome Sequencing Pipeline (`--workflow wes`)  
 
     •	Step 1: FastP read and adapter trimming   
     •	Step 2: Get Read Group Information  

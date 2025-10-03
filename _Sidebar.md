@@ -38,6 +38,7 @@
 <summary>Whole Genome Sequencing</summary>
 
 * [Whole Genome Sequencing `wgs`](WGS-Pipeline-ReadMe)  
+* [Whole Genome Long-Read Sequencing `wgs_long_read`](WGS-Long-Read-Pipeline-ReadMe)
 * [Joint GVCF Calling `joint_gvcf_calling`](Joint-GVCF-Calling-Pipeline-ReadMe)  
 * [Paired Tumor Analysis `pta`](PTA-Pipeline-ReadMe)  
 
@@ -68,13 +69,9 @@
 <details open><summary>Genetic Diversity Analysis Suite</summary>
 
 * [EMASE: `emase`](EMASE-Pipeline-ReadMe)  
-
 * [GBRS: `gbrs`](GBRS-Pipeline-ReadMe)  
-
 * [Generate Pseudoreference: `generate_pseudoreference`](Generate-Pseudoreference-Pipeline-ReadMe)  
-
 * [Prepare EMASE Inputs: `prepare_emase`](Prepare-EMASE-Pipeline-ReadMe)  
-
 * [Prepare DO GBRS Inputs: `prep_do_gbrs_inputs`](Prepare-DO-GBRS-Input-Pipeline-ReadMe)  
 
 </details>

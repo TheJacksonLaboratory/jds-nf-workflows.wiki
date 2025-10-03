@@ -1,6 +1,6 @@
 # Amplicon Sequencing: General PCR / Target Panel Documentation
 
-## Amplicon Sequencing: General PCR / Target Panel Pipeline (--workflow amplicon_generic)
+## Amplicon Sequencing: General PCR / Target Panel Pipeline (`--workflow amplicon_generic`)
 
     •	Step 1: Trim FASTQ reads    
 	•	Step 2: Map reads with BWA  

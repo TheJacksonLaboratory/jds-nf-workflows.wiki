@@ -1,6 +1,6 @@
 # RNA Fusion Documentation
 
-## RNA Fusion Pipeline (--workflow rna_fusion)
+## RNA Fusion Pipeline (`--workflow rna_fusion`)
 
     •	Step 1: Unzip compressed fastq files  
     •	Step 2: FastQC  

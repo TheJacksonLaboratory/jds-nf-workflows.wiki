@@ -1,6 +1,6 @@
 # Somatic Whole Exome Sequencing (WES) Paired Tumor Analysis (PTA) Documentation
 
-## Somatic WES PTA Pipeline (--workflow somatic_wes_pta)  
+## Somatic WES PTA Pipeline (`--workflow somatic_wes_pta`)  
 
 **Note** Steps 1-6 are done on tumor and normal samples individually. 
 

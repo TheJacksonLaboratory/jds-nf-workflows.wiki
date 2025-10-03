@@ -1,6 +1,6 @@
 # Amplicon Sequencing: xGen Sample Identification Documentation
 
-## Amplicon Sequencing: xGen Sample Identification Pipeline (--workflow amplicon)
+## Amplicon Sequencing: xGen Sample Identification Pipeline (`--workflow amplicon`)
 
 **NOTE:** This pipeline is designed to work with the [IDT xGEN sample identification amplicon panel](https://www.idtdna.com/pages/products/next-generation-sequencing/workflow/xgen-ngs-amplicon-sequencing/predesigned-amplicon-panels/sample-id-amp-panel). However, it could be used with [additional IDT amplicon panels](https://www.idtdna.com/pages/products/next-generation-sequencing/workflow/xgen-ngs-amplicon-sequencing/predesigned-amplicon-panels) provided the files required by the trimmer [Primerclip](https://sfvideo.blob.core.windows.net/sitefinity/docs/default-source/application-note/primerclip-a-tool-for-trimming-primer-sequences-application-note.pdf?sfvrsn=cf83e107_16) are supplied by IDT. This pipeline is adapted from the prescribed IDT best practices provided in the [Primerclip application note](https://sfvideo.blob.core.windows.net/sitefinity/docs/default-source/application-note/primerclip-a-tool-for-trimming-primer-sequences-application-note.pdf?sfvrsn=cf83e107_16).
 
