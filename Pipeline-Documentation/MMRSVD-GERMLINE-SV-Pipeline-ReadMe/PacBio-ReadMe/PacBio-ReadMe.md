@@ -112,9 +112,9 @@ flowchart TD
 	* Default: `/<PATH>`
 	* Comment: The path to the reference genome in FASTA format.
 
-* `--fasta_index`
+* `--minimap2_index`
 	* Default: `/<PATH>`
-	* Comment: Optional paramter to specify index for reference genome. If not provided, pipeline will generate an index.
+	* Comment: Minimap index for reference genome, used in mapping.  
 
 * `--genome_build`
 	* Default: `GRCm38`
@@ -123,6 +123,10 @@ flowchart TD
 * `--tandem_repeats`
 	* Default: `'/ref_data/ucsc_mm10_trf_chr_sorted.bed'`
 	* Comment: BED file that lists the coordinates of centromeres and telomeres to exclude as alignment targets. Note: default path refers to a location within the containers qquay.io/jaxcompsci/pbsv-td_refs:2.8.0--refv0.2.0 and quay.io/jaxcompsci/sniffles-td_refs:2.0.7--refv0.2.0, which require this file.
+
+* `--pbsv_tandem`
+    * Default: `null`
+    * Comment: Optional tandem repeat annotation BED file for your reference genome, used by PBSV during structural variant calling.
 
 * `--sv_ins_ref`
 	* Default: `'/ref_data/variants_freeze5_sv_INS_mm39_to_mm10_sorted.bed.gz'`

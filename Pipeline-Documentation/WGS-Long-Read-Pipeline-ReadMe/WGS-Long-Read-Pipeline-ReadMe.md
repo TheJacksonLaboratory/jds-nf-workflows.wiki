@@ -129,54 +129,122 @@ classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
 
 ## Parameters for WGS Long Read Pipeline
 
+-   `--pubdir`
+    -   Default: `/<PATH>`
+    -   Comment: Directory where the saved outputs will be stored.
+-   `--cacheDir`
+    -   Default: `/projects/omics_share/meta/containers`
+    -   Comment: Directory containing cached Singularity containers.
+-   `-w`
+    -   Default: `/<PATH>`
+    -   Comment: Directory for all intermediary files and Nextflow processes. This can become large; use a location with ample storage (e.g., `/flashscratch`).
+-   `--csv_input`
+    -   Default: `null`
+    -   Comment: CSV manifest file with header: `sampleID,fastq_1`.
+-   `--merge_inds`
+    -   Default: `false`
+    -   Comment: Merge BAMs to the `ind` level prior to calling (e.g., `Ind_42` from multiple samples).
+-   `--data_type`
+    -   Default: `'pacbio'`
+    -   Comment: This should not be changed. This is provided for eventual expansion to ONT data. 
 -   `--pbmode`
     -   Default: `CCS`
-    -   Comment: CCS or CLR
+    -   Comment: PacBio mode. Options: `CCS` or `CLR`.
+-   `--run_gvcf`
+    -   Default: `false`
+    -   Comment: If `true`, GVCF output will be generated.
+-   `--gen_org`
+    -   Default: `mouse`
+    -   Comment: Genome organism. Options: `mouse`, `human`, `other`.
+-   `--genome_build`
+    -   Default: `'GRCm38'`
+    -   Comment: Mouse-specific. Options: `GRCm38`, `GRCm39`. For human, defaults to `GRCh38`.
+-   `--ref_fa`
+    -   Mouse: `/projects/omics_share/mouse/GRCm38/genome/sequence/ensembl/v102/Mus_musculus.GRCm38.dna.toplevel.fa`
+    -   Human: `/projects/omics_share/human/GRCh38/genome/sequence/gatk/Homo_sapiens_assembly38.fasta`
+    -   Comment: Reference FASTA for alignment and downstream analysis.
+-   `--chrom_contigs`
+    -   Mouse: `/projects/omics_share/mouse/GRCm38/genome/sequence/ensembl/v102/Mus_musculus.GRCm38.dna.toplevel.primaryChr.contig_list`
+    -   Human: `/projects/omics_share/human/GRCh38/genome/sequence/gatk/Homo_sapiens_assembly38.primaryChr.contig_list`
+    -   Comment: List of chromosomes/contigs in the reference. Used for chromosome-scattered variant calling.
+-   `--quality_phred`
+    -   Default: `15`
+    -   Comment: Minimum base quality (Phred score) required. Default: Q15.
+-   `--unqualified_perc`
+    -   Default: `40`
+    -   Comment: Maximum percent of unqualified bases allowed (0–100). Default: 40%.
+-   `--deepvariant`
+    -   Default: `true`
+    -   Comment: Workflow currently only supports DeepVariant. Must be `true`.
+-   `--deepvariant_model_type`
+    -   Default: `PACBIO`
+    -   Comment: DeepVariant model type parameter. Currently only PACBIO is supported. This is provided for eventual expansion to ONT data.
+-   `--minimap2_index`
+    -   Default: `/<PATH>`
+    -   Comment: Minimap2 index for reference genome.
+-   `--dbSNP`
+    -   Mouse: `/projects/omics_share/mouse/GRCm38/genome/annotation/snps_indels/GCA_000001635.6_current_ids.vcf.gz`
+    -   Human: `/projects/omics_share/human/GRCh38/genome/annotation/snps_indels/dbsnp_151.vcf.gz`
+    -   Comment: dbSNP database for known SNP annotation.
+-   `--dbSNP_index`
+    -   Default: `/<PATH>`
+    -   Comment: Index file for dbSNP VCF.
+-   `--gen_ver`
+    -   Mouse: `GRCm38.99`
+    -   Human: `hg38`
+    -   Comment: snpEff genome version.
+-   `--snpEff_config`
+    -   Mouse: `/projects/omics_share/mouse/GRCm38/genome/indices/snpEff_5_1/snpEff.config`
+    -   Human: `/projects/omics_share/human/GRCh38/genome/indices/snpEff_5_1/snpEff.config`
+    -   Comment: snpEff configuration file.
+-   `--gold_std_indels`
+    -   Default: `/projects/omics_share/human/GRCh38/genome/annotation/snps_indels/Mills_and_1000G_gold_standard.indels.hg38.vcf.gz`
+    -   Comment: Human only. Used in GATK BaseRecalibrator.
+-   `--phase1_1000G`
+    -   Default: `/projects/omics_share/human/GRCh38/genome/annotation/snps_indels/1000G_phase1.snps.high_confidence.hg38.vcf.gz`
+    -   Comment: Human only. Used in GATK BaseRecalibrator.
+-   `--dbNSFP`
+    -   Default: `/projects/omics_share/human/GRCh38/genome/annotation/function/dbNSFP4.2a.gatk_formatted.txt.gz`
+    -   Comment: Human only. Used in variant annotation.
+-   `--cosmic`
+    -   Default: `/projects/omics_share/human/GRCh38/genome/annotation/function/COSMICv95_Coding_Noncoding.gatk_formatted.vcf`
+    -   Comment: Human only. Used in variant annotation.
+-   `--tandem_repeats`
+    -   Default: `/<PATH>`
+    -   Comment: BED file of centromere/telomere coordinates to exclude from alignment.
+-   `--pbsv_tandem`
+    -   Default: `null`
+    -   Comment: Optional tandem repeat annotation BED file for PBSV SV calling.
 -   `--min_sv_length`
-    -   Default: `200`
-    -   Comment: Minimum length of SVs to report.
+    -   Default: `<INT>`
+    -   Comment: Minimum SV length to report.
 -   `--sv_slop`
-    -   Default: `1000`
-    -   Comment: Number of bases to extend SV breakpoints to merge.
+    -   Default: `<INT>`
+    -   Comment: Number of bases to extend SV breakpoints for merging.
 -   `--sizemargin`
     -   Default: `0.8`
-    -   Comment: Error margin in allowable size to prevent matching of SVs of different sizes.
+    -   Comment: Error margin for SV size matching.
+-   `--known_del`
+    -   Default: `/<PATH>`
+    -   Comment: BED file of known deletions for SV annotation.
+-   `--known_ins`
+    -   Default: `/<PATH>`
+    -   Comment: BED file of known insertions for SV annotation.
+-   `--known_inv`
+    -   Default: `/<PATH>`
+    -   Comment: BED file of known inversions for SV annotation.
 -   `--exclude_regions`
     -   Default: `/<PATH>`
     -   Comment: BED file of regions to exclude from SV calling.
 -   `--ensemblUniqueBed`
     -   Default: `/<PATH>`
-    -   Comment: BED file of unique Ensembl genes for annotation.
+    -   Comment: BED file of unique Ensembl genes for SV annotation.
 -   `--gap`
     -   Default: `/<PATH>`
-    -   Comment: Gap annotation file for SV annotation.
-
-### Additional Mouse-Specific Parameters
-
--   `--known_del`
-    -   Default: `/<PATH>`
-    -   Comment: BED file of known deletions for annotation.
--   `--known_ins`
-    -   Default: `/<PATH>`
-    -   Comment: BED file of known insertions for annotation.
--   `--known_inv`
-    -   Default: `/<PATH>`
-    -   Comment: BED file of known inversions for annotation.
-
-### Additional Human-Specific Parameters
-
--   `--dgv`
-    -   Default: `/<PATH>`
-    -   Comment: Database of Genomic Variants annotation file for SV annotation.
--   `--thousandG`
-    -   Default: `/<PATH>`
-    -   Comment: 1000 Genomes SV annotation file.
--   `--cosmicUniqueBed`
-    -   Default: `/<PATH>`
-    -   Comment: COSMIC unique intervals for SV annotation.
+    -   Comment: BED file with gap genomic regions for SV annotation.
 -   `--dgvBedpe`
     -   Default: `/<PATH>`
-    -   Comment: DGV BEDPE file for SV annotation.
+    -   Comment: Database of Genomic Variants BEDPE file for SV annotation.
 -   `--thousandGVcf`
     -   Default: `/<PATH>`
     -   Comment: 1000 Genomes SV VCF for SV annotation.
@@ -187,10 +255,9 @@ classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
     -   Default: `/<PATH>`
     -   Comment: COSMIC SV BEDPE for SV annotation.
 
-## Pipeline Default Outputs
 
 | Naming Convention                                         | Description                                                                                                       |
-|----------------------------------|--------------------------------------|
+| ----------------------------------                        | --------------------------------------                                                                            |
 | `wgs_long_read_report_*.html`                             | Nextflow autogenerated report                                                                                     |
 | `multiqc`                                                 | MultiQC report summarizing quality metrics across samples in the analysis run.                                    |
 | `*/bam/*.bam`                                             | Final BAM alignment file                                                                                          |
