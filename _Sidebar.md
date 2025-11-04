@@ -51,6 +51,7 @@
 * [WGS SV and CNV from BAM `wgs_sv_bam`](MMRSVD-Germline-SV-Pipeline-ReadMe)  
 * [MMRSVD Germline SV `germline_sv`](MMRSVD-Germline-SV-Pipeline-ReadMe)  
 * [CNV Array `cnv_array`](CNV-Array-Pipeline-ReadMe)  
+* [SMRNA Sequencing `smrnaseq`](SMRNA-Pipeline-ReadMe)  
 
 </details>
 
