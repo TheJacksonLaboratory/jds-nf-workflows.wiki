@@ -1,6 +1,8 @@
-# small-RNA Sequencing (smRNA-Seq) Documentation
+# Small-RNA Sequencing (smRNA-Seq) Documentation
 
-## small-RNA Pipeline (--workflow smrnaseq)
+Note: This workflow was adapted from: nf-core/smrnaseq 2.2.4 and 2.4.0 workflows
+
+## Small-RNA Pipeline (`--workflow smrnaseq`)
 
     •	Step 1: CSV sample file check  
     •	Step 2: FastQC raw reads 
@@ -26,23 +28,23 @@
 
 flowchart TD
     A[Samplesheet Check] -->|Get fastq raw| B(Fastp)
-    A --> |raw fastq| Z(FastQC Raw)
-    B --> |trimmed fastq| Y(FastQC Trim)
-    B --> |trimmed fastq| C(Mirtrace QC)
-    B --> |trimmed fastq| D(Map tRNA)
+    A --> |Raw fastq| Z(FastQC Raw)
+    B --> |Trimmed fastq| Y(FastQC Trim)
+    B --> |Trimmed fastq| C(Mirtrace QC)
+    B --> |Trimmed fastq| D(Map tRNA)
     D --> |tRNA filtered fastq| E(Map cDNA)
     E --> |cDNA filtered fastq| F(Map ncRNA)
     F --> |ncRNA filtered fastq| G(Map Mature)
     F --> |ncRNA filtered fastq| X(Seqcluster Collapse)
     F --> |ncRNA filtered fastq| V(Mirdeep Mapper)
-    X --> |seqcluster fastq| W(Map Hairpin)
-    G --> |mature unmapped fastq| H(Map Hairpin)
-    H --> |mature hairpin unmapped fastq| I(Map Genome)
-    G --> |bam.idxstats | K(EdgeR)
-    H --> |bam.idxstats | K(EdgeR)
-    W --> |seqcluster.bam | L(Mirtop Quant)
-    L --> |mirtop.tsv | M(Table Merge)
-    V --> |collapsed.fa, refdb.arf | N(Mirdeep2 Run)
+    X --> |Seqcluster fastq| W(Map Hairpin)
+    G --> |Mature unmapped fastq| H(Map Hairpin)
+    H --> |Mature hairpin unmapped fastq| I(Map Genome)
+    G --> |BAM.idxstats | K(EdgeR)
+    H --> |BAM.idxstats | K(EdgeR)
+    W --> |Seqcluster.BAM | L(Mirtop Quant)
+    L --> |Mirtop.tsv | M(Table Merge)
+    V --> |Collapsed.fa, Refdb.arf | N(Mirdeep2 Run)
     Z --> O(MultiQC)
     Y --> O(MultiQC)
     G --> O(MultiQC)
@@ -54,7 +56,7 @@ flowchart TD
 ## Parameters for smRNA-Seq Pipeline  
 
 * `--pubdir`                
-	* Default: `/<PATH> `                                                                         
+	* Default: `/<PATH>`                                                                         
 	* Comment: The directory that the saved outputs will be stored.
 
 * `--organize_by`           
@@ -69,11 +71,9 @@ flowchart TD
 	* Default: `/<PATH>`                                                                          
 	* Comment: The directory that all intermediary files and nextflow processes utilize. This directory can become quite large. This should be a location on /fastscratch or other directory with ample storage.
 
-
 * `--input`
         * Default: null
         * Comment: Provide a CSV manifest file with the header: "sample,fastq_1,fastq_2". See below for an example file. Fastq_2 is optional and used only in PE data. Fastq files can either be absolute paths to local files, or URLs to remote files. 
-
 
 * `--extension`             
 	* Default: `.fastq.gz`                                                                        
@@ -94,7 +94,6 @@ flowchart TD
 * `--genome_build`          
 	* Default: `GRCm38`                                                                           
 	* Comment: Mouse specific. Options: GRCm38 or GRCm39. If gen_org == human, build defaults to GRCh38.
-
 
 * `--ref_fa`                
 	* Default: `'/projects/omics_share/mouse/GRCm38/genome/indices/ensembl/v102/bowtie/genome.fa'`                       
@@ -123,7 +122,6 @@ flowchart TD
 * `--formatted_hairpin`              
 	* Default: `'/projects/omics_share/mouse/GRCm38/supporting_files/smrnaseq/hairpin/hairpin.fa_igenome.fa_idx.fa'`       
 	* Comment: The full path for formatted hairpin file
-
 
 * `--bowtie2_index_trna`              
 	* Default: `'/projects/omics_share/mouse/GRCm38/supporting_files/smrnaseq/contamination/trna/bowtie2/mm10-tRNAs'`       
@@ -223,82 +221,74 @@ Each row represents a fastq file (single-end).
 
 **NOTE:** `*` Represents a wild card that is a placeholder for values that will be filled by input file names and/or parameters when the pipeline is run.  
 
-
 ### `samtools`
 
-| Naming Convention                              | Description                                                                                                                      |
-| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `SAMPLEID*.bam.flagstat` | Counts on the number of alignments for each FLAG type |
-| `SAMPLEID*.bam.idxstats` | Reports on alignment summary statistics |
-| `SAMPLEID*.bam.stats` | Comprehensive statistics from alignment file |
-
+| Naming Convention                | Description                                         |
+| -------------------------------- | --------------------------------------------------- |
+| `SAMPLEID*.bam.flagstat`         | Counts of alignments for each FLAG type             |
+| `SAMPLEID*.bam.idxstats`         | Alignment summary statistics                        |
+| `SAMPLEID*.bam.stats`            | Comprehensive statistics from alignment file         |
 
 ### `edger`
 
 | Naming Convention                              | Description                                                                                                                      |
 | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `[mature/hairpin]_normalized_CPM.txt` | TMM normalized counts of reads aligned to mature miRNAs/miRNA precursors |
-| `[mature/hairpin]_logtpm.[csv/txt]` | Dendrograms of distance among samples based on the expression profile of mature miRNAs/miRNA precursors |
-| `[mature/hairpin]_counts.csv` | The number of sequencing reads that mapped to mature/hairpin |
-| `[mature/hairpin]_unmapped_read_counts.txt` | The number of sequencing reads that unmapped to mature/hairpin |
-
+| `[mature/hairpin]_normalized_CPM.txt`          | TMM normalized counts of reads aligned to mature miRNAs/miRNA precursors                                                         |
+| `[mature/hairpin]_logtpm.[csv/txt]`            | Dendrograms of distance among samples based on the expression profile of mature miRNAs/miRNA precursors                          |
+| `[mature/hairpin]_counts.csv`                  | The number of sequencing reads that mapped to mature/hairpin                                                                     |
+| `[mature/hairpin]_unmapped_read_counts.txt`    | The number of sequencing reads that did not map to mature/hairpin                                                                |
 
 ### `mirtop`
 
-| Naming Convention                              | Description                                                                                                                      |
-| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `mirtop.gff` | mirgff3 file |
-| `mirtop.tsv` | A tabular version of the previous file for easy integration with downstream analysis. |
-| `mirtop_rawData.tsv` | File compatible with isomiRs Bioconductor package to perform isomiRs analysis. |
-| `stats/mirtop_stats.txt` | Tabular file with miRNA counts after summarizing unique isomiRs for each miRNA |
-
+| Naming Convention                | Description                                                                                                         |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `mirtop.gff`                     | mirGFF3 file containing miRNA annotations                                                                           |
+| `mirtop.tsv`                     | Tabular version of the GFF3 file for easy integration with downstream analysis                                      |
+| `mirtop_rawData.tsv`             | File compatible with the isomiRs Bioconductor package for isomiR analysis                                           |
+| `stats/mirtop_stats.txt`         | Tabular file with miRNA counts after summarizing unique isomiRs for each miRNA                                      |
 
 ### `mirtrace`
 
-| Naming Convention                              | Description                                                                                                                      |
-| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `mirtrace-report.html` | An interactive HTML report summarizing all output statistics from miRTrace |
-| `mirtrace-results.json` | A JSON file with all output statistics from miRTrace |
-| `mirtrace-stats-*.tsv` | Tab-separated statistics files |
-| `qc_passed_reads.all.collapsed` | FASTA file per sample with sequence reads that passed QC in miRTrace |
-| `qc_passed_reads.rnatype_unknown.collapsed` | FASTA file per sample with unknown reads in the RNA type analysis |
+| Naming Convention                | Description                                                                                                         |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `mirtrace-report.html`           | Interactive HTML report summarizing all output statistics from miRTrace                                             |
+| `mirtrace-results.json`          | JSON file with all output statistics from miRTrace                                                                  |
+| `mirtrace-stats-*.tsv`           | Tab-separated statistics files                                                                                      |
+| `qc_passed_reads.all.collapsed`  | FASTA file per sample with sequence reads that passed QC in miRTrace                                                |
+| `qc_passed_reads.rnatype_unknown.collapsed` | FASTA file per sample with unknown reads in the RNA type analysis                                     |
 
 
 ## Cross sample fastq quality results are found in:
 
-
 ### `fastqc`
 
-
-| Naming Convention                              | Description                                                                                                                      |
-| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `SAMPLEID*fastqc.html` | HTML FastQC report from raw fastq |
-| `SAMPLEID*fastqc.zip` | FastqQC files in zip format from raw fastq |
-| `SAMPLEID*fastp_fastqc.html` | HTML FastQC report from trimmed fastq |
-| `SAMPLEID*fastp_fastqc.zip` | FastqQC files in zip format from trimmed fastq |
-
+| Naming Convention                | Description                                         |
+| -------------------------------- | --------------------------------------------------- |
+| `SAMPLEID*fastqc.html`           | HTML FastQC report from raw FASTQ                   |
+| `SAMPLEID*fastqc.zip`            | FastQC files in ZIP format from raw FASTQ           |
+| `SAMPLEID*fastp_fastqc.html`     | HTML FastQC report from trimmed FASTQ               |
+| `SAMPLEID*fastp_fastqc.zip`      | FastQC files in ZIP format from trimmed FASTQ       |
 
 ### `multiqc`
 
-| Naming Convention                              | Description                                                                                                                      |
-| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `multiqc_report.html` | A single HTML report summarising all samples in your project. Most of the pipeline QC results are visualised in the report. |
-
-
+| Naming Convention         | Description                                                                                                         |
+|-------------------------- |---------------------------------------------------------------------------------------------------------------------|
+| `multiqc_report.html`     | A single HTML report summarizing all samples in your project. Most of the pipeline QC results are visualized here.  |
 
 ## Individual sample results: 
 
+### `mirdeep2` and `stats`
 
-| Naming Convention                              | Description                                                                                                                      |
-| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `SAMPLEID/mirdeep/*_reads_vs_refdb.arf` | Deep sequencing reads mapped to a reference genome in miRDeep2 ARF format |
-| `SAMPLEID/mirdeep/*_collapsed.fa` | A FASTA file with processed reads |
-| `SAMPLEID/mirdeep2/result_*_collapsed.bed` | File with the known and novel miRNAs in bed format |
-| `SAMPLEID/mirdeep2/result_*_collapsed.csv` | File with an overview of all detected miRNAs (known and novel) in csv format |
-| `SAMPLEID/mirdeep2/result_*_collapsed.html` | A HTML report with an overview of all detected miRNAs (known and novel) in html format |
-| `SAMPLEID/stats/*fastp.{log, json, html}` | FastP trimming metrics |
-| `SAMPLEID/stats/*_bowtie.log` | Alignment summary statistics on tRNA, cDNA, ncRNA |
-| `SAMPLEID/stats/filtered.*.stats` | Filtered read count statistics on tRNA, cDNA, ncRNA |
+| Naming Convention                                   | Description                                                                                       |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `SAMPLEID/mirdeep/*_reads_vs_refdb.arf`             | Deep sequencing reads mapped to a reference genome in miRDeep2 ARF format                         |
+| `SAMPLEID/mirdeep/*_collapsed.fa`                   | FASTA file with processed reads                                                                   |
+| `SAMPLEID/mirdeep2/result_*_collapsed.bed`          | File with the known and novel miRNAs in BED format                                                |
+| `SAMPLEID/mirdeep2/result_*_collapsed.csv`          | Overview of all detected miRNAs (known and novel) in CSV format                                   |
+| `SAMPLEID/mirdeep2/result_*_collapsed.html`         | HTML report with an overview of all detected miRNAs (known and novel)                             |
+| `SAMPLEID/stats/*fastp.{log,json,html}`             | Fastp trimming metrics (log, JSON, and HTML formats)                                              |
+| `SAMPLEID/stats/*_bowtie.log`                       | Alignment summary statistics for tRNA, cDNA, and ncRNA                                            |
+| `SAMPLEID/stats/filtered.*.stats`                   | Filtered read count statistics for tRNA, cDNA, and ncRNA                                          |
 
 
 ## Additional result output: 

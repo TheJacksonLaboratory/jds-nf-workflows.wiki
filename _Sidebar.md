@@ -21,6 +21,7 @@
 
 * [RNA Sequencing `rnaseq`](RNA-Pipeline-ReadMe)  
 * [Generate RNAseq Index `generate_rnaseq_index`](Generate-RNASeq-Index-Pipeline-ReadMe)  
+* [Small-RNA Sequencing `smrnaseq`](SMRNA-Pipeline-ReadMe)  
 * [RNA Fusion `rna_fusion`](RNA-Fusion-Pipeline-ReadMe)  
 
 </details>
