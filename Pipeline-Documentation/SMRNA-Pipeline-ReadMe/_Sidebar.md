@@ -7,7 +7,7 @@
 <h2><a href="https://github.com/TheJacksonLaboratory/jds-nf-pipelines/wiki/Pipeline-Documentation">Pipeline Documentation</a></h2>
 
 * [SMRNA Sequencing](SMRNA-Pipeline-ReadMe)  
-    * [Overview](SMRNA-Pipeline-ReadMe#smrna-seq-pipeline---workflow-smrnaseq) 
+    * [Overview](SMRNA-Pipeline-ReadMe#small-rna-pipeline---workflow-smrnaseq) 
     * [Parameters](SMRNA-Pipeline-ReadMe#parameters-for-smrna-seq-pipeline) 
     * [Default Outputs](SMRNA-Pipeline-ReadMe#pipeline-default-outputs) 
 
