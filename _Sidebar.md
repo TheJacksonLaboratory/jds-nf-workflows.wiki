@@ -57,7 +57,7 @@
 
 
 <details open>
-<summary>Specilized Sequencing Methods</summary>
+<summary>Specialized Sequencing Methods</summary>
 
 * [Genetic Ancestry `ancestry`](Ancestry-Pipeline-ReadMe)  
 * [Mitochondria Variant Calling `mitochondria_variant_calling`](Mitochondria-Variant-Calling-Pipeline-ReadMe)  

@@ -4,32 +4,53 @@ Each pipeline functions based on a standardized framework, which was inspired by
 
 Currently Supported Workflows: 
 
-<details open><summary>NGS-Ops Pipelines:</summary>
+<summary>Amplicon Sequencing</summary>
 
-1. [Amplicon Sequencing - xGen Sample Identification: `amplicon`](Fingerprint-Amplicon-Pipeline-ReadMe)  
-1. [Amplicon Sequencing - General PCR / Target Panel](Generic-Amplicon-Pipeline-ReadMe)  
-1. [ATAC Sequencing: `atac`](ATAC-Pipeline-ReadMe)  
-1. [ChIP Sequencing: `chipseq`](ChIP-Pipeline-ReadMe)  
-1. [RNA sequencing: `rnaseq`](RNA-Pipeline-ReadMe)  
-1. [RNA Fusion: `rna_fusion`](RNA-Fusion-Pipeline-ReadMe)  
-1. [RRBS: `rrbs`](RRBS-Pipeline-ReadMe)  
-1. [Whole Exome Sequencing: `wes`](WES-Pipeline-ReadMe)  
-1. [PDX Whole Exome Sequencing: `pdx_wes`](PDX-WES-Pipeline-ReadMe)  
-1. [Whole Genome Sequencing: `wgs`](WGS-Pipeline-ReadMe)  
-1. [Paired Tumor Analysis: `pta`](PTA-Pipeline-ReadMe)
-1. [MMRSVD Germline SV: `germline_sv`](MMRSVD-GERMLINE-SV-Pipeline-ReadMe)  
+* [xGen Sample Identification `amplicon`](Fingerprint-Amplicon-Pipeline-ReadMe)  
+* [Generic PCR/Target `amplicon_generic`](Generic-Amplicon-Pipeline-ReadMe)  
 
-</details>
+<summary>RNA Sequencing</summary>
 
-<details open><summary>Genetic Diversity Analysis Suite:</summary>
+* [RNA Sequencing `rnaseq`](RNA-Pipeline-ReadMe)  
+* [Generate RNAseq Index `generate_rnaseq_index`](Generate-RNASeq-Index-Pipeline-ReadMe)  
+* [Small-RNA Sequencing `smrnaseq`](SMRNA-Pipeline-ReadMe)  
+* [RNA Fusion `rna_fusion`](RNA-Fusion-Pipeline-ReadMe)  
 
-1. [EMASE: `emase`](EMASE-Pipeline-ReadMe)  
-1. [GBRS: `gbrs`](GBRS-Pipeline-ReadMe)  
-1. [Generate Pseudoreference: `generate_pseudoreference`](Generate-Pseudoreference-Pipeline-ReadMe)  
-1. [Prepare EMASE Inputs: `prepare_emase`](Prepare-EMASE-Pipeline-ReadMe)  
-1. [Prepare DO GBRS Inputs: `prep_do_gbrs_inputs`](Prepare-DO-GBRS-Input-Pipeline-ReadMe)  
+<summary>Whole Exome Sequencing</summary>
 
-</details>
+* [Whole Exome Sequencing `wes`](WES-Pipeline-ReadMe)  
+* [Somatic Whole Exome Sequencing `somatic_wes`](Somatic-WES-Pipeline-ReadMe)  
+* [Somatic Paired Tumor Whole Exome Sequencing `somatic_wes_pta`](Somatic-WES-PTA-Pipeline-ReadMe)  
+
+<summary>Whole Genome Sequencing</summary>
+
+* [Whole Genome Sequencing `wgs`](WGS-Pipeline-ReadMe)  
+* [Whole Genome Long-Read Sequencing `wgs_long_read`](WGS-Long-Read-Pipeline-ReadMe)
+* [Joint GVCF Calling `joint_gvcf_calling`](Joint-GVCF-Calling-Pipeline-ReadMe)  
+* [Paired Tumor Analysis `pta`](PTA-Pipeline-ReadMe)  
+
+<summary>Structural Variant and Copy Number Analysis</summary>
+
+* [WGS SV and CNV from BAM `wgs_sv_bam`](MMRSVD-Germline-SV-Pipeline-ReadMe)  
+* [MMRSVD Germline SV `germline_sv`](MMRSVD-Germline-SV-Pipeline-ReadMe)  
+* [CNV Array `cnv_array`](CNV-Array-Pipeline-ReadMe)  
+
+<summary>Specialized Sequencing Methods</summary>
+
+* [Genetic Ancestry `ancestry`](Ancestry-Pipeline-ReadMe)  
+* [Mitochondria Variant Calling `mitochondria_variant_calling`](Mitochondria-Variant-Calling-Pipeline-ReadMe)  
+* [ATAC Sequencing `atac`](ATAC-Pipeline-ReadMe)  
+* [ChIP Sequencing `chipseq`](ChIP-Pipeline-ReadMe)  
+* [RRBS `rrbs`](RRBS-Pipeline-ReadMe)  
+
+<summary>Genetic Diversity Analysis Suite</summary>
+
+* [EMASE: `emase`](EMASE-Pipeline-ReadMe)  
+* [GBRS: `gbrs`](GBRS-Pipeline-ReadMe)  
+* [Generate Pseudoreference: `generate_pseudoreference`](Generate-Pseudoreference-Pipeline-ReadMe)  
+* [Prepare EMASE Inputs: `prepare_emase`](Prepare-EMASE-Pipeline-ReadMe)  
+* [Prepare DO GBRS Inputs: `prep_do_gbrs_inputs`](Prepare-DO-GBRS-Input-Pipeline-ReadMe)  
+
 
 # Quick Start for JAX Users
 
