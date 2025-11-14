@@ -21,4 +21,4 @@ JAX users are required to have access to the Sumner2 cluster, and to have Nextfl
 
 ## Note for Users External to JAX
 
-Reference data is provided internally to JAX users via the internal HPC environment. For users external to JAX, reference data used by the workflows is available in a Google Cloud bucket, and transfers of data can be made upon [request](ngsOps@jax.org). The `--reference_cache` parameter can be used to point workflows at your local reference cache location. Support for additional HPC environments beyond SLURM is also by request. 
+Reference data is provided internally to JAX users via the internal HPC environment. For users external to JAX, reference data used by the workflows is available via Globus transfer on [request](ngsOps@jax.org). The `--reference_cache` parameter can be used to point workflows at your local reference cache location. Support for additional HPC environments beyond SLURM is also by request. 

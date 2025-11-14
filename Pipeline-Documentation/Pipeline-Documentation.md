@@ -145,8 +145,7 @@ nextflow run TheJacksonLaboratory/jds-nf-workflows -r v0.6.5 --workflow rnaseq -
 
 
 # Users External to JAX
-
-For users external to JAX, reference data used by the workflows is available in a Google Cloud bucket, and transfers of data can be made upon [request](ngsOps@jax.org). The `--reference_cache` parameter can be used to point workflows at your local reference cache location. Support for additional HPC environments beyond SLURM is also by request. 
+For users external to JAX, reference data used by the workflows is available via Globus transfer on [request](ngsOps@jax.org). The `--reference_cache` parameter can be used to point workflows at your local reference cache location. Support for additional HPC environments beyond SLURM is also by request. 
 
 # Global Pipeline Configs (`nextflow.config`)
 
