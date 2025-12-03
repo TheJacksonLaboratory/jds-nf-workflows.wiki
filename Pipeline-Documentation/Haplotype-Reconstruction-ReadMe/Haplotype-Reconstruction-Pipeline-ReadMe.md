@@ -14,12 +14,80 @@ If `--rerun = FALSE`
     •	Step 7: Update Haplotype Reconstructions and Kinship Matrix
 
 
-### Flowchart
+## Haplotype Reconstruction Flowchart
 
 ```mermaid
 flowchart TD
+    p1((Project ID))
+    p2((Cross Type))
+    p3((FinalReport Files))
+    p4((Covar File))    
+    p5((Updated Covar File))
+    
+    o1((Cross File))
+    o2((Genotype Probabilities))
+    o3((Allele Probabilities))
+    o4((Viterbi File))
+    o5((Kinship File))
+    o6((Bad Marker File))
+    o7((Finalized Cross File))
+    o8((Finalized Genotype Probabilities))
+    o9((Finalized Allele Probabilities))
+    o10((Finalized Viterbi File))
+    o11((Finalized Kinship File))
+    o12((Physical Map))
+    o13((Genetic Map))
+
+    p14[GS_TO_QTL2]
+    p15[WRITE_CROSS]
+    p16[GENOPROBS]
+    p17[CONCAT_GENOPROBS]
+    p18[CONCAT_INTENSITIES]
+    p19[QC_REPORT]
+    p20[UPDATE FILES]
+
+    p1 --> p14
+    p2 --> p14
+    p3 --> p14
+    p4 --> p14
+
+    subgraph Sample Quality Control [  ]
+    
+    p14 --> p15
+    p18 --> p19
+    p15 --> p16
+    p16 --> p17
+    p17 --> p19
+    p14 --> p18
+    
+    end
 
     
+    p19 --> o1
+    p19 --> o2
+    p19 --> o3
+    p19 --> o4
+    p19 --> o5
+    p19 --> o6
+
+    p1 --> p20
+    p2 --> p20
+    p5 --> p20
+    o1 --> p20
+    o2 --> p20
+    o3 --> p20
+    o4 --> p20
+    o5 --> p20
+    o6 --> p20
+
+
+    p20 --> o7
+    p20 --> o8
+    p20 --> o9
+    p20 --> o10
+    p20 --> o11
+    p20 --> o12
+    p20 --> o13    
 
 classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
 ```
@@ -84,13 +152,22 @@ The required input header for the first input type is: `finalreport_file,project
 | `{pubdir}/projects/${project_id}/results/${project_id}_updated_kinship.rds` | Quality-controlled kinship matrix (R/qtl2 format) (--rerun = FALSE) |
 | `{pubdir}/projects/${project_id}/results/${project_id}_updated_maxmarg.rds` | Quality-controlled viterbi object (R/qtl2 format) (--rerun = FALSE) |
 
-#### An example csv file:
+#### An example csv file for initial sample quality control:
 ```
 finalreport_file,project_id,covar_file,cross_type
 /path/to/FinalReport1.zip,my_project_id_1,/path/to/covar_file.csv,do
 /path/to/FinalReport2.zip,my_project_id_1,/path/to/covar_file.csv,do
 /path/to/FinalReport3.zip,my_project_id_2,/path/to/covar_file.csv,do
 ```
+
+#### An example csv file for final haplotype reconstruction:
+```
+project_id,cross_file,genoprobs_file,alleleprobs_file,viterbi_file,kinship_file,marker_file,covar_file,cross_type
+my_project_id_1,/path/to/cross.rds,/path/to/genoprobs.rds,/path/to/alleleprobs.rds,/path/to/maxmarg.rds,/path/to/kinship.rds,/path/to/bad_markers.rds,/path/to/appended_covar.csv,do
+my_project_id_2,/path/to/cross.rds,/path/to/genoprobs.rds,/path/to/alleleprobs.rds,/path/to/maxmarg.rds,/path/to/kinship.rds,/path/to/bad_markers.rds,/path/to/appended_covar.csv,do
+my_project_id_3,/path/to/cross.rds,/path/to/genoprobs.rds,/path/to/alleleprobs.rds,/path/to/maxmarg.rds,/path/to/kinship.rds,/path/to/bad_markers.rds,/path/to/appended_covar.csv,do
+```
+
 
 #### Top of an example covar_file for a DO experiment:
 
