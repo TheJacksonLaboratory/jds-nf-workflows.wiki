@@ -6,7 +6,7 @@
 
 <h2><a href="https://github.com/TheJacksonLaboratory/cs-nf-pipelines/wiki/Pipeline-Documentation">Pipeline Documentation</a></h2>
 
-* [Whole Genome Sequencing](QTL-Mapping-Pipeline-ReadMe)  
+* [QTL Mapping](QTL-Mapping-Pipeline-ReadMe)  
     * [Overview](QTL-Mapping-Pipeline-ReadMe#qtl-mapping-pipeline---workflow-qtl_mapping) 
     * [Parameters](QTL-Mapping-Pipeline-ReadMe#parameters-for-qtl-mapping-pipeline) 
     * [Default Outputs](QTL-Mapping-Pipeline-ReadMe#pipeline-outputs) 

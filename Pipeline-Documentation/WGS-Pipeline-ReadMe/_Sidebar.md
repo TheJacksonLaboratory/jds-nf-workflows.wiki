@@ -7,9 +7,9 @@
 <h2><a href="https://github.com/TheJacksonLaboratory/cs-nf-pipelines/wiki/Pipeline-Documentation">Pipeline Documentation</a></h2>
 
 * [Whole Genome Sequencing](WGS-Pipeline-ReadMe)  
-    * [Overview](WGS-Pipeline-ReadMe#whole-genome-sequencing-pipeline---workflow-wgss) 
+    * [Overview](WGS-Pipeline-ReadMe#whole-genome-sequencing-pipeline---workflow-wgs) 
     * [Parameters](WGS-Pipeline-ReadMe#parameters-for-wgs-pipeline) 
-    * [Default Outputs](WGS-Pipeline-ReadMe#pipeline-default-outputs) 
+    * [Default Outputs](WGS-Pipeline-ReadMe#pipeline-default-outputs)
 
 * [Global Pipeline Configurations](Pipeline-Documentation#global-pipeline-configs-nextflowconfig)
 
