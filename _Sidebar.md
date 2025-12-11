@@ -21,6 +21,7 @@
 
 * [RNA Sequencing `rnaseq`](RNA-Pipeline-ReadMe)  
 * [Generate RNAseq Index `generate_rnaseq_index`](Generate-RNASeq-Index-Pipeline-ReadMe)  
+* [Small-RNA Sequencing `smrnaseq`](SMRNA-Pipeline-ReadMe)  
 * [RNA Fusion `rna_fusion`](RNA-Fusion-Pipeline-ReadMe)  
 
 </details>
@@ -56,7 +57,7 @@
 
 
 <details open>
-<summary>Specilized Sequencing Methods</summary>
+<summary>Specialized Sequencing Methods</summary>
 
 * [Genetic Ancestry `ancestry`](Ancestry-Pipeline-ReadMe)  
 * [Mitochondria Variant Calling `mitochondria_variant_calling`](Mitochondria-Variant-Calling-Pipeline-ReadMe)  
