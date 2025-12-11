@@ -27,7 +27,9 @@ Currently Supported Workflows:
 1. [GBRS: `gbrs`](GBRS-Pipeline-ReadMe)  
 1. [Generate Pseudoreference: `generate_pseudoreference`](Generate-Pseudoreference-Pipeline-ReadMe)  
 1. [Prepare EMASE Inputs: `prepare_emase`](Prepare-EMASE-Pipeline-ReadMe)  
-1. [Prepare DO GBRS Inputs: `prep_do_gbrs_inputs`](Prepare-DO-GBRS-Input-Pipeline-ReadMe)  
+1. [Prepare DO GBRS Inputs: `prep_do_gbrs_inputs`](Prepare-DO-GBRS-Input-Pipeline-ReadMe)
+1. [Haplotype Reconstruction: `haplotype_reconstruction`](Haplotype-Reconstruction-Pipeline-ReadMe.md)
+1. [QTL Mapping: `qtl_mapping`](QTL-Mapping-Pipeline-ReadMe.md)
 
 </details>
 
