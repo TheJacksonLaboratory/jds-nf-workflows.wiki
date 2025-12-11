@@ -1,6 +1,6 @@
 # Haplotype Reconstruction Pipeline Documentation
 
-## Haplotype Reconstruction Pipeline (--workflow qtl_mapping)
+## Haplotype Reconstruction Pipeline (--workflow haplotype_reconstruction)
 
     •	Step 1: Convert Array Intensities to Genotypes
     •	Step 2: Concatenate Array Intensities
@@ -92,7 +92,7 @@ flowchart TD
 classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
 ```
 
-### Parameters for QTL Mapping Pipeline
+### Parameters for Haplotype Reconstruction
 
 * `--csv`  
     * Default: `null`  

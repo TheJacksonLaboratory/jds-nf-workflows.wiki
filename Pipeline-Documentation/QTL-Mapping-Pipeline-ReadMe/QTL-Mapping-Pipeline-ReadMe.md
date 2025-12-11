@@ -72,7 +72,7 @@ The required input header is: `project_id,map_file,genoprobs_file,alleleprobs_fi
 * The `covar_info_file` column contains the path to transformation and covariate specifications for each phenotype. See formatting details below.
 
 
-### Pipeline Outputs (UPDATE)
+### Pipeline Outputs
 
 | Naming Convention                | Description                                                                    |
 | -------------------------------- | -------------------------------------------------------------------------------|
