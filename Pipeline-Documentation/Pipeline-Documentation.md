@@ -49,7 +49,8 @@ Currently Supported Workflows:
 * [GBRS: `gbrs`](GBRS-Pipeline-ReadMe)  
 * [Generate Pseudoreference: `generate_pseudoreference`](Generate-Pseudoreference-Pipeline-ReadMe)  
 * [Prepare EMASE Inputs: `prepare_emase`](Prepare-EMASE-Pipeline-ReadMe)  
-* [Prepare DO GBRS Inputs: `prep_do_gbrs_inputs`](Prepare-DO-GBRS-Input-Pipeline-ReadMe)  
+* [Prepare DO GBRS Inputs: `prep_do_gbrs_inputs`](Prepare-DO-GBRS-Input-Pipeline-ReadMe)
+* [Low-coverage WGS Haplotype Reconstruction: `lcwgs`](Low-Coverage-WGS-HR-ReadMe)
 
 
 # Quick Start for JAX Users
