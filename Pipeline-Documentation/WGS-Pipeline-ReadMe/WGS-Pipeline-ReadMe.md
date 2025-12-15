@@ -285,13 +285,164 @@ style calling stroke:#333,stroke-width:2px
 style qc stroke:#333,stroke-width:2px
 ```
 
+## WGS Mouse Flowchart - `--bam_input`
+
+```mermaid
+flowchart TD
+	p1((Sample))
+	%%p2[FASTP]
+	%%p3[FASTQC]
+	%%p5[READ_GROUPS]
+	%%p6[BWA_MEM]
+    %%o1([Genomic BAM]):::output
+    %%p7[PICARD_SORTSAM]
+	%%p8[PICARD_MARKDUPLICATES]
+	p11[PICARD_COLLECTWGSMETRICS]
+	p12[PICARD_COLLECTALIGNMENTSUMMARYMETRICS]
+	p14[GATK_HAPLOTYPECALLER]
+    o3([Raw Variant Calls]):::output
+    p18[GATK_SELECTVARIANTS_SNP]
+    p18.5[GATK_VARIANTFILTRATION_SNP]
+    p18.6[SNPSIFT_ANNOTATE_DBSNP_SNP]
+	p19[GATK_SELECTVARIANTS_INDEL]
+    p19.5[GATK_VARIANTFILTRATION_INDEL]
+    p19.6[SNPSIFT_ANNOTATE_DBSNP_INDEL]
+    p19.7[GATK_MERGEVCF]
+	p20[SNPEFF]
+	p21[SNPEFF_ONEPERLINE]
+	p22[SNPSIFT_EXTRACTFIELDS]
+    o4([Filtered SNPs]):::output
+    o5([Filtered InDELs]):::output
+    o6([Filtered Annotated VCF]):::output
+    o7([Variant Table]):::output
+	p33[MULTIQC]
+    o8([MultiQC Report]):::output
+    p1 --> |Processed BAM| p11
+    p1 --> |Processed BAM| p12
+    p1 --> |Processed BAM| p14
+    
+
+    subgraph calling [  ]
+    p14 --> o3
+    o3 --> p18
+    o3 --> p19
+    p18 --> p18.5
+    p18.5 --> p18.6
+    p18.6 --> o4
+    p19 --> p19.5
+    p19.5 --> p19.6
+    p19.6 --> o5
+    o4 --> p19.7
+    o5 --> p19.7
+    p19.7 --> p20
+    p20 --> p21
+    p21 --> p22
+    p20 --> o6
+    p22 --> o7
+
+    end
+    subgraph qc [  ]
+    p11 --> p33
+    p12 --> p33
+    p33 --> o8
+    end
+
+classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
+style calling stroke:#333,stroke-width:2px
+style qc stroke:#333,stroke-width:2px
+```
+
+## WGS Human Flowchart - `--bam_input`
+
+```
+flowchart TD
+	p1((Sample))
+	%%p2[FASTP]
+	%%p3[FASTQC]
+	%% p5[READ_GROUPS]
+	%%p6[BWA_MEM]
+    %%o1([Genomic BAM]):::output
+    %%p7[PICARD_SORTSAM]
+	%%p8[PICARD_MARKDUPLICATES]
+	p11[PICARD_COLLECTWGSMETRICS]
+	p12[PICARD_COLLECTALIGNMENTSUMMARYMETRICS]
+	p14[GATK_HAPLOTYPECALLER]
+    o3([Raw Variant Calls]):::output
+    p18[GATK_SELECTVARIANTS_SNP]
+    p18.5[GATK_VARIANTFILTRATION_SNP]
+    p18.6[SNPSIFT_ANNOTATE_DBSNP_SNP]
+    p18.65[SNPSIFT_ANNOTATE_COSMIC_INDEL]
+	p19[GATK_SELECTVARIANTS_INDEL]
+    p19.5[GATK_VARIANTFILTRATION_INDEL]
+    p19.6[SNPSIFT_ANNOTATE_DBSNP_INDEL]
+    p19.65[SNPSIFT_ANNOTATE_COSMIC_INDEL]
+    p19.8[GATK_MERGEVCF]
+	p20[SNPEFF_SNP]
+	p21[SNPEFF_ONEPERLINE_SNP]
+    p20.5[SNPEFF_INDEL]
+	p21.5[SNPEFF_ONEPERLINE_INDEL]
+    p19.7[GATK_MERGEVCF]
+	p22[SNPSIFT_EXTRACTFIELDS]
+    
+    o4([Filtered SNV VCF]):::output
+    %%o5([Filtered InDELs]):::output
+    o6([Filtered Annotated VCF]):::output
+    o7([Variant Table]):::output
+	p33[MULTIQC]
+    o8([MultiQC Report]):::output
+    p1 --> |Raw Reads| p11
+    p1 --> |Raw Reads| p12
+    p1 --> |Raw Reads| p14
+    
+    subgraph calling [  ]
+    p14 --> o3
+    o3 --> p18
+    o3 --> p19
+    p18 --> p18.5
+    p18.5 --> p18.6
+    p18.6 --> p18.65
+    p18.65 --> p19.8
+    p19 --> p19.5
+    p19.5 --> p19.6
+    p19.6 --> p19.65
+    p19.65 --> p19.8
+    p19.8 --> o4
+    p18.65 --> p20
+    p20 --> p21
+    p19.65 --> p20.5
+    p20.5 --> p21.5
+    p21 --> p19.7
+    p21.5 --> p19.7
+    %% o4 --> p19.7
+    %% o5 --> p19.7
+
+    p19.7 --> p22
+    p19.7 --> o6
+    p22 --> o7
+
+    end
+    subgraph qc [  ]
+    p11 --> p33
+    p12 --> p33
+    p33 --> o8
+    end
+
+classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
+style calling stroke:#333,stroke-width:2px
+style qc stroke:#333,stroke-width:2px
+```
+
 ## Structural Variant Calling (`--run_sv`)
 
-When `--run_sv` is specified, the [`WGS structural variant`](WGS-SV-Subworkflow-ReadMe) subworkflow is run automatically using the final processed alligned reads (BAM) as input. Methods, expected outputs, and additional parameters utilized by the structural variant calling workflow are found in the [wiki documentation](WGS-SV-Subworkflow-ReadMe) for that subworkflow.
+When `--run_sv` is specified, the [`WGS structural variant`](WGS-SV-Subworkflow-ReadMe) subworkflow is run automatically using the final processed aligned reads (BAM) as input. Methods, expected outputs, and additional parameters utilized by the structural variant calling workflow are found in the [wiki documentation](WGS-SV-Subworkflow-ReadMe) for that subworkflow.
 
 ## Mitochondria Variant Calling (`--run_mt_calling`)
 
-When `--run_mt_calling` is specified, the [mitochondria variant calling](Mitochondria-Variant-Calling-Pipeline-ReadMe) workflow is run automatically using the final processed alligned reads (BAM) as input. Methods, expected outputs, and additional parameters utilized by the mitochodnrial workflow are found in the [wiki documentation](Mitochondria-Variant-Calling-Pipeline-ReadMe) for that workflow.  
+When `--run_mt_calling` is specified, the [mitochondria variant calling](Mitochondria-Variant-Calling-Pipeline-ReadMe) workflow is run automatically using the final processed aligned reads (BAM) as input. Methods, expected outputs, and additional parameters utilized by the mitochodnrial workflow are found in the [wiki documentation](Mitochondria-Variant-Calling-Pipeline-ReadMe) for that workflow.
+
+## BAM Input (`--bam_input`)
+
+When `--bam_input` is specified, the WGS workflow is run using the specified processed aligned reads (BAM) as input. Running the workflow using this parameter skips all read processing, alignment processing, and BQSR recalibration (if human data). If `--deepvariant` is `true`, a sex column is required in the input .csv file. See below for additional details on input .csv formatting.
 
 ## Parameters for WGS Pipeline
 
@@ -346,6 +497,10 @@ When `--run_mt_calling` is specified, the [mitochondria variant calling](Mitocho
 * `--genome_build`  
 	* Default: `GRCm38`  
 	* Comment: Mouse specific. Options: GRCm38 or GRCm39. If gen_org == human, build defaults to GRCh38.  
+
+* `--bam_input`  
+    * Default: `false`  
+    * Comment: Options: `false`, `true`. If specified, use BAM file input. `--csv_input` is required. BAM **must** be genomic alignment after sorting, deduplicating, and any individual merging (if `--merge_inds` above was specified in a previous run) is performed.
 
 * `--run_sv`  
     * Default: `false`  
@@ -553,4 +708,16 @@ ind,sampleID,lane,fastq_1,fastq_2
 Ind_A,Sample_42,Lane_1,/path/to/sample_42_001_R1.fastq.gz,/path/to/sample_42_001_R2.fastq.gz
 Ind_A,Sample_42,Lane_2,/path/to/sample_42_002_R1.fastq.gz,/path/to/sample_42_002_R2.fastq.gz
 Ind_A,Sample_101,Lane_1,/path/to/sample_101_001_R1.fastq.gz,/path/to/sample_101_001_R2.fastq.gz
+```
+
+
+#### An example `--bam_input` csv file:
+
+**Note:** BAM **must** be genomic alignment. 
+
+```
+sampleID,bam,bai
+Sample_42,/path/to/sample_42.bam,/path/to/sample_42.bai
+Sample_101,/path/to/sample_101.bam,/path/to/sample_101.bai
+Sample_10191,/path/to/sample_10191.bam,/path/to/sample_10191.bai
 ```
