@@ -44,8 +44,9 @@ Both Mouse and Human:
     •	Step 14: Aggregate Stats  
     •	Step 15: MultiQC report generation 
 
-Note: 
-For `other` genome, annotation with SnpEff and dbSNP are not done. All other steps follow the `mouse` workflow.
+Notes: 
+* The workflow can be run with a pre-existing BAM file by using the `--bam_input` flag. Please see information below for more details. 
+* For `other` genome, annotation with SnpEff and dbSNP are not done. All other steps follow the `mouse` workflow.
 
 
 ## WGS Mouse Flowchart
@@ -713,7 +714,7 @@ Ind_A,Sample_101,Lane_1,/path/to/sample_101_001_R1.fastq.gz,/path/to/sample_101_
 
 #### An example `--bam_input` csv file:
 
-**Note:** BAM **must** be genomic alignment. 
+**Note:** BAM **must** be genomic alignment, and genomic coordinate system must match with reference files used. 
 
 ```
 sampleID,bam,bai

@@ -181,7 +181,7 @@ style qc stroke:#333,stroke-width:2px
 ```
 
 
-## RNA - Transcript BAM Input Flowchart `--bam_input`
+## RNA - Transcript BAM Input Flowchart (`--bam_input`)
 
 **Note:** BAM **must** be transcriptomic alignment. 
 
@@ -208,6 +208,98 @@ classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
 
 style top stroke:#333,stroke-width:2px
 ```
+
+
+## RNA with UMI
+
+When `--umi` is specified, this workflow supports processing with Unique Molecular Identifiers (UMIs) to increase the accuracy of the quantification. UMIs are short sequences used to uniquely tag each molecule in a sample library and facilitate the accurate identification of read duplicates.  
+
+UMIs must be added during library preparation and prior to sequencing. Given the variety of UMI prep methods, appropriate parameters must be provided to the pipeline as described below.  
+
+To process UMIs call `--umi`, and any additional configurations as appropriate for the library prep kit used by your data. This workflow supports UMIs that have been embedded within a read’s sequence and UMIs that have been extracted and placed in the read names. Please consult the kit manual and/or contact your sequencing provider regarding the exact UMI specification.
+
+Finally, the `--umitools_grouping_method` parameter affects how similar, but non-identical UMIs are treated. The `directional` option is set by default and is most accurate; however, it is also computationally demanding. Consider `percentile` or `unique` if processing many samples. See the (UMI-Tools documentation)[https://umi-tools.readthedocs.io/en/latest/] for more details.
+
+
+### RNA - UMI Flow chart (`--umi`)
+```mermaid
+flowchart TD
+    p0((Sample))
+    u1[UMITOOLS_EXTRACT]
+    p1[FASTP]
+    p2[GET_READ_LENGTH]
+    p3[FASTQC]
+    p4[CHECK_STRANDEDNESS]
+    j1((Library<br>Information))
+    u2[STAR_ALIGN]
+    u3[UMITOOLS_DEDUP]
+    p6[RSEM_EXPRESSION]
+    o1([Gene Counts]):::output
+    o2([Isoform Counts]):::output
+    o3([Genome BAM]):::output
+    o4([Isoform BAM]):::output
+    p8[READ_GROUPS]
+    p9[PICARD_ADDORREPLACEREADGROUPS]
+    p10[PICARD_REORDERSAM]
+    p11[PICARD_SORTSAM]
+    p12[PICARD_COLLECTRNASEQMETRICS]
+
+    p19[MULTIQC]
+    o10([MultiQC Report]):::output
+    p0 -..-> u1
+    p0 -..->|--skip_umi_extract| p1
+    subgraph top [  ]
+    u1 --> p1
+    p1 --> p2
+    p1 --> p4
+    p2 --> j1
+    p4 --> j1
+    j1 --> u2
+    u2 --> u3
+        u3 --> o3
+    u3 --> o4
+    end
+    o4 --> p6
+
+    subgraph human [  ]
+
+    p6 --> o1
+    p6 --> o2
+
+    o2 --> p8
+    p8 --> p9
+    p9 --> p10
+    p10 --> p11
+    end
+    
+    
+    subgraph qc [   ]
+    p1 --> p3
+    p11 --> p12
+    p3 --> p19
+    p6 --> p19
+    p12 --> p19
+    p19 --> o10
+    end
+
+classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
+
+style top stroke:#333,stroke-width:2px
+style human stroke:#333,stroke-width:2px
+style qc stroke:#333,stroke-width:2px
+```
+
+### RNA -- Pipeline Parameter Options: 
+
+| UMI type     | Source                                                                                       | Pipeline parameters                                                                                                                        |
+|--------------|----------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
+| In read name | Illumina BCL convert >3.7.5                                                 | --umi --skip_umi_extract --umi_separator ":"                                                                                |
+| In sequence  | Lexogen QuantSeq® 3’ mRNA-Seq V2 FWD + UMI Second Strand Synthesis Module   | --umi --umitools_bc_pattern "^(?P<umi_1>.{6})(?P<discard_1>.{4}).*"                                |
+| In sequence  | Lexogen CORALL® Total RNA-Seq V1                                            | --umi --umitools_bc_pattern "^(?P<umi_1>.{12}).*"                       |
+| In sequence  | Takara Bio SMARTer® Stranded Total RNA-Seq Kit v3                           | --umi --umitools_bc_pattern2 "^(?P<umi_1>.{8})(?P<discard_1>.{6}).*"                              |
+| In sequence  | Watchmaker mRNA Library Prep Kit with Twist UMI Adapter System              | --umi --umitools_bc_pattern "^(?P<umi_1>.{5})(?P<discard_1>.{2}).*" --umitools_bc_pattern2 "^(?P<umi_2>.{5})(?P<discard_2>.{2}).*" |
+
+NOTE: Regex provided via (NF-Core)[https://nf-co.re/rnaseq/3.18.0/docs/usage/#unique-molecular-identifiers-umi] under the assumption that users will test patterns to ensure correct UMI extraction. 
 
 
 ## Parameters for RNA-seq Pipeline
@@ -267,6 +359,34 @@ style top stroke:#333,stroke-width:2px
 * `--bam_input`  
     * Default: `false`  
     * Comment: Options: `false`, `true`. If specified, use BAM file input. `--csv_input` is required. See the below for details. BAM **must** be transcriptomic alignment. 
+
+* `--umi`  
+    * Default: `false`  
+    * Comment: Options: `false`, `true`. If specified, UMI-tools will be used to extract and deduplicate UMIs from reads prior to transcript/gene quantification.
+
+* `--skip_umi_extract`  
+    * Default: `false`  
+    * Comment: Options: `false`, `true`. If specified, UMI extraction step will be skipped. Used in cases when UMIs have already been extracted from reads and placed in read headers (assumes `":"` delimiter).
+
+* `--umitools_extract_method`  
+    * Default: `'regex'`  
+    * Comment: Options: `regex`, `string`. Method used by UMI-tools to extract UMIs from reads. `regex` allows for flexible UMI extraction using regular expressions. `string` requires a fixed position for UMI extraction. See UMI-tools documentation for details.
+
+* `--umitools_bc_pattern`  
+    * Default: `null`  
+    * Comment: Pattern used for read 1 UMI extraction. See UMI-tools documentation, and the jds-workflows RNAseq Wiki page for details on how to set this parameter.
+
+* `--umitools_bc_pattern2`  
+    * Default: `null`  
+    * Comment: Pattern used for read 2 UMI extraction. See UMI-tools documentation, and the jds-workflows RNAseq Wiki page for details on how to set this parameter.
+
+* `--umitools_grouping_method`  
+    * Default: `'unique'`  
+    * Comment: Method used by UMI-tools to group UMIs. Options include `unique`, `adjacency`, `directional`, etc. See UMI-tools documentation for details.
+
+* `--umi_separator`  
+    * Default: `":"`  
+    * Comment: Separator used for UMIs in read headers.
 
 * `--skip_read_trimming`  
     * Default: `false`  
@@ -393,6 +513,8 @@ style top stroke:#333,stroke-width:2px
 | `*/stats/*.fastq.gz_stat`                  | Statistics output from quality trimming using Jax Timmer process                                                                                   |
 | `*/stats/rsem_aln_*.stats`                 | Statistics output from RSEM\_ALIGNMENT\_EXPRESSION                                                                                                 |
 | `*/stats/*_read_group.txt`                 | Read group information from sample processed. 
+
+Note that When `--umi` is specified, additonal logs for UMI statistics will be found in the multiQC output. 
 
 ## PDX Outputs
 
