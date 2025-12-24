@@ -133,6 +133,11 @@ flowchart TB
 	* Default: `null`  
 	* Comment: The path to a fasta file with additonal transcript sequences to add to the index. Will be annotated based on the name provided in the sequnece name field. For example: ">New_Gene_42", where New_Gene_42 will be the name of the gene, transcript, and exon. 
 
+* `--ref_gff`  
+	* Default: `null`  
+	* Comment: Used in cases where no GTF is available. When specifiying GFF, set `--ref_gtf FALSE` (case sensitive) in the Nextflow command when using this param. The workflow first converts to GTF using AGAT_GFFTOGTF before continuing. 
+
+
 
 # Pipeline Default Outputs 
 
