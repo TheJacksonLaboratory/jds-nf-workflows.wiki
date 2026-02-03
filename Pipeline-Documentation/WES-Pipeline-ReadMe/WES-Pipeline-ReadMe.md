@@ -265,6 +265,18 @@ style qc stroke:#333,stroke-width:2px
 	* Default: `false`                                                                                                                                         
 	* Comment: If true, adapter auto-detection is used for paired end data. By default, paired-end data adapter sequence auto-detection is disabled as the adapters can be trimmed by overlap analysis. However, --detect_adapter_for_pe will enable it. Fastp will run a little slower if you specify the sequence adapters or enable adapter auto-detection, but usually result in a slightly cleaner output, since the overlap analysis may fail due to sequencing errors or adapter dimers.  
 
+* `--trim_poly_g`
+    * Default: `false`
+    * Comment: If enabled, polyG trimming is done. For Illumina NextSeq/NovaSeq data, polyG can happen in read tails since G means no signal in the Illumina two-color systems. fastp can detect the polyG in read tails and trim them. 
+
+* `--trim_poly_x`
+    * Default: `false`
+    * Comment: If enabled, polyX trimming is done. If specified with polyG trimming, that is done first then polyX trimming is done. A minimum length can be set with --poly_x_min_len for fastp to detect polyX.
+
+* `--poly_x_min_len`
+    * Default: `10`
+    * Comment: Minimum length of polyX to be trimmed. Default is 10.
+
 * `--target_gatk`      
 	* Default: `'/projects/omics_share/mouse/GRCm38/supporting_files/mm10Exome_v4_12-19.1.mm10.baits_and_targets.bare.bed'`                  
 	* Comment: A bed file with WES target intervals as defined in the capture array used in the data, points to human bed file when * `--gen_org human`. NOTE: This file MUST reflect the capture array used to generate your data.    

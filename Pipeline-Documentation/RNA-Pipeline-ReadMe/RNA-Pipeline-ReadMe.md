@@ -436,21 +436,33 @@ NOTE: Regex provided via (NF-Core)[https://nf-co.re/rnaseq/3.18.0/docs/usage/#un
 	* Default: `false`  
 	* Comment: If true, adapter auto-detection is used for paired end data. By default, paired-end data adapter sequence auto-detection is disabled as the adapters can be trimmed by overlap analysis. However, --detect_adapter_for_pe will enable it. Fastp will run a little slower if you specify the sequence adapters or enable adapter auto-detection, but usually result in a slightly cleaner output, since the overlap analysis may fail due to sequencing errors or adapter dimers.  
 
+* `--trim_poly_g`
+    * Default: `false`
+    * Comment: If enabled, polyG trimming is done. For Illumina NextSeq/NovaSeq data, polyG can happen in read tails since G means no signal in the Illumina two-color systems. fastp can detect the polyG in read tails and trim them. 
+
+* `--trim_poly_x`
+    * Default: `false`
+    * Comment: If enabled, polyX trimming is done. If specified with polyG trimming, that is done first then polyX trimming is done. A minimum length can be set with --poly_x_min_len for fastp to detect polyX.
+
+* `--poly_x_min_len`
+    * Default: `10`
+    * Comment: Minimum length of polyX to be trimmed. Default is 10.
+
 * `--rsem_ref_files`   
-	* Default: `/projects/omics_share/mouse/GRCm38/transcriptome/indices/ensembl/v102/bowtie2`  
-	* Comment: Pre-compiled index files. Refers to human indices when * `--gen_org human`. JAX users should not change this, unless using `STAR` indices.                                                            
+	* Default: `/projects/omics_share/mouse/GRCm38/transcriptome/indices/ensembl/v102/`  
+	* Comment: Pre-compiled index files. Refers to human indices when * `--gen_org human`.                                                              
 
 * `--rsem_ref_prefix`  
 	* Default: `'Mus_musculus.GRCm38.dna.primary_assembly'`  
-	* Comment: Prefix for index files. JAX users should not change this, unless using `STAR` indices. Refers to human indices when * `--gen_org human`.                                                              
+	* Comment: Prefix for index files. Refers to human indices when * `--gen_org human`.                                                              
 
 * `--seed_length`      
 	* Default: `25`  
-	* Comment: "Seed length used by the read aligner. Providing the correct value is important for RSEM. If RSEM runs Bowtie, it uses this value for Bowtie's seed length parameter."                              
+	* Comment: Bowtie2 seed length used by the read aligner. Providing the correct value is important for RSEM. If RSEM runs Bowtie, it uses this value for Bowtie's seed length parameter.                              
 
 * `--rsem_aligner`     
-	* Default: `'bowtie2'`  
-	* Comment: Options: `bowtie2` or `star`. The aligner algorithm used by RSEM. Note, if using STAR, point `rsem_ref_files` to STAR based indices.                                                                
+	* Default: `'star'`  
+	* Comment: Options: `star` or `bowtie2`. The aligner algorithm used by RSEM.                                                                  
 
 * `--fragment_length_mean`  
     * Default: `280`  

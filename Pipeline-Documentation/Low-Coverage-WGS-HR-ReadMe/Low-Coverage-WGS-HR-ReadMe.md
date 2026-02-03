@@ -126,6 +126,18 @@ classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
     - Default: `false`  
     - If `true`, enable adapter auto-detection for paired-end data.
 
+* `--trim_poly_g`
+    * Default: `false`
+    * Comment: If enabled, polyG trimming is done. For Illumina NextSeq/NovaSeq data, polyG can happen in read tails since G means no signal in the Illumina two-color systems. fastp can detect the polyG in read tails and trim them. 
+
+* `--trim_poly_x`
+    * Default: `false`
+    * Comment: If enabled, polyX trimming is done. If specified with polyG trimming, that is done first then polyX trimming is done. A minimum length can be set with --poly_x_min_len for fastp to detect polyX.
+
+* `--poly_x_min_len`
+    * Default: `10`
+    * Comment: Minimum length of polyX to be trimmed. Default is 10.
+
 - `--mismatch_penalty`  
     - Default: `"8"`  
     - BWA penalty for a mismatch.
