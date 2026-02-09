@@ -24,6 +24,18 @@ If PDX (`--pdx`):
     •	Step 5: Summary Stats for mouse reads  
     •	Step 7: MultiQC report generation 
 
+If UMI (`--umi`):  
+ 
+    •	Step 1: Extract UMI sequences via UMI-tools (if required)  
+    •	Step 2: Fastp read quality and adapter trimming  
+    •	Step 3: STAR alignment 
+    •	Step 4: Read deduplication via UMI-tools  
+    •	Step 5: RSEM  
+    •	Step 6: Get Read Group Information  
+    •	Step 7: Picard Alignment Metrics  
+    •	Step 8: Summary Stats  
+    •	Step 9: MultiQC 
+
 ## RNA - Flowchart
 
 ```mermaid

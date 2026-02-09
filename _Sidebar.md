@@ -49,7 +49,7 @@
 <details open>
 <summary>Structural Variant and Copy Number Analysis</summary>
 
-* [WGS SV and CNV from BAM `wgs_sv_bam`](MMRSVD-Germline-SV-Pipeline-ReadMe)  
+* [WGS SV and CNV from BAM `wgs_sv_bam`](WGS-SV-Pipeline-ReadMe)  
 * [MMRSVD Germline SV `germline_sv`](MMRSVD-Germline-SV-Pipeline-ReadMe)  
 * [CNV Array `cnv_array`](CNV-Array-Pipeline-ReadMe)  
 

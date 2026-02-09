@@ -7,7 +7,7 @@
 <h2><a href="https://github.com/TheJacksonLaboratory/jds-nf-workflows/wiki/Pipeline-Documentation">Pipeline Documentation</a></h2>
 
 * [WGS Structural Variant Calling from BAM](WGS-SV-BAM-Pipeline-ReadMe)  
-    * [Overview]WGS-SV-BAM-Pipeline-ReadMe#whole-genome-structural-variant-and-copy-number-calling-from-bam-pipeline---workflow-wgs-sv-bam) 
+    * [Overview](WGS-SV-BAM-Pipeline-ReadMe#whole-genome-structural-variant-and-copy-number-calling-from-bam-pipeline---workflow-wgs-sv-bam) 
     * [Parameters](WGS-SV-BAM-Pipeline-ReadMe#parameters-for-wgs-sv-bam-pipeline) 
     * [Default Outputs](WGS-SV-BAM-Pipeline-ReadMe#pipeline-default-outputs) 
 
