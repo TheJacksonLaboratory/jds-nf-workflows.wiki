@@ -355,7 +355,7 @@ style qc stroke:#333,stroke-width:2px
 
 ## WGS Human Flowchart - `--bam_input`
 
-```
+```mermaid
 flowchart TD
 	p1((Sample))
 	%%p2[FASTP]
