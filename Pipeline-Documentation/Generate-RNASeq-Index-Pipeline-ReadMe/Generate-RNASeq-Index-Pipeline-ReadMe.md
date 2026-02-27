@@ -34,8 +34,6 @@ flowchart TB
     o8([Kalisto Index]):::output
     end
 
-
-
     p1 ---> v14
     p2 ---> v15
     v14 --> o3
@@ -137,6 +135,21 @@ flowchart TB
 	* Default: `null`  
 	* Comment: Used in cases where no GTF is available. When specifiying GFF, set `--ref_gtf FALSE` (case sensitive) in the Nextflow command when using this param. The workflow first converts to GTF using AGAT_GFFTOGTF before continuing. 
 
+* `--ref_gff3`  
+	* Default: `null`  
+	* Comment: Used in cases where no GTF is available. When specifiying GFF, set `--ref_gtf FALSE` (case sensitive) in the Nextflow command when using this param. The workflow first converts to GTF using AGAT_GFFTOGTF before continuing. 
+
+* `--mgi`  
+	* Default: `false`  
+	* Comment: If specified, the MGI GTF (either provided or converted) is appended to include 'biotype' annotations. 
+
+* `--annotation_source`  
+	* Default: `ensembl`  
+	* Comment: Source of transcriptome annotation. Used for internal run tracking or setting default parameters to "MGI" when `--mgi` is set to true. Options include "ensembl" and "MGI".
+
+* `--ref_table`  
+	* Default: `ensembl`  
+	* Comment: A tab delimited file that provides a map between ensembl and MGI IDs. Format: Ensembl_ID Ensembl_Name Biotype MGI_ID. (e.g., ENSMUSG00000025907      Rb1cc1  biotype=protein_coding  MGI:1341850). Used when `--mgi` is set to true.
 
 
 # Pipeline Default Outputs 

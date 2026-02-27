@@ -364,6 +364,10 @@ NOTE: Regex provided via (NF-Core)[https://nf-co.re/rnaseq/3.18.0/docs/usage/#un
 	* Default: `GRCm38`  
 	* Comment: Mouse specific. Options: GRCm38 or GRCm39. If gen_org == human, build defaults to GRCh38.
 
+* `--annotation_source`     
+	* Default: `ensembl`  
+	* Comment: Options currently supported for mouse: ensembl, MGI. Options currently supported for human: ensembl. 
+
 * `--pdx`              
 	* Default: `false`. 
 	* Comment: Options: false, true. If specified, 'Xengsort' is run on reads to deconvolute human and mouse reads. Human only reads are used in analysis. 
