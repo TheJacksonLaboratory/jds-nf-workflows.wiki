@@ -80,7 +80,7 @@ Where `run.sh` contains:
 #SBATCH -p compute
 #SBATCH -q batch
 #SBATCH -t 72:00:00
-#SBATCH --mem=5G
+#SBATCH --mem=20G
 #SBATCH --ntasks=1
 
 cd $SLURM_SUBMIT_DIR
@@ -136,12 +136,12 @@ Alternative method for local Nextflow install: See [Nextflow Installation](Nextf
 3) The pipeline can be run as follows: 
 
 ```
-nextflow run TheJacksonLaboratory/jds-nf-workflows -r v0.6.5 --workflow rnaseq --gen_org mouse --sample_folder '/home/${USER}/.nextflow/assets/TheJacksonLaboratory/jds-nf-workflows/test/rna/mouse' --pubdir '/flashscratch/${USER}/outputDir' -w '/flashscratch/${USER}/outputDir/work'
+nextflow run TheJacksonLaboratory/jds-nf-workflows -r v0.9.5 --workflow rnaseq --gen_org mouse --sample_folder '/home/${USER}/.nextflow/assets/TheJacksonLaboratory/jds-nf-workflows/test/rna/mouse' --pubdir '/flashscratch/${USER}/outputDir' -w '/flashscratch/${USER}/outputDir/work'
 ```
 
 4) Pipelines are by default pulled to: `/home/<USERNAME>/.nextflow/assets/TheJacksonLaboratory/jds-nf-workflows` and to run the test data, you must add your user change this to reflect your user name. 
 
-5) The above command will run release `v0.6.5` for any other release, change this tag to the release number. [Project release numbers are found on GitHub](https://github.com/TheJacksonLaboratory/jds-nf-workflows/releases) 
+5) The above command will run release `v0.9.5` for any other release, change this tag to the release number. [Project release numbers are found on GitHub](https://github.com/TheJacksonLaboratory/jds-nf-workflows/releases) 
 
 6) Additional information on using nextflow run with remote repositories is provided by the [Nextflow documentation](https://www.nextflow.io/docs/latest/sharing.html). 
 
