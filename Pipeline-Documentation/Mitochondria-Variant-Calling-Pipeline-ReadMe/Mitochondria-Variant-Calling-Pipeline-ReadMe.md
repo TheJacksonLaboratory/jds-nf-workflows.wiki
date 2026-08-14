@@ -210,6 +210,14 @@ Defaults settings for mouse shown beflow. Human specific references are loaded w
     * Default: `/<REFERENCE_CACHE>/mouse/GRCm38/genome/indices/ensembl/v102/bwa/Mus_musculus.GRCm38.dna.MT.shifted8k`  
     * Comment: Path to the shifted mitochondrial BWA FASTA index.
 
+* `--mt_shifted_fasta_index`  
+    * Default: `/<REFERENCE_CACHE>/mouse/GRCm38/genome/indices/ensembl/v102/bwa/Mus_musculus.GRCm38.dna.MT.shifted8k`  
+    * Comment: Path to the shifted mitochondrial BWA FASTA index.
+
+* `--filter_ambiguous_reads`  
+    * Default: `/<REFERENCE_CACHE>/mouse/GRCm38/genome/indices/ensembl/v102/bwa/Mus_musculus.GRCm38.dna.MT.shifted8k`  
+    * Comment: If specified the `samtools` bitwise filter: `-F 2304` removes all non primary alignment (0x100) and reads that are marked as supplementary alignment (0x800). In testing, we found such reads were more likely multi-mapped to nuclear DNA and were possible NUMT reads. .
+
 * `--exclusion_sites`  
     * Default: `/<REFERENCE_CACHE>/mouse/GRCm38/genome/annotation/intervals/Mus_musculus.GRCm38.dna.MT.exclusion.bed`  
     * Comment: BED file of exclusion (i.e., blacklist) sites for chrM. This is used by Mutect2 for site filtering.
@@ -253,6 +261,10 @@ Defaults settings for mouse shown beflow. Human specific references are loaded w
 * `--cosmic_index`  
     * Default: `/<REFERENCE_CACHE>/human/GRCh38/genome/annotation/function/COSMICv95_Coding_Noncoding.gatk_formatted.vcf.gz.tbi`  
     * Comment: Index for COSMIC VCF. Used only when `--gen_org` == human. 
+
+* `--multiqc_config_mt`  
+    * Default: `/<REFERENCE_CACHE>/bin/shared/multiqc/mt_variant_calling.yaml`  
+    * Comment: MultiQC configuration file
 
 
 # Pipeline Default Outputs 

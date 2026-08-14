@@ -8,6 +8,7 @@ For all input samples:
 
     •   Fastp read quality and adapter trimming   
     •   Get Read Group Information   
+    •   HLA typing (human reads if PDX) 
     •   BWA-MEM Alignment   
     •   Picard SortSam and Mark Duplicates   
     •   Base Recalibrator and Apply BQSR   
@@ -60,6 +61,7 @@ flowchart TD
 
         t02[FASTP]
         opt1[XENGSORT_CLASSIFY]
+        hl01[HLA_OPTITYPE]
         t05[BWA_MEM]
         t06[PICARD_SORTSAM]
         t07[SHORT_ALIGNMENT_MARKING]
@@ -74,7 +76,9 @@ flowchart TD
         t02 -..-> |PDX Sample| opt1
 
         t02 --> |Human Sample| t05
+        t02 --> |Human Sample | hl01
         opt1 -..-> |Human Reads| t05
+        opt1 -..-> |Human Reads | hl01
         t05 --> t06
         t06 --> t07
         t07 --> t08
@@ -88,6 +92,7 @@ flowchart TD
 
     subgraph normal [  ]
         n02[FASTP]
+        hl02[HLA_OPTITYPE]
         n05[BWA_MEM]
         n06[PICARD_SORTSAM]
         n07[SHORT_ALIGNMENT_MARKING]
@@ -100,6 +105,7 @@ flowchart TD
         n01([Normal Genomic Bam]):::output
 
         n02 --> n05
+        n02 --> hl02
         n05 --> n06
         n06 --> n07
         n07 --> n08
@@ -501,6 +507,10 @@ When `--run_mt_calling` is specified, the [mitochondria variant calling](Mitocho
     * Default: `10`
     * Comment: Minimum length of polyX to be trimmed. Default is 10.
 
+* `--hla_typing`  
+    * Default: `true`  
+    * Comment: Options: `false`, `true`. If specified 'false', the HLA typing processing step will be skipped.
+
 * `--ref_fa` 
 	* Default: `'/projects/omics_share/human/GRCh38/genome/sequence/gatk/Homo_sapiens_assembly38.fasta'` 
 	* Comment: The reference fasta to be used throughout the process for alignment as well as any downstream analysis, points to human reference when --gen_org human. JAX users should not change this parameter.
@@ -856,8 +866,8 @@ Following the example naming in the csv section above for "an example paired ana
 | `stats/*_R2.fastq.gz_filtered_trimmed_fastqc.html` | FastQC report. |
 | `stats/*R1.fastq.gz_filtered_trimmed_fastqc.zip` | FastqQC report. |
 | `stats/*R2.fastq.gz_filtered_trimmed_fastqc.zip` | FastqQC report. |
-
-
+| `hla_typing/*_result.tsv` | Genotyping predictions produced by OptiType from human sample processed. |
+| `hla_typing/*_coverage_plot.pdf` | Quality control graphic produced by OptiType from human sample processed. |
 
 
 **NOTE:** When tumor-only samples are run, there will be no `<PATIENT>--NA12878` directory output. As all files associated with NA12878 specifically are not relevant. 

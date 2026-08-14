@@ -579,8 +579,8 @@ Following the example naming in the csv section above for "an example paired ana
 | `stats/*_R2.fastq.gz_filtered_trimmed_fastqc.html` | FastQC report. |
 | `stats/*R1.fastq.gz_filtered_trimmed_fastqc.zip` | FastqQC report. |
 | `stats/*R2.fastq.gz_filtered_trimmed_fastqc.zip` | FastqQC report. |
-| `hla_typing/out/*_result.tsv`                    | Genotyping predictions produced by OptiType from human sample processed. |                                                
-| `hla_typing/out/*_coverage_plot.pdf`             | Quality control graphic produced by OptiType from human sample processed. | 
+| `hla_typing/*_result.tsv`                    | Genotyping predictions produced by OptiType from human sample processed. |                                                
+| `hla_typing/*_coverage_plot.pdf`             | Quality control graphic produced by OptiType from human sample processed. | 
 
 
 ## Tumor specific results: 
@@ -604,8 +604,8 @@ Following the example naming in the csv section above for "an example paired ana
 | `stats/*R1.fastq.gz_filtered_trimmed_fastqc.zip` | FastqQC report. |
 | `stats/*R2.fastq.gz_filtered_trimmed_fastqc.zip` | FastqQC report. |
 | `msi/*msisensor` | MSI Status. "The recommended msi score cutoff value is 20% (msi high: msi score >= 20%)" |
-| `hla_typing/out/*_result.tsv`                    | Genotyping predictions produced by OptiType from human sample processed. |                                                 
-| `hla_typing/out/*_coverage_plot.pdf`             | Quality control graphic produced by OptiType from human sample processed. | 
+| `hla_typing/*_result.tsv`                    | Genotyping predictions produced by OptiType from human sample processed. |                                                 
+| `hla_typing/*_coverage_plot.pdf`             | Quality control graphic produced by OptiType from human sample processed. | 
 
 
 ## Paired sample results: 

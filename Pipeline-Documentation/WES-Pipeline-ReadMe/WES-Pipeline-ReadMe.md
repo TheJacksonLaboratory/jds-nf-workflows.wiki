@@ -374,8 +374,8 @@ When `--hla_typing = false` is specified, this workflow disables HLA typing proc
 | `*/stats/*_dup_metrics.txt`                    | Duplicate metrics from PICARD_MARKDUPLICATES                                                                              |
 | `*/stats/*_recal_data.table`                   | (human only) recalibrated table for BQSR from GATK_BASERECALIBRATOR                                                       |
 | `*/stats/*_CoverageMetrics.txt`                | Coverage metrics from PICARD_COLLECTHSMETRICS                                                                             |
-| `hla_typing/out/*_result.tsv`                  | Genotyping predictions produced by OptiType from human sample processed.                                                  |
-| `hla_typing/out/*_coverage_plot.pdf`           | Quality control graphic produced by OptiType from human sample processed.                                                 |
+| `hla_typing/*_result.tsv`                  | Genotyping predictions produced by OptiType from human sample processed.                                                  |
+| `hla_typing/*_coverage_plot.pdf`           | Quality control graphic produced by OptiType from human sample processed.                                                 |
 
 
 

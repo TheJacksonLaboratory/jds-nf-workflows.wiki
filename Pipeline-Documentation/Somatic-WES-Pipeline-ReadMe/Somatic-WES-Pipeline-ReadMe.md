@@ -399,8 +399,8 @@ When `--hla_typing = false` is specified, this workflow disables HLA typing proc
 | `*/stats/*_recal_data.table`                   | Recalibrated table for BQSR from GATK_BASERECALIBRATOR                                                                     |
 | `*/stats/*_CoverageMetrics.txt`                | Coverage metrics from PICARD_COLLECTHSMETRICS                                                                              |
 | `*/stats/*filteringStats.tsv`                  | QC metrics from FilterMutectCalls         										      |
-| `hla_typing/out/*_result.tsv`                  | Genotyping predictions produced by OptiType from human sample processed.                                                   |
-| `hla_typing/out/*_coverage_plot.pdf`           | Quality control graphic produced by OptiType from human sample processed.                                                  |
+| `hla_typing/*_result.tsv`                  | Genotyping predictions produced by OptiType from human sample processed.                                                   |
+| `hla_typing/*_coverage_plot.pdf`           | Quality control graphic produced by OptiType from human sample processed.                                                  |
 
 
 **NOTE:** In the final VCF file `*SNP_INDEL_filtered_unannotated_final.vcf`, the number of variants, will not match un-annotated variant counts (e.g., `*SNP_INDEL_filtered_annotated_final.vcf`). This difference in variant count is a function of SNPeff annotation. 

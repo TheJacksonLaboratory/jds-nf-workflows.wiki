@@ -160,11 +160,15 @@ classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
 
 - `--cross_type`  
     - Default: `'do'`  
-    - Mouse cross type. Options: `do`, `het3`, `bxd`, `cc`, `genail4`.
+    - Mouse cross type. Options: `do`, `het3`, `bxd`, `cc`, `genail4`, `F2`.
+
+- `--cross_name`
+    - Default: `null`
+    - A string specifying the name of the cross within certain classes to specify genetic background. Defaults to `--cross_type` if not specified
 
 - `--smooth_window`  
     - Default: `200`  
-    - Marker smoothing window size for genotype probabilities.
+    - Marker smoothing window size for genotype probabilities (DO mice).
 
 - `--interp_250k_gridfile`  
     - Default: `/projects/omics_share/mouse/GRCm39/supporting_files/lcwgs_hr/interp_0.25M_physical_grid.csv`  

@@ -537,6 +537,10 @@ NOTE: Regex provided via (NF-Core)[https://nf-co.re/rnaseq/3.18.0/docs/usage/#un
     * Default: `null`  
     * Comment: Used when `--bam_input` is specified. Must be set to `'forward'`, `'reverse'`, or `'none'`.
 
+* `--skip_index`
+    * Default: `false`
+    * Comment: This option can be used with large genomes/chromosomes (> 536.8Mb) to avoid a "Numerical result out of range" error. This error occurs when individual chromosomes or reference sequences exceed the numerical limit of BAM indexing.
+
 
 # Pipeline Default Outputs 
 
@@ -554,8 +558,8 @@ NOTE: Regex provided via (NF-Core)[https://nf-co.re/rnaseq/3.18.0/docs/usage/#un
 | `*/stats/*.fastq.gz_stat`                  | Statistics output from quality trimming using Jax Timmer process                                                                                   |
 | `*/stats/rsem_aln_*.stats`                 | Statistics output from RSEM\_ALIGNMENT\_EXPRESSION                                                                                                 |
 | `*/stats/*_read_group.txt`                 | Read group information from sample processed.                                                                                                      |
-| `hla_typing/out/*_result.tsv`              | Genotyping predictions produced by OptiType from human sample processed.                                                                           |
-| `hla_typing/out/*_coverage_plot.pdf`       | Quality control graphic produced by OptiType from human sample processed.                                                                          |
+| `hla_typing/*_result.tsv`              | Genotyping predictions produced by OptiType from human sample processed.                                                                           |
+| `hla_typing/*_coverage_plot.pdf`       | Quality control graphic produced by OptiType from human sample processed.                                                                          |
 
 Note that When `--umi` is specified, additonal logs for UMI statistics will be found in the multiQC output. 
 

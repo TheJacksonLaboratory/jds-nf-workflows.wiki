@@ -131,6 +131,10 @@ flowchart TB
 	* Default: `null`  
 	* Comment: The path to a fasta file with additonal transcript sequences to add to the index. Will be annotated based on the name provided in the sequnece name field. For example: ">New_Gene_42", where New_Gene_42 will be the name of the gene, transcript, and exon. 
 
+* `--star_read_lengths`
+    * Default: `'50, 75, 100, 125, 150'`
+    * Comment: A comma delimited string of read lengths to be used in the `STAR` index generation step.
+
 * `--ref_gff`  
 	* Default: `null`  
 	* Comment: Used in cases where no GTF is available. When specifiying GFF, set `--ref_gtf FALSE` (case sensitive) in the Nextflow command when using this param. The workflow first converts to GTF using AGAT_GFFTOGTF before continuing. 
@@ -140,7 +144,7 @@ flowchart TB
 	* Comment: Used in cases where no GTF is available. When specifiying GFF, set `--ref_gtf FALSE` (case sensitive) in the Nextflow command when using this param. The workflow first converts to GTF using AGAT_GFFTOGTF before continuing. 
 
 * `--mgi`  
-	* Default: `false`  
+	* Default: `null`  
 	* Comment: If specified, the MGI GTF (either provided or converted) is appended to include 'biotype' annotations. 
 
 * `--annotation_source`  

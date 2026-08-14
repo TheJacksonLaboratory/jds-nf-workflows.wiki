@@ -168,3 +168,7 @@ These parameters are utilized by all pipelines
 * `--help`  
 	* Default: NA  
 	* Comment: When this flag is used, pipeline will print help information and quit.    
+
+* `--save_multiqc_inputs`
+	* Default: `false`
+	* Comment: If specified for a workflow that uses MultiQC, all MultiQC inputs are saved. When samples are batched across Nextflow runs, having all QC inputs allows a global MultiQC run to aggregate all samples into a single report. 

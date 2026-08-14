@@ -326,8 +326,8 @@ When `--hla_typing = false` is specified, this workflow disables HLA typing proc
 | `*/fusions/*star-fusion_abridged.coding_effect.tsv` | Star fusion abridged coding effect filtered fusions.
 | `*/fusions/*star-fusion_abridged.tsv`               | Star fusion abridged fusion results.
 | `*/fusions/*star-fusion_fusions.tsv`                | Star fusion called fusions/
-| `hla_typing/out/*_result.tsv`                       | Genotyping predictions produced by OptiType from human sample processed.                                                                           |
-| `hla_typing/out/*_coverage_plot.pdf`                | Quality control graphic produced by OptiType from human sample processed.                                                                          |
+| `hla_typing/*_result.tsv`                       | Genotyping predictions produced by OptiType from human sample processed.                                                                           |
+| `hla_typing/*_coverage_plot.pdf`                | Quality control graphic produced by OptiType from human sample processed.                                                                          |
 
 
 

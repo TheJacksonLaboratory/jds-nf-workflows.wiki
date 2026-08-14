@@ -57,6 +57,10 @@ classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
     * Default: `1000`  
     * Comment: Number of permutations for significance testing.
 
+* `--perm_threshold`
+    * Default: `null`
+    * Comment: Skip permutations and use the provided threshold
+
 **Note:** Additional parameters can be added as needed. See pipeline config for details.
 
 ### Input File Requirements
