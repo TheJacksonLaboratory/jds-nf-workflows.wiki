@@ -3,7 +3,9 @@
 ## Somatic WES Pipeline (`--workflow somatic_wes`)  
     •	Step 1: FastP read and adapter trimming    
     •	Step 2: Get Read Group Information   
-    •	Step 3 (optional, run for PDX): Xengsort human / mouse read disambiguation    
+    •	Step 3.1: (optional, run for PDX): Xengsort human / mouse read disambiguation    
+    •	Step 3.2: HLA Typing (Optional, PDX, Human Samples Only)   
+    •	Step 3.3: HLA Typing (Optional, non-PDX, Human Samples Only)   
     •	Step 4: BWA-MEM Alignment   
     •	Step 5: Variant Preprocessing - Part 1 (Picard sortsam/mark duplicates)  
     •	Step 6: Variant Pre-Processing – Part 2 (GATK Base Recalibrator Apply BQSR)  
@@ -21,6 +23,7 @@
 flowchart TD
 	p1((Sample))
 	p2[FASTP]
+        p2h[HLA_TYPING]
 	p3[FASTQC]
 	p4[XENGSORT_CLASSIFY]
 	p6[BWA_MEM]
@@ -65,8 +68,10 @@ flowchart TD
     p1 --> |Raw Reads| p2
     subgraph alignment [  ]
     p2 -.PDX.-> p4
+    p2 --Non PDX--> p2h
     p2 --Non PDX--> p6
     %% p2 --> p5
+    p4 -..-> |PDX:<br>Human Reads| p2h
     p4 -..-> |PDX:<br>Human Reads| p6
     %% p5 --> p6
     p6 --> p7
@@ -155,6 +160,14 @@ style qc stroke:#333,stroke-width:2px
 style msi stroke:#333,stroke-width:2px
 ```
 
+
+## Somatic WES with HLA Typing on human reads
+
+By default, this workflow supports HLA typing processing.
+When `--hla_typing = false` is specified, this workflow disables HLA typing processing.
+
+**NOTE:** Ensure the capture panel efficiently targets HLA regions. Insufficient coverage will lead to incomplete HLA genotype results.
+
 ## Parameters for Somatic WES Pipeline  
 
 
@@ -201,6 +214,10 @@ style msi stroke:#333,stroke-width:2px
 * `--gen_org`
 	* Default: `human`
 	* Comment: Options: `human`.
+
+* `--hla_typing`
+    * Default: `true`
+    * Comment: Options: `false`, `true`. If specified 'false', the HLA typing processing step will be skipped.
 
 * `--ref_fa`
 	* Default: `'/projects/omics_share/human/GRCh38/genome/sequence/gatk/Homo_sapiens_assembly38.fasta'`
@@ -371,17 +388,20 @@ style msi stroke:#333,stroke-width:2px
 | `*/*_SNP_filtered_dbsnpID.vcf`                 | Filtered unannotated SNPs only                                                                                             | 
 | `*/*SNP_INDEL_filtered_unannotated_final.vcf`  | Final VCF file, with filtered unannotated INDEL and SNP calls                                                              |
 | `*/*SNP_INDEL_filtered_annotated_final.vcf`    | Final VCF file, with filtered SNPeff annotated INDEL and SNP calls. See SNPEff notes below                                 |
-| `*/*_somatic_TMB_Score.txt` 					 | Tumor mutation burden score. High TMB is defined as 22 mutations/Mb. See note below on computation.                        |
+| `*/*_somatic_TMB_Score.txt` 		         | Tumor mutation burden score. High TMB is defined as 22 mutations/Mb. See note below on computation.                        |
 | `*/*_snpsift_finalTable.txt`                   | Extracted fields from final VCF, in tabular format. From SNPSIFT_EXTRACTFIELDS                                             |
-| `*/*_somatic_TMB_Score.txt` 					 | Tumor mutation burden score. High TMB is defined as 22 mutations/Mb. See note below on computation. 						  |
+| `*/*_somatic_TMB_Score.txt` 			 | Tumor mutation burden score. High TMB is defined as 22 mutations/Mb. See note below on computation. 		              |
 | `*/*ancestry.tsv`                              | Genetic ancestry report. See https://www.biorxiv.org/content/10.1101/2022.10.24.513591v1 for details on report and methods |
-| `msi/*msisensor`								 | MSI Status. "The recommended msi score cutoff value is 20% (msi high: msi score >= 20%)" 								  |
-| `*/stats/*xengsort_log.txt`                    | Xengsort statistics file, when `--pdx` is run.     																          |
+| `msi/*msisensor`				 | MSI Status. "The recommended msi score cutoff value is 20% (msi high: msi score >= 20%)" 			              |
+| `*/stats/*xengsort_log.txt`                    | Xengsort statistics file, when `--pdx` is run.     								              |
 | `*/stats/*fastp_report.html`                   | FastP trimming metrics                                                                                                     |
 | `*/stats/*_dup_metrics.txt`                    | Duplicate metrics from PICARD_MARKDUPLICATES                                                                               |
 | `*/stats/*_recal_data.table`                   | Recalibrated table for BQSR from GATK_BASERECALIBRATOR                                                                     |
 | `*/stats/*_CoverageMetrics.txt`                | Coverage metrics from PICARD_COLLECTHSMETRICS                                                                              |
-| `*/stats/*filteringStats.tsv`                  | QC metrics from FilterMutectCalls         																				  |
+| `*/stats/*filteringStats.tsv`                  | QC metrics from FilterMutectCalls         										      |
+| `hla_typing/out/*_result.tsv`                  | Genotyping predictions produced by OptiType from human sample processed.                                                   |
+| `hla_typing/out/*_coverage_plot.pdf`           | Quality control graphic produced by OptiType from human sample processed.                                                  |
+
 
 **NOTE:** In the final VCF file `*SNP_INDEL_filtered_unannotated_final.vcf`, the number of variants, will not match un-annotated variant counts (e.g., `*SNP_INDEL_filtered_annotated_final.vcf`). This difference in variant count is a function of SNPeff annotation. 
 

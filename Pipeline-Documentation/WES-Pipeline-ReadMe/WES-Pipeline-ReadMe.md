@@ -3,7 +3,8 @@
 ## Whole Exome Sequencing Pipeline (`--workflow wes`)  
 
     •	Step 1: FastP read and adapter trimming   
-    •	Step 2: Get Read Group Information  
+    •	Step 2.1: HLA Typing (Optional, Human Samples Only) 
+    •	Step 2.2: Get Read Group Information  
     •	Step 3: BWA-MEM Alignment  
     •	Step 4: Variant Preprocessing (Picard sortsam/mark duplicates)  
 
@@ -102,6 +103,7 @@ style qc stroke:#333,stroke-width:2px
 flowchart TD
 	p1((Sample))
 	p2[FASTP]
+        p2h[HLA_TYPING]
 	p3[FASTQC]
 	%% p5[READ_GROUPS]
 	p6[BWA_MEM]
@@ -138,6 +140,7 @@ flowchart TD
     o7([MultiQC Report]):::output
     p1 --> |Raw Reads| p2
     subgraph alignment [  ]
+    p2 -..-> |Human Samples| p2h
     p2 --> p6
     %% p2 --> p5
     %% p5 --> p6
@@ -194,6 +197,13 @@ style qc stroke:#333,stroke-width:2px
 ```
 
 
+## WES with HLA Typing on human reads
+
+By default, this workflow supports HLA typing processing.
+When `--hla_typing = false` is specified, this workflow disables HLA typing processing.
+
+**NOTE:** Ensure the capture panel efficiently targets HLA regions. Insufficient coverage will lead to incomplete HLA genotype results.
+
 
 ## Parameters for WES Pipeline  
 
@@ -244,6 +254,10 @@ style qc stroke:#333,stroke-width:2px
 * `--genome_build`     
 	* Default: `GRCm38`                                                                                                                      
 	* Comment: Mouse specific. Options: GRCm38 or GRCm39. If gen_org == human, build defaults to GRCh38.
+
+* `--hla_typing`
+    * Default: `true`
+    * Comment: Options: `false`, `true`. If specified 'false', the HLA typing processing step will be skipped.
 
 * `--ref_fa`           
 	* Default: `'/projects/omics_share/mouse/GRCm38/genome/sequence/ensembl/v102/Mus_musculus.GRCm38.dna.toplevel.fa'`                       
@@ -360,6 +374,10 @@ style qc stroke:#333,stroke-width:2px
 | `*/stats/*_dup_metrics.txt`                    | Duplicate metrics from PICARD_MARKDUPLICATES                                                                              |
 | `*/stats/*_recal_data.table`                   | (human only) recalibrated table for BQSR from GATK_BASERECALIBRATOR                                                       |
 | `*/stats/*_CoverageMetrics.txt`                | Coverage metrics from PICARD_COLLECTHSMETRICS                                                                             |
+| `hla_typing/out/*_result.tsv`                  | Genotyping predictions produced by OptiType from human sample processed.                                                  |
+| `hla_typing/out/*_coverage_plot.pdf`           | Quality control graphic produced by OptiType from human sample processed.                                                 |
+
+
 
 **NOTE:** In the final VCF file `*SNP_INDEL_filtered_unannotated_final.vcf`, the number of variants, will not match un-annotated variant counts (e.g., `*SNP_INDEL_filtered_annotated_final.vcf`). This difference in variant count is a function of SNPeff annotation. 
 

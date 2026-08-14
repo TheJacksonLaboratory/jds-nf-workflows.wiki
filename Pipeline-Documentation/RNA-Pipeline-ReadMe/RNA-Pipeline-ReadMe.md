@@ -3,7 +3,8 @@
 ## RNA-Sequencing Pipeline (`--workflow rnaseq`)  
 
     •	Step 1: Fastp read quality and adapter trimming   
-    •	Step 2: RSEM  
+    •	Step 2.1: HLA Typing (Optional, Human Samples Only) 
+    •	Step 2.2: RSEM  
     •	Step 3: Get Read Group Information  
     •	Step 4: Picard Alignment Metrics  
     •	Step 5: Summary Stats  
@@ -14,7 +15,7 @@ If PDX (`--pdx`):
     •	Step 1: Fastp read quality and adapter trimming   
     •	Step 2: Xengsort human / mouse read disambiguation   
     •	Step 2: RSEM on human reads   
-	•	Step 3: EBV-associated lymphoma classifier 
+    •	Step 3: EBV-associated lymphoma classifier 
     •	Step 4: Get Read Group Information for human reads  
     •	Step 5: Picard Alignment Metrics for human reads  
     •	Step 6: Summary Stats for human reads  
@@ -42,6 +43,7 @@ If UMI (`--umi`):
 flowchart TD
     p0((Sample))
     p1[FASTP]
+    p1h[HLA_TYPING]
     p2[GET_READ_LENGTH]
     p3[FASTQC]
     p4[CHECK_STRANDEDNESS]
@@ -70,6 +72,7 @@ flowchart TD
 
     subgraph human [  ]
 
+    p1 -..-> |Human Samples| p1h
     p6 --> o1
     p6 --> o2
     p6 --> o3
@@ -177,7 +180,7 @@ flowchart TD
     p5 --> p19
     p3 --> p19
     p6 --> p19
-	p11 --> p12
+    p11 --> p12
     p12 --> p19
     p13 --> p19
     p18 --> p19
@@ -220,6 +223,12 @@ classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
 
 style top stroke:#333,stroke-width:2px
 ```
+
+
+## RNA with HLA Typing on human reads
+
+By default, this workflow supports HLA typing processing. 
+When `--hla_typing = false` is specified, this workflow disables HLA typing processing. 
 
 
 ## RNA with UMI
@@ -268,7 +277,7 @@ flowchart TD
     p4 --> j1
     j1 --> u2
     u2 --> u3
-        u3 --> o3
+    u3 --> o3
     u3 --> o4
     end
     o4 --> p6
@@ -375,6 +384,10 @@ NOTE: Regex provided via (NF-Core)[https://nf-co.re/rnaseq/3.18.0/docs/usage/#un
 * `--bam_input`  
     * Default: `false`  
     * Comment: Options: `false`, `true`. If specified, use BAM file input. `--csv_input` is required. See the below for details. BAM **must** be transcriptomic alignment. 
+
+* `--hla_typing`  
+    * Default: `true`  
+    * Comment: Options: `false`, `true`. If specified 'false', the HLA typing processing step will be skipped.
 
 * `--umi`  
     * Default: `false`  
@@ -540,7 +553,9 @@ NOTE: Regex provided via (NF-Core)[https://nf-co.re/rnaseq/3.18.0/docs/usage/#un
 | `*/stats/*.isoforms.results`               | Output of rsem calculate expression module process RSEM\_ALIGNMENT\_EXPRESSION                                                                     |
 | `*/stats/*.fastq.gz_stat`                  | Statistics output from quality trimming using Jax Timmer process                                                                                   |
 | `*/stats/rsem_aln_*.stats`                 | Statistics output from RSEM\_ALIGNMENT\_EXPRESSION                                                                                                 |
-| `*/stats/*_read_group.txt`                 | Read group information from sample processed. 
+| `*/stats/*_read_group.txt`                 | Read group information from sample processed.                                                                                                      |
+| `hla_typing/out/*_result.tsv`              | Genotyping predictions produced by OptiType from human sample processed.                                                                           |
+| `hla_typing/out/*_coverage_plot.pdf`       | Quality control graphic produced by OptiType from human sample processed.                                                                          |
 
 Note that When `--umi` is specified, additonal logs for UMI statistics will be found in the multiQC output. 
 

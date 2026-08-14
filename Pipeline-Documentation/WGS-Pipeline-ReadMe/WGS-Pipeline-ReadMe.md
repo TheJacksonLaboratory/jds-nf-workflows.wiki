@@ -3,7 +3,8 @@
 ## Whole Genome Sequencing Pipeline (`--workflow wgs`)   
 
     •	Step 1: FastP read and adapter trimming  
-    •	Step 2: Get Read Group Information  
+    •	Step 2.1: HLA Typing (Optional, Human Samples Only)   
+    •	Step 2.2: Get Read Group Information  
     •	Step 3: BWA-MEM Alignment  
     •	Step 4: Picard SortSam and Mark Duplicates  
 
@@ -133,6 +134,7 @@ style qc stroke:#333,stroke-width:2px
 flowchart TD
 	p1((Sample))
 	p2[FASTP]
+        p2h[HLA_TYPING]
 	p3[FASTQC]
 	%% p5[READ_GROUPS]
 	p6[BWA_MEM]
@@ -167,6 +169,7 @@ flowchart TD
     o8([MultiQC Report]):::output
     p1 --> |Raw Reads| p2
     subgraph alignment [  ]
+    p2 -..-> |Human Samples| p2h
     p2 --> p6
     p6 --> p7
     p7 --> p8
@@ -359,6 +362,7 @@ style qc stroke:#333,stroke-width:2px
 flowchart TD
 	p1((Sample))
 	%%p2[FASTP]
+	%%p2h[HLA_TYPING]]
 	%%p3[FASTQC]
 	%% p5[READ_GROUPS]
 	%%p6[BWA_MEM]
@@ -433,6 +437,13 @@ style calling stroke:#333,stroke-width:2px
 style qc stroke:#333,stroke-width:2px
 ```
 
+
+## WGS with HLA Typing on human reads
+
+By default, this workflow supports HLA typing processing.
+When `--hla_typing = false` is specified, this workflow disables HLA typing processing.
+
+
 ## Structural Variant Calling (`--run_sv`)
 
 When `--run_sv` is specified, the [`WGS structural variant`](WGS-SV-Subworkflow-ReadMe) subworkflow is run automatically using the final processed aligned reads (BAM) as input. Methods, expected outputs, and additional parameters utilized by the structural variant calling workflow are found in the [wiki documentation](WGS-SV-Subworkflow-ReadMe) for that subworkflow.
@@ -502,6 +513,10 @@ When `--bam_input` is specified, the WGS workflow is run using the specified pro
 * `--bam_input`  
     * Default: `false`  
     * Comment: Options: `false`, `true`. If specified, use BAM file input. `--csv_input` is required. BAM **must** be genomic alignment after sorting, deduplicating, and any individual merging (if `--merge_inds` above was specified in a previous run) is performed.
+
+* `--hla_typing`  
+    * Default: `true`  
+    * Comment: Options: `false`, `true`. If specified 'false', the HLA typing processing step will be skipped.
 
 * `--run_sv`  
     * Default: `false`  
@@ -644,6 +659,8 @@ When `--bam_input` is specified, the WGS workflow is run using the specified pro
 | `*/stats/*_dup_metrics.txt`                    | Duplicate metrics from PICARD_MARKDUPLICATES                                                                                                   |
 | `*/stats/*_recal_data.table`                   | (human only) recalibrated table for BQSR from GATK_BASERECALIBRATOR                                                                            |
 | `*/stats/*_AlignmentMetrics.txt`               | Alignment metrics from PICARD_COLLECTALIGNMENTSUMARYMETRICS                                                                                    |
+| `hla_typing/out/*_result.tsv`                  | Genotyping predictions produced by OptiType from human sample processed.                                                                       |
+| `hla_typing/out/*_coverage_plot.pdf`           | Quality control graphic produced by OptiType from human sample processed.                                                                      |
 
 **NOTE:** In the final VCF file `*SNP_INDEL_filtered_unannotated_final.vcf`, the number of variants, will not match un-annotated variant counts (e.g., `*SNP_INDEL_filtered_annotated_final.vcf`). This difference in variant count is a function of SNPeff annotation. 
 

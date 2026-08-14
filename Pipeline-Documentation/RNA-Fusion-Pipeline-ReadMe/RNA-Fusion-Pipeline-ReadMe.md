@@ -4,7 +4,9 @@
 
     •	Step 1: Unzip compressed fastq files  
     •	Step 2: FastQC  
-    •	Step 3: If PDX: Xengsort human / mouse read disambiguation   
+    •	Step 3.1: If PDX: Xengsort human / mouse read disambiguation  
+    •   Step 3.2: HLA Typing (Optional, PDX, Human Samples Only)
+    •   Step 3.3: HLA Typing (Optional, non-PDX, Human Samples Only) 
     •	Step 4: STAR for Arriba, sort and index BAM  
     •	Step 5: Arriba  
     •	Step 6: Fusioncatcher  
@@ -27,6 +29,7 @@ flowchart TD
 	p1((Sample))
 	p2[GUNZIP]
 	p3[FASTQC]
+	p3h[HLA_TYPING]
 
 	p4[XENGSORT_CLASSIFY]
 
@@ -76,8 +79,10 @@ flowchart TD
 	p1 --> p2
 	p2 -->  |Default| note2
 	p2 --> p3
+	p2 -..-> |Human Samples| p3h
 	p2 -..-> |PDX Samples| p4
 	p4 -..-> note1
+	p4 -..-> |Human Reads| p3h
 	p4 -..-> p21
 	note1 -..-> p5
 	note1 -..-> p9
@@ -134,6 +139,12 @@ classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
  ```
 
 
+## RNAFUSION with HLA Typing on human reads
+
+By default, this workflow supports HLA typing processing.
+When `--hla_typing = false` is specified, this workflow disables HLA typing processing.
+
+
 ## Parameters for RNA Fusion Pipeline
 
 
@@ -184,6 +195,12 @@ classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
 * `--pdx` 
 	* Default: `false` 
 	* Comment: Options: false, true. If specified, 'Xengsort' is run on reads to deconvolute human and mouse reads. Human only reads are used in analysis. 
+
+
+* `--hla_typing`  
+    * Default: `true`  
+    * Comment: Options: `false`, `true`. If specified 'false', the HLA typing processing step will be skipped.
+
 
 * `--ref_fa` 
 	* Default: `'/projects/omics_share/human/GRCh38/genome/sequence/gatk/Homo_sapiens_assembly38.fasta'` 
@@ -309,6 +326,11 @@ classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
 | `*/fusions/*star-fusion_abridged.coding_effect.tsv` | Star fusion abridged coding effect filtered fusions.
 | `*/fusions/*star-fusion_abridged.tsv`               | Star fusion abridged fusion results.
 | `*/fusions/*star-fusion_fusions.tsv`                | Star fusion called fusions/
+| `hla_typing/out/*_result.tsv`                       | Genotyping predictions produced by OptiType from human sample processed.                                                                           |
+| `hla_typing/out/*_coverage_plot.pdf`                | Quality control graphic produced by OptiType from human sample processed.                                                                          |
+
+
+
 
 # Pipeline Optional Outputs
 

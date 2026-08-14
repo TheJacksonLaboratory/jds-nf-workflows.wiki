@@ -5,8 +5,11 @@
 **Note** Steps 1-6 are done on tumor and normal samples individually. 
 
     •	Step 1: FastP read and adapter trimming    
-    •	Step 2: Get Read Group Information   
-    •	Step 3 (optional, run for PDX): Xengsort human / mouse read disambiguation    
+    •	Step 2.1: HLA Typing (Optional, Human Samples Only) 
+    •	Step 2.2: Get Read Group Information   
+    •	Step 3.1: (optional, run for PDX): Xengsort human / mouse read disambiguation    
+    •   Step 3.2: HLA Typing (Optional, PDX, Human Samples Only)
+    •   Step 3.3: HLA Typing (Optional, non-PDX, Human Samples Only)
     •	Step 4: BWA-MEM Alignment   
     •	Step 5: Variant Preprocessing - Part 1 (Picard sortsam/mark duplicates)  
     •	Step 6: Variant Pre-Processing – Part 2 (GATK Base Recalibrator Apply BQSR)  
@@ -34,6 +37,7 @@ flowchart TD
     subgraph tumor [  ]
 
         t02[FASTP]
+        t02h[HLA_TYPING]
         opt1[XENGSORT_CLASSIFY]
         t05[BWA_MEM]
         t06[PICARD_SORTSAM]
@@ -44,8 +48,10 @@ flowchart TD
         t01([Tumor Genomic Bam]):::output
 
         t02 -..-> |PDX Sample| opt1
+        t02 -..-> |Human Sample| t02h
 
         t02 --> |Human Sample| t05
+        opt1 -..-> |Human Reads| t02h
         opt1 -..-> |Human Reads| t05
         t05 --> t06
         t06 --> t10
@@ -57,6 +63,7 @@ flowchart TD
 
     subgraph normal [  ]
         n02[FASTP]
+        n02h[HLA_TYPING]
         n05[BWA_MEM]
         n06[PICARD_SORTSAM]
         n10[PICARD_MARKDUPLICATES]
@@ -66,6 +73,7 @@ flowchart TD
         n01([Normal Genomic Bam]):::output
 
         n02 --> n05
+        n02 --> n02h
         n05 --> n06
         n06 --> n10
         n10 --> n11
@@ -237,6 +245,15 @@ style msi stroke:#333,stroke-width:2px
 style qc stroke:#333,stroke-width:2px
 ```
 
+
+## Somatic WES PTA Pipeline with HLA Typing on human reads
+
+By default, this workflow supports HLA typing processing.
+When `--hla_typing = false` is specified, this workflow disables HLA typing processing.
+
+**NOTE:** Ensure the capture panel efficiently targets HLA regions. Insufficient coverage will lead to incomplete HLA genotype results.
+
+
 ## Parameters for Somatic WES Pipeline  
 
 * `--pubdir`           
@@ -282,6 +299,10 @@ style qc stroke:#333,stroke-width:2px
 * `--gen_org`
 	* Default: `human`
 	* Comment: Options: `human`.
+
+* `--hla_typing`
+    * Default: `true`
+    * Comment: Options: `false`, `true`. If specified 'false', the HLA typing processing step will be skipped.
 
 * `--ref_fa`
 	* Default: `'/projects/omics_share/human/GRCh38/genome/sequence/gatk/Homo_sapiens_assembly38.fasta'`
@@ -558,6 +579,8 @@ Following the example naming in the csv section above for "an example paired ana
 | `stats/*_R2.fastq.gz_filtered_trimmed_fastqc.html` | FastQC report. |
 | `stats/*R1.fastq.gz_filtered_trimmed_fastqc.zip` | FastqQC report. |
 | `stats/*R2.fastq.gz_filtered_trimmed_fastqc.zip` | FastqQC report. |
+| `hla_typing/out/*_result.tsv`                    | Genotyping predictions produced by OptiType from human sample processed. |                                                
+| `hla_typing/out/*_coverage_plot.pdf`             | Quality control graphic produced by OptiType from human sample processed. | 
 
 
 ## Tumor specific results: 
@@ -581,6 +604,8 @@ Following the example naming in the csv section above for "an example paired ana
 | `stats/*R1.fastq.gz_filtered_trimmed_fastqc.zip` | FastqQC report. |
 | `stats/*R2.fastq.gz_filtered_trimmed_fastqc.zip` | FastqQC report. |
 | `msi/*msisensor` | MSI Status. "The recommended msi score cutoff value is 20% (msi high: msi score >= 20%)" |
+| `hla_typing/out/*_result.tsv`                    | Genotyping predictions produced by OptiType from human sample processed. |                                                 
+| `hla_typing/out/*_coverage_plot.pdf`             | Quality control graphic produced by OptiType from human sample processed. | 
 
 
 ## Paired sample results: 
