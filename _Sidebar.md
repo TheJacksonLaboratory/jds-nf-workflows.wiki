@@ -80,6 +80,21 @@
 
 </details>
 
+
+<details open><summary>Simulated Suite</summary>
+
+* [Generate RNAseq SimReads: `generate_rnaseq_simreads`](Generate-RNASeq-SimReads-Pipeline-ReadMe)
+* [Generate WES SimReads: `generate_wes_simreads`](Generate-WES-SimReads-Pipeline-ReadMe)
+* [Generate WGS SimReads: `generate_wgs_simreads`](Generate-WGS-SimReads-Pipeline-ReadMe)
+
+</details>
+
+<details open><summary>Support Workflows</summary>
+ 
+* [BAM to FASTQ: `bam_to_fastq`](BAM-to-Fastq-Pipeline-ReadMe)  
+
+</details>
+
 ## [Benchmarking Documentation](Benchmarking-Documentation)  
 
 ## [Pipeline development and Release Documentation](Developer-Documentation)

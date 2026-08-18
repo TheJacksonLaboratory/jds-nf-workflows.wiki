@@ -54,6 +54,17 @@ Currently Supported Workflows:
 * [Haplotype Reconstruction: `haplotype_reconstruction`](Haplotype-Reconstruction-Pipeline-ReadMe)
 * [QTL Mapping: `qtl_mapping`](QTL-Mapping-Pipeline-ReadMe)
 
+<summary>Simulated Suite</summary>
+
+* [Generate RNAseq SimReads: `generate_rnaseq_simreads`](Generate-RNASeq-SimReads-Pipeline-ReadMe)
+* [Generate WES SimReads: `generate_wes_simreads`](Generate-WES-SimReads-Pipeline-ReadMe)
+* [Generate WGS SimReads: `generate_wgs_simreads`](Generate-WGS-SimReads-Pipeline-ReadMe)
+
+<summary>Support Workflows</summary>
+
+* [BAM to FASTQ: `bam_to_fastq`](BAM-to-Fastq-Pipeline-ReadMe)  
+
+
 # Quick Start for JAX Users
 
 1)	Secure shell login to Sumner2:    

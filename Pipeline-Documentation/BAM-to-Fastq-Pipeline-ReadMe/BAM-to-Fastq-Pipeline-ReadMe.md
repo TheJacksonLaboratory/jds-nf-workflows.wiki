@@ -1,6 +1,6 @@
-# Generate Pseudoreference Documentation  
+# BAM to FASTQ Pipeline Documentation  
 
-## Generate-Pseudoreference Pipeline (`--workflow bam_to_fastq`)  
+## BAM to FASTQ Pipeline (`--workflow bam_to_fastq`)  
 
     •   Step 1: Remove reads that are "not primary alignment (0x100)" and "supplementary alignment (0x800)"
     •   Step 2: Sort BAM
@@ -8,7 +8,7 @@
     
 **Note** that for paired-end data, unpaired reads and singleton reads (missing paired mate) are discarded.
 
-## Generate Pseduoreference Flowchart 
+## BAM to FASTQ Flowchart 
 
 ```mermaid
 flowchart TD
@@ -31,7 +31,7 @@ flowchart TD
     (SAMTOOLS_VIEW.out.bam, '-O bam -n', 'bam')
     (SAMTOOLS_SORT.out.sorted_file)
 
-## Parameters for Generate-Pseudoreference Pipeline
+## Parameters for BAM to FASTQ Pipeline
 
 * `--pubdir`  
   	* Default: `/<PATH>`  
