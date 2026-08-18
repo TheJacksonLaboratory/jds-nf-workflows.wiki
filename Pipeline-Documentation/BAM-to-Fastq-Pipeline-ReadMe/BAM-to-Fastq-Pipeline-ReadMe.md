@@ -18,7 +18,7 @@ flowchart TD
     p3[SAMTOOLS_FASTQ]
 
     o1([Compressed FASTQ file]):::output
-    
+
     p0 --> p1
     p1 --> p2
     p2 --> p3
@@ -26,11 +26,6 @@ flowchart TD
 
     classDef output fill:#90aaff,stroke:#6c8eff,stroke-width:2px,color:#000000
 ```
-
-
-    (bam_file, '-b -F 2304', 'F_2304')
-    (SAMTOOLS_VIEW.out.bam, '-O bam -n', 'bam')
-    (SAMTOOLS_SORT.out.sorted_file)
 
 ## Parameters for BAM to FASTQ Pipeline
 
