@@ -18,7 +18,8 @@ flowchart TD
     p3[SAMTOOLS_FASTQ]
 
     o1([Compressed FASTQ file]):::output
-
+    
+    p0 --> p1
     p1 --> p2
     p2 --> p3
     p3 --> o1
