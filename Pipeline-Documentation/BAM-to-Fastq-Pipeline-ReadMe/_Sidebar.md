@@ -6,7 +6,7 @@
 
 <h2><a href="https://github.com/TheJacksonLaboratory/jds-nf-workflows/wiki/Pipeline-Documentation">Pipeline Documentation</a></h2>
 
-* [Generate Pseudoreference](BAM-to-Fastq-Pipeline-ReadMe)  
+* [BAM to FASTQ](BAM-to-Fastq-Pipeline-ReadMe)  
     * [Overview](BAM-to-Fastq-Pipeline-ReadMe#bam-to-fastq-pipeline---bam-to-fastq-pipeline) 
     * [Parameters](BAM-to-Fastq-Pipeline-ReadMe#parameters-for-bam-to-fastq-pipeline) 
     * [Default Outputs](BAM-to-Fastq-Pipeline-ReadMe#pipeline-default-outputs) 
