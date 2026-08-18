@@ -17,7 +17,7 @@ flowchart TD
     p2[SAMTOOLS_SORT]
     p3[SAMTOOLS_FASTQ]
 
-    o1([Compressed FASTQ file(s)]):::output
+    o1([Compressed FASTQ file]):::output
 
     p1 --> p2
     p2 --> p3
